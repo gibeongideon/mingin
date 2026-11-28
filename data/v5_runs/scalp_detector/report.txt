@@ -1,0 +1,104 @@
+========================================================================================================================
+GOLD  primary oanda_xau_m1  cost 0.93bp round trip (Goat)  discovery < 2019-01-01 <= holdout
+========================================================================================================================
+  RANDOM-ENTRY baseline (discovery, long/short avg): hit rate and net EV by geometry
+    TP 0.25A / SL 0.5A: random hit  65.2%  net EV   -1.07bp
+    TP 0.25A / SL 1.0A: random hit  78.6%  net EV   -1.12bp
+    TP 0.25A / SL 2.0A: random hit  87.2%  net EV   -1.09bp
+    TP 0.25A / SL 4.0A: random hit  90.7%  net EV   -1.09bp
+    TP  0.5A / SL 0.5A: random hit  49.9%  net EV   -0.94bp
+    TP  0.5A / SL 1.0A: random hit  65.7%  net EV   -1.02bp
+    TP  0.5A / SL 2.0A: random hit  77.2%  net EV   -1.00bp
+    TP  0.5A / SL 4.0A: random hit  82.2%  net EV   -1.01bp
+    TP  1.0A / SL 0.5A: random hit  33.4%  net EV   -0.85bp
+    TP  1.0A / SL 1.0A: random hit  48.1%  net EV   -0.93bp
+    TP  1.0A / SL 2.0A: random hit  60.4%  net EV   -0.95bp
+    TP  1.0A / SL 4.0A: random hit  66.3%  net EV   -0.99bp
+    TP  2.0A / SL 0.5A: random hit  18.4%  net EV   -0.87bp
+    TP  2.0A / SL 1.0A: random hit  28.2%  net EV   -0.92bp
+    TP  2.0A / SL 2.0A: random hit  37.4%  net EV   -0.94bp
+    TP  2.0A / SL 4.0A: random hit  42.3%  net EV   -0.97bp
+
+  TOP 12 discovery cells by net EV (hit vs random hit at the same geometry):
+    ML HistGB p>0.6/<0.4                         TP 2.0A SL 4.0A  n   5971  hit  43.9% vs rand  42.3%  EV   +1.97bp (rand   -0.88)  t +4.90  z +7.09
+    ML HistGB p>0.6/<0.4                         TP 2.0A SL 2.0A  n   6779  hit  40.1% vs rand  37.3%  EV   +1.65bp (rand   -0.84)  t +4.96  z +7.49
+    ML HistGB p>0.6/<0.4                         TP 1.0A SL 4.0A  n   7470  hit  71.0% vs rand  66.5%  EV   +1.36bp (rand   -0.88)  t +4.83  z +7.97
+    ML HistGB p>0.6/<0.4                         TP 2.0A SL 1.0A  n   8519  hit  31.8% vs rand  28.3%  EV   +1.02bp (rand   -0.81)  t +4.25  z +7.62
+    ML HistGB p>0.6/<0.4                         TP 1.0A SL 2.0A  n   8510  hit  65.7% vs rand  60.5%  EV   +0.98bp (rand   -0.85)  t +4.34  z +8.09
+    ML HistGB p>0.6/<0.4                         TP 2.0A SL 0.5A  n  11215  hit  22.3% vs rand  18.4%  EV   +0.69bp (rand   -0.80)  t +4.29  z +9.27
+    ML HistGB p>0.6/<0.4                         TP 0.5A SL 4.0A  n  10234  hit  86.2% vs rand  82.4%  EV   +0.68bp (rand   -0.93)  t +3.94  z +9.34
+    ML HistGB p>0.6/<0.4                         TP 1.0A SL 1.0A  n  10622  hit  54.0% vs rand  48.3%  EV   +0.53bp (rand   -0.85)  t +3.32  z +8.70
+    ML HistGB p>0.6/<0.4                         TP 0.5A SL 2.0A  n  11498  hit  81.5% vs rand  77.4%  EV   +0.33bp (rand   -0.93)  t +2.37  z +9.06
+    R1 RSI(14) extreme reversion                 TP 2.0A SL 1.0A  n  13795  hit  32.7% vs rand  28.2%  EV   +0.27bp (rand   -0.92)  t +1.41  z +6.17
+    ML HistGB p>0.6/<0.4                         TP 1.0A SL 0.5A  n  13675  hit  39.0% vs rand  33.5%  EV   +0.26bp (rand   -0.79)  t +2.54  z +10.12
+    R1 RSI(14) extreme reversion                 TP 2.0A SL 2.0A  n  12050  hit  43.9% vs rand  37.4%  EV   +0.15bp (rand   -0.94)  t +0.55  z +4.05
+
+  HIGHEST-ACCURACY discovery cells (to show what 'high accuracy' buys):
+    ML HistGB p>0.6/<0.4                         TP 0.25A SL 4.0A  hit  93.0% vs rand  90.8%  EV   -0.05bp
+    R1 RSI(14) extreme reversion                 TP 0.25A SL 4.0A  hit  92.7% vs rand  90.7%  EV   -0.85bp
+    M2 burst fade                                TP 0.25A SL 4.0A  hit  92.6% vs rand  90.7%  EV   -0.63bp
+    B2 60m breakout fade                         TP 0.25A SL 4.0A  hit  92.3% vs rand  90.7%  EV   -0.91bp
+    S1 NY open 09:30-45 follow                   TP 0.25A SL 4.0A  hit  91.3% vs rand  90.7%  EV   -1.46bp
+
+  KNOWN-ANSWER (L1 prior-day level follow): best EV -0.31bp vs random -0.87bp, z +1.90
+
+  FAMILY max-stat (discovery, 144 cells): best z +14.95, p 0.000
+
+  PICK (best discovery net EV): ML HistGB p>0.6/<0.4  TP 2.0A / SL 4.0A  disc EV +1.97bp t +4.90
+  HOLDOUT: n 2161  hit 45.8% vs rand 42.5%  EV +2.88bp  t +3.91
+  SECOND SOURCE binance_paxg_m1: n 15505  hit 47.7% vs rand 37.7%  EV +2.39bp  t +8.79
+
+  VERDICT GOLD: PASS -> demo scalp bot
+
+========================================================================================================================
+BTC  primary binance_btc_m1  cost 10.6bp round trip (Goat)  discovery < 2022-01-01 <= holdout
+========================================================================================================================
+  RANDOM-ENTRY baseline (discovery, long/short avg): hit rate and net EV by geometry
+    TP 0.25A / SL 0.5A: random hit  65.8%  net EV  -10.93bp
+    TP 0.25A / SL 1.0A: random hit  79.7%  net EV  -10.63bp
+    TP 0.25A / SL 2.0A: random hit  88.5%  net EV   -9.89bp
+    TP 0.25A / SL 4.0A: random hit  91.4%  net EV   -9.66bp
+    TP  0.5A / SL 0.5A: random hit  49.9%  net EV  -10.63bp
+    TP  0.5A / SL 1.0A: random hit  66.7%  net EV  -10.24bp
+    TP  0.5A / SL 2.0A: random hit  78.9%  net EV   -9.01bp
+    TP  0.5A / SL 4.0A: random hit  83.0%  net EV   -8.50bp
+    TP  1.0A / SL 0.5A: random hit  32.9%  net EV  -10.98bp
+    TP  1.0A / SL 1.0A: random hit  48.9%  net EV  -10.61bp
+    TP  1.0A / SL 2.0A: random hit  61.5%  net EV   -8.91bp
+    TP  1.0A / SL 4.0A: random hit  65.9%  net EV   -8.23bp
+    TP  2.0A / SL 0.5A: random hit  17.7%  net EV  -12.20bp
+    TP  2.0A / SL 1.0A: random hit  27.7%  net EV  -12.29bp
+    TP  2.0A / SL 2.0A: random hit  35.6%  net EV  -10.60bp
+    TP  2.0A / SL 4.0A: random hit  38.4%  net EV   -9.83bp
+
+  TOP 12 discovery cells by net EV (hit vs random hit at the same geometry):
+    L1 prior-day high/low first cross (KNOWN)    TP 2.0A SL 4.0A  n   1376  hit  55.0% vs rand  38.3%  EV   -1.55bp (rand   -9.82)  t -0.40  z +2.14
+    ML HistGB p>0.6/<0.4                         TP 1.0A SL 4.0A  n   7176  hit  70.6% vs rand  65.9%  EV   -3.74bp (rand   -8.21)  t -3.14  z +3.74
+    ML HistGB p>0.6/<0.4                         TP 1.0A SL 2.0A  n   8378  hit  65.7% vs rand  61.6%  EV   -4.40bp (rand   -8.82)  t -4.58  z +4.60
+    L1 prior-day high/low first cross (KNOWN)    TP 2.0A SL 1.0A  n   1384  hit  37.4% vs rand  27.6%  EV   -4.49bp (rand  -12.33)  t -1.75  z +3.07
+    L1 prior-day high/low first cross (KNOWN)    TP 1.0A SL 4.0A  n   1382  hit  75.1% vs rand  65.9%  EV   -4.54bp (rand   -8.24)  t -1.64  z +1.33
+    L1 prior-day high/low first cross (KNOWN)    TP 2.0A SL 0.5A  n   1385  hit  24.8% vs rand  17.7%  EV   -4.88bp (rand  -12.24)  t -2.55  z +3.85
+    L1 prior-day high/low first cross (KNOWN)    TP 2.0A SL 2.0A  n   1378  hit  49.8% vs rand  35.5%  EV   -5.03bp (rand  -10.64)  t -1.46  z +1.63
+    B2 60m breakout fade                         TP 2.0A SL 4.0A  n  12007  hit  42.5% vs rand  38.5%  EV   -5.05bp (rand   -9.83)  t -3.72  z +3.53
+    B2 60m breakout fade                         TP 2.0A SL 2.0A  n  15005  hit  39.6% vs rand  35.6%  EV   -5.38bp (rand  -10.59)  t -5.09  z +4.92
+    B2 60m breakout fade                         TP 1.0A SL 2.0A  n  22393  hit  64.7% vs rand  61.6%  EV   -5.55bp (rand   -8.89)  t -8.61  z +5.18
+    B2 60m breakout fade                         TP 1.0A SL 4.0A  n  17785  hit  70.1% vs rand  65.9%  EV   -5.57bp (rand   -8.22)  t -6.53  z +3.11
+    ML HistGB p>0.6/<0.4                         TP 0.5A SL 4.0A  n   9814  hit  86.1% vs rand  83.0%  EV   -5.59bp (rand   -8.45)  t -7.48  z +3.82
+
+  HIGHEST-ACCURACY discovery cells (to show what 'high accuracy' buys):
+    B2 60m breakout fade                         TP 0.25A SL 4.0A  hit  93.7% vs rand  91.4%  EV   -7.63bp
+    ML HistGB p>0.6/<0.4                         TP 0.25A SL 4.0A  hit  93.3% vs rand  91.4%  EV   -7.75bp
+    M2 burst fade                                TP 0.25A SL 4.0A  hit  93.3% vs rand  91.4%  EV   -6.92bp
+    R1 RSI(14) extreme reversion                 TP 0.25A SL 4.0A  hit  92.5% vs rand  91.4%  EV   -9.65bp
+    L1 prior-day high/low first cross (KNOWN)    TP 0.25A SL 4.0A  hit  92.3% vs rand  91.4%  EV   -9.44bp
+
+  KNOWN-ANSWER (L1 prior-day level follow): best EV -1.55bp vs random -9.82bp, z +2.14
+
+  FAMILY max-stat (discovery, 144 cells): best z +15.30, p 0.000
+
+  PICK (best discovery net EV): L1 prior-day high/low first cross (KNOWN)  TP 2.0A / SL 4.0A  disc EV -1.55bp t -0.40
+  HOLDOUT: n 1525  hit 52.5% vs rand 41.3%  EV -10.69bp  t -5.04
+  SECOND SOURCE oanda_btc_m5: n 2518  hit 55.3% vs rand 42.7%  EV -9.71bp  t -3.99
+
+  VERDICT BTC: FAIL -> no scalp bot
+

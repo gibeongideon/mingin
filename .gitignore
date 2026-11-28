@@ -60,3 +60,6 @@ data/v5_runs/intraday_day_signal/*_daily.csv
 data/v5_runs/second_look/**/*.parquet
 data/v5_runs/second_look/**/*.npz
 data/v5_runs/second_look/**/*.pkl
+data/v5_runs/scalp_detector/*.npy
+data/v5_runs/scalp_bot/*.npz
+data/v5_runs/scalp_bot/*.joblib

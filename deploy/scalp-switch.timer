@@ -1,0 +1,11 @@
+[Unit]
+Description=Gold scalp bot every minute at :20 s (Switch demo, magic 360626)
+
+[Timer]
+OnCalendar=*-*-* *:*:20
+Persistent=false
+AccuracySec=1s
+Unit=scalp-switch.service
+
+[Install]
+WantedBy=timers.target

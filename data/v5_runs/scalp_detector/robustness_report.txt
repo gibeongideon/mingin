@@ -1,0 +1,11 @@
+GOLD scalp pick: ML HistGB p>0.6/<0.4, TP 2A / SL 4A, OANDA M1, Goat cost 0.93bp
+  holdout 2019-26 (as tested): n  2161  hit  45.8%  EV  +2.88bp  t +3.91
+  ONE BAR LATE entry      : n  2165  hit  45.8%  EV  +2.79bp  t +3.78
+  2x Goat cost            : n  2161  hit  45.8%  EV  +1.95bp  t +2.65
+  LONG only               : n  1685  hit  43.0%  EV  +3.83bp  t +4.46
+  SHORT only              : n   658  hit  54.6%  EV  -0.70bp  t -0.61
+  per-year holdout EV (bp): 2019:+1.0(n311)  2020:+8.2(n307)  2021:+1.7(n260)  2022:+1.6(n270)  2023:+2.2(n258)  2024:+2.6(n226)  2025:+5.8(n300)  2026:-1.6(n229)
+
+  TRANSFER: model trained on OANDA 2009-2025, applied to SWITCH XAUUSDs M1 2026-07-21 -> 2026-10-30
+  Switch feed (never trained on): n    67  hit  44.8%  EV  +5.17bp  t +1.21
+  random entries on the same feed, same side mix: hit 41.1%  EV -2.82bp

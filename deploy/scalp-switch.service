@@ -1,0 +1,7 @@
+[Unit]
+Description=Gold scalp bot (ML detector, long) on Switch demo, magic 360626
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/trader/MT5
+ExecStart=/home/trader/MT5/deploy/scalp-switch.sh

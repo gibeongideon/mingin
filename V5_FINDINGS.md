@@ -9700,3 +9700,31 @@ different way … select 10 most promising … especially the old ones. Plan fir
 - row 21 cross-asset
 - new rows 23 (crypto trend = Live), 24 (matched-vol law), 25 (decision-bar law)
 - an accidental pasted block and a duplicate row removed
+
+### §3fc — Momentary direction detector → scalp: an ML detector clears Goat's gold cost on held-out years; BTC does not (2026-11-28, `scripts/v5_scalp_detector.py`, `v5_scalp_robustness.py`, prereg `data/v5_runs/scalp_detector/PREREG.md`)
+
+**User:** *"a momentary direction detector of high accuracy … whatever the trigger … a scalp bot to bank profit as soon as it gets positive … slightly bigger lot … experiment"*. Demo, Goat costs, gold + BTC.
+
+**Design.**
+- **Detectors:** 9 families (burst follow/fade, 60-min breakout follow/fade, NY/London open, prior-day level, RSI extremes, a walk-forward HistGB) × 16 TP/SL geometries in units of the 15-minute ATR.
+- **Engine:** one engine for detectors and random entries (numba). Pessimistic same-minute rule, 240-minute cap.
+- **Costs and split:** Goat costs; discovery/holdout split; family max-stat null vs random entries at the same side mix; second sources.
+
+**"High accuracy" is geometry, measured again.** The top hit rates (91-93%) sit in the TP 0.25A / SL 4A cells, where random entries hit 90.7-91.4%. All of them lose net.
+
+**GOLD PASSES:**
+- **Pick.** ML detector, TP 2A / SL 4A, chosen on 2007-18.
+- **Holdout and second source.** 2019-26: +2.88bp/trade net of $0.34, t +3.91, hit 45.8% vs random 42.5%. Binance PAXG: +2.39bp, t +8.79.
+- **Robust to the usual killers.** One bar late +2.79bp; 2× cost +1.95bp (t 2.65); positive every year 2019-25.
+- **Weak spots.** The edge is LONG-side (+3.83bp; shorts −0.70bp). 2026 YTD is −1.6bp. On the Switch broker feed it is right-signed but underpowered (+5.17bp vs random −2.82bp, n 67).
+- **Why it is not §3ay's cost wall.** The trade horizon is up to 4 hours with targets of about 2× the 15-minute ATR, so costs are a small fraction of the move. The edge is a modest 3-point hit-rate lift, not "high accuracy".
+
+**BTC FAILS.** The detectors read direction (family z +15.3), but Goat's 10.6bp spread is larger than any edge.
+
+**Next.** A long-only demo scalp bot priced at Goat costs. Its forward test is judged against +3.83bp/trade.
+
+**§3fc deployment (2026-11-28, user: "run the scalper in Switch account").** `scripts/v5_scalp_executor.py`, Switch demo 40080430, XAUUSDs, magic 360626, every minute at :20 s (`deploy/scalp-switch.*`). LONG ONLY.
+- **Model.** Trained on the VPS (`--train`) from `data/v5_runs/scalp_bot/train_xy.npz` (OANDA 2009-25, every 5th row).
+- **Orders.** Fire on p crossing 0.60; TP 2A / SL 4A server-side; 240-min exit; 1% of equity at the SL (cap 2 lots, 5× equity).
+- **Features.** Copied verbatim and asserted identical to the research code (`tests/test_v5_scalp_executor.py`).
+- **Kill.** Slippage > 3bp over 40 fills, or −30R. Forward-test rules in `data/v5_runs/scalp_bot/PREREG.md` (benchmark +3.83bp/trade at Goat cost).
