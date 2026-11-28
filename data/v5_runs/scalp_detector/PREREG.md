@@ -50,3 +50,37 @@
 
 ## DEVIATION for the demo bot (declared before it is built)
 The live demo bot trades the **LONG side only**. The short side lost in the holdout (−0.70bp). Long-only also follows the repo's standing law (RANK #3 "kill the shorts", which held on 10/10 signals). This is a post-hoc choice, so the forward test judges the long-only rule against its own holdout figure (+3.83bp/trade), not the two-sided one.
+
+## Addendum 2026-11-28 (before it ran): a TRAILING STOP on the scalp bot
+- **User.** "can we test a SL trail on this".
+- **Event set FIXED (§3co).** The exact long entries of the live rule (ML p crossing 0.60, one at a time under the CONTROL exit). Every exit variant is replayed on that same list (overlaps allowed), so only the exit differs.
+- **CONTROL.** TP 2A / SL 4A, 240-minute cap (the live bot).
+- **Trail.** Stop = max(entry − 4A, highest high since entry − k·A), k ∈ {1, 2, 3, 4}. Each k is run **with TP 2A kept** and **with no TP** (exit on the trail or at 240 minutes) → 8 variants.
+- **Same-minute rule (pessimistic).** Each minute's low is checked against the stop computed from the PREVIOUS minutes' highs, and only then is the peak updated.
+- **Data and cost.** OANDA M1 (discovery 2007-18, holdout 2019-26) and Binance PAXG (second source), Goat cost 0.93bp; 2× cost reported.
+- **Pick.** The best variant by DISCOVERY net bp. **Pass:**
+  - holdout paired t ≥ 2 vs CONTROL on the same trades
+  - holdout net bp > CONTROL
+  - PAXG same sign
+  - not worse at 2× cost
+  - Otherwise the live bot keeps TP 2A / SL 4A.
+- **Prior.** §3bn found a 3-ATR trail is the best exit for the slow trend bot; §3dr found a high TP helps there. §3co: a breakeven stop costs money. A tight trail on a 4-hour scalp may just cut winners.
+
+## Trail RESULT (2026-11-28, trail_report.txt)
+No trail adopted. Tight trails (1-2A) cut the holdout from +3.83 to +0.65/+2.40bp (paired t −4.2/−2.5). The discovery pick "trail 4A, no TP" was +4.36 vs +3.83 (paired t +0.81) on OANDA, but −0.80 vs +2.17 on PAXG. The live exit stays TP 2A / SL 4A.
+
+## Addendum 2026-11-28 (before it ran): BREAKEVEN then TRAIL
+- **User.** "as soon as positive we add small break even then Trail SL".
+- **Event set.** Same fixed entries as above.
+- **Rule.** Initial stop entry − 4A. Once the highest high since entry ≥ entry + g·A, the stop moves to the breakeven level BE = entry + 0.1A (covers the 0.93bp cost at typical A). From then on the stop = max(BE, peak − k·A).
+- **Grid.** g ∈ {0.25, 0.5, 1.0} × k ∈ {1, 2, 3} × TP 2A {kept, removed} = 18 variants.
+- **Same-minute rule.** Pessimistic: a minute's low is checked against the stop built from the PREVIOUS minutes' highs; the breakeven trigger and the peak update come after.
+- **Pick and pass.** Same as the trail test (discovery pick; holdout paired t ≥ 2 vs CONTROL; holdout bp > CONTROL; PAXG same sign; not worse at 2× cost).
+- **Prior.** §3co: a breakeven stop cost the trend bot 6.36bp/trade (t −3.55), because it cuts trades that dip and recover.
+
+## Breakeven-then-trail RESULT (2026-11-28, be_trail_report.txt)
+- **Discovery.** None of the 18 variants beats CONTROL (best +2.46 vs +2.73bp).
+- **Early breakeven.** Moving to breakeven early (g 0.25-0.5A) RAISES the win rate (up to 70.7%) but cuts the holdout to +0.8..+2.7bp (paired t −1.5..−4.0).
+- **Late breakeven.** BE at +1A with a 2-3A trail and no TP ties CONTROL on OANDA (+3.86..+4.02 vs +3.83, paired t +0.04..+0.28).
+- **Second source.** On PAXG every variant loses against CONTROL (paired t −7.5..−14.5).
+- **Decision.** The live exit stays TP 2A / SL 4A. Same law as §3co / §3cx: a breakeven stop buys win rate and pays for it with money.

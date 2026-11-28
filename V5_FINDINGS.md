@@ -9728,3 +9728,8 @@ different way … select 10 most promising … especially the old ones. Plan fir
 - **Orders.** Fire on p crossing 0.60; TP 2A / SL 4A server-side; 240-min exit; 1% of equity at the SL (cap 2 lots, 5× equity).
 - **Features.** Copied verbatim and asserted identical to the research code (`tests/test_v5_scalp_executor.py`).
 - **Kill.** Slippage > 3bp over 40 fills, or −30R. Forward-test rules in `data/v5_runs/scalp_bot/PREREG.md` (benchmark +3.83bp/trade at Goat cost).
+
+**§3fc exit tests (user: "can we test a SL trail", then "as soon as positive we add small break even then Trail SL").** Event set fixed (the live bot's 6,421 long entries), Goat cost, pessimistic same-minute rule (`scripts/v5_scalp_trail.py`, `--be`).
+- **Plain trail.** 1-2A trails cut the holdout from +3.83 to +0.65/+2.40bp. A 4A trail without TP was +4.36 on OANDA (t +0.81) but −0.80 vs +2.17 on PAXG.
+- **Breakeven then trail.** 18 variants. An early BE (at +0.25-0.5A) lifts the win rate to 65-71% and cuts the money to +0.8..+2.7bp. A late BE (+1A) at best ties CONTROL on OANDA and loses on PAXG in every cell.
+- **Decision.** Keep TP 2A / SL 4A. Third confirmation of the breakeven law (§3co, §3cx): win rate up, money down.
