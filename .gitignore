@@ -63,3 +63,6 @@ data/v5_runs/second_look/**/*.pkl
 data/v5_runs/scalp_detector/*.npy
 data/v5_runs/scalp_bot/*.npz
 data/v5_runs/scalp_bot/*.joblib
+external/
+data/v5_runs/dts/cache/
+.venv/
