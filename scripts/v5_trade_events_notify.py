@@ -294,6 +294,32 @@ def weekly(m) -> tuple[str, str]:
     return f"📊 WEEKLY P/L · {LABEL}", "\n".join(lines)
 
 
+def initial_balance(m, fallback: float) -> float:
+    """The account's starting capital: its deposits less withdrawals (balance deals), as a prop
+    firm counts it; the current balance when the history has none."""
+    deals = m.history_deals_get(datetime(2000, 1, 1, tzinfo=timezone.utc), datetime.now(timezone.utc)) or ()
+    total = sum(float(d.profit) for d in deals if int(d.type) == 2)          # DEAL_TYPE_BALANCE
+    return total if total > 0 else fallback
+
+
+def prop_check(m, a, prev: dict | None) -> dict:
+    """Prop-compliance WATCH for this account: Telegram alerts only, never touches a trade."""
+    from scripts.v5_notify import notify  # noqa: PLC0415
+    from src.v5 import challenge_guards as cg  # noqa: PLC0415
+    from src.v5.prop_watch import check, new_state  # noqa: PLC0415
+    cg.set_reset_tz(a.reset_tz)
+    acct = m.account_info()
+    balance, equity, now = float(acct.balance), float(acct.equity), datetime.now(timezone.utc)
+    state = prev or new_state(initial_balance(m, balance), balance, equity, now)
+    state, alerts = check(state, balance, equity, now, LABEL,
+                          daily=a.daily_dd / 100, overall=a.overall_dd / 100)
+    for head, body in alerts:
+        print(head, "|", body.replace("\n", " | "))
+        if not a.dry:
+            notify(head, body, f"{head}\n{body}")
+    return state
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=18815)
@@ -305,6 +331,11 @@ def main() -> int:
     ap.add_argument("--milestones", default="",
                     help="comma list of $ levels for ZigZag profit alerts, e.g. '50,100,200,300'")
     ap.add_argument("--no-sl-hint", action="store_true", help="milestone alerts say 'report only, no lock'")
+    # prop-compliance WATCH (information only, src/v5/prop_watch.py): user 2026-12-03
+    ap.add_argument("--no-prop", action="store_true", help="no prop-compliance alerts for this account")
+    ap.add_argument("--daily-dd", type=float, default=5.0, help="prop daily drawdown limit, %% of the day anchor")
+    ap.add_argument("--overall-dd", type=float, default=10.0, help="prop overall drawdown limit, %% of initial balance")
+    ap.add_argument("--reset-tz", default="ny+7", help="server-day reset: ny+7 (most brokers), ftmo, fp, utc+N")
     a = ap.parse_args()
     global LABEL, BRIDGE_PEERS, STATE, MILESTONES, SL_HINT
     LABEL = a.label
@@ -332,12 +363,18 @@ def main() -> int:
     # NO m.shutdown() anywhere: bridge 18815 is shared.
     if a.weekly:
         subj, body = weekly(m)
+        if not a.no_prop and STATE.exists():
+            from src.v5.prop_watch import weekly_line  # noqa: PLC0415
+            prop = json.loads(STATE.read_text()).get("prop")
+            if prop:
+                body += "\n" + weekly_line(prop, daily=a.daily_dd / 100)
         print(subj + "\n" + body)
         if not a.dry:
             notify(subj, body, f"{subj}\n{body}")
         return 0
     orders, positions = snapshot(m)
     prev = json.loads(STATE.read_text()) if STATE.exists() else None
+    prop = None if a.no_prop else prop_check(m, a, (prev or {}).get("prop"))
     if prev is None:
         print(f"first run: recording {len(orders)} order(s), {len(positions)} position(s) silently")
     else:
@@ -359,7 +396,7 @@ def main() -> int:
         if zz.get("executed") is not False:          # a dry-run state must not consume the bar
             zz_bar = zz.get("last_bar", zz_bar)
     if not a.dry:
-        STATE.write_text(json.dumps(dict(orders=orders, positions=positions, zz_bar=zz_bar,
+        STATE.write_text(json.dumps(dict(orders=orders, positions=positions, zz_bar=zz_bar, prop=prop,
                                          at=datetime.now(timezone.utc).isoformat()), indent=1))
     return 0
 
