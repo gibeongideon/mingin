@@ -50,13 +50,14 @@ BRIDGE_PEERS = PEERS_BY_PORT[18815]
 # ZigZag probability alerts (user 2026-11-09): WATCH at P >= 0.55, SIGNAL at the config threshold
 # (0.60, where the bot itself places the order). Read from the bot's own state file, once per H1 bar.
 ZZ_STATE_BY_PORT = {18815: "zigzag_trail_switch_state.json", 18817: "zigzag_trail_darwinex_state.json",
-                    18814: "zigzag_trail_ftmo_b_state.json"}
+                    18814: "zigzag_trail_ftmo_b_state.json", 18821: "zigzag_switch2_b_state.json",
+                    18823: "zigzag_switch4_b_state.json"}
 ZZ_WATCH = 0.55
 # PER-ARM STATE (§3eu A/B). The ZigZag signal is shared, but arm V applies a downside-vol SIZE
 # DIAL on top of it, and that decision is only visible in the arm's own state file. Without this
 # the phone shows two near-identical TRADED messages whose only difference is a lot size the
 # reader has to divide by hand to interpret.
-ARM_STATE = {360613: "zigzag_trail_ftmo_v_state.json"}
+ARM_STATE = {360613: "zigzag_trail_ftmo_v_state.json", 360628: "zigzag_switch2_v_state.json"}
 
 
 def arm_note(magic: int) -> str:
