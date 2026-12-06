@@ -1,0 +1,17 @@
+FAMILY B (pre-registered, DISCOVERY 2005-2024): the pack's daily tags (vendor find_setups, bit-exact)
+  universe 507 tickers (S&P 500 current members + SPY/QQQ + sector ETFs), 2005-01-01 -> 2024-12-30; CFD cost median 63.9bp/side-spread
+
+B1 standalone swing (long-only; excess = book - equal-weight universe on invested days)
+  oversold_bounce_h10    n    218 inv   46%  SR gross +1.99 real +1.98 cfd +1.92 (EW univ +3.79)  excess SR +0.28 t +0.42 (net-real t +0.29, family p 0.975)  H1 +1.85 H2 +2.11
+  breakout_20d_h10       n  15411 inv   87%  SR gross +3.24 real +3.23 cfd +3.02 (EW univ +3.79)  excess SR +0.10 t +0.15 (net-real t -0.25, family p 0.996)  H1 +2.45 H2 +3.90
+  breakout_20d_h5        n  15987 inv   84%  SR gross +3.06 real +3.04 cfd +2.72 (EW univ +3.79)  excess SR -0.17 t -0.26 (net-real t -0.88, family p 1.000)  H1 +2.48 H2 +3.53
+  oversold_bounce_h1     n    227 inv   18%  SR gross +0.45 real +0.44 cfd +0.20 (EW univ +3.79)  excess SR -0.27 t -0.41 (net-real t -0.86, family p 1.000)  H1 +0.85 H2 -0.01
+  reclaim_ma20_h5        n   2940 inv   82%  SR gross +2.70 real +2.68 cfd +2.46 (EW univ +3.79)  excess SR -0.51 t -0.78 (net-real t -1.28, family p 1.000)  H1 +1.82 H2 +3.60
+  oversold_bounce_h5     n    222 inv   37%  SR gross +0.97 real +0.97 cfd +0.87 (EW univ +3.79)  excess SR -0.53 t -0.82 (net-real t -1.00, family p 1.000)  H1 +0.75 H2 +1.18
+  reclaim_ma20_h10       n   2826 inv   85%  SR gross +2.79 real +2.78 cfd +2.64 (EW univ +3.79)  excess SR -0.60 t -0.92 (net-real t -1.26, family p 1.000)  H1 +1.78 H2 +3.77
+  reclaim_ma20_h1        n   3034 inv   58%  SR gross +1.76 real +1.72 cfd +0.93 (EW univ +3.79)  excess SR -1.09 t -1.67 (net-real t -3.29, family p 1.000)  H1 +0.89 H2 +2.49
+  bull_flag_h1           n    936 inv   47%  SR gross +1.82 real +1.78 cfd +0.73 (EW univ +3.79)  excess SR -1.62 t -2.48 (net-real t -4.48, family p 1.000)  H1 +1.64 H2 +1.92
+  breakout_20d_h1        n  16770 inv   74%  SR gross +1.86 real +1.81 cfd +0.58 (EW univ +3.79)  excess SR -1.67 t -2.57 (net-real t -4.91, family p 1.000)  H1 +1.47 H2 +2.10
+  bull_flag_h10          n    878 inv   68%  SR gross +2.51 real +2.50 cfd +2.21 (EW univ +3.79)  excess SR -2.37 t -3.64 (net-real t -4.20, family p 1.000)  H1 +2.20 H2 +2.77
+  bull_flag_h5           n    896 inv   62%  SR gross +2.42 real +2.41 cfd +1.98 (EW univ +3.79)  excess SR -2.93 t -4.49 (net-real t -5.34, family p 1.000)  H1 +2.75 H2 +2.11
+  family null 95% 2.68

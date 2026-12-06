@@ -1,0 +1,7 @@
+[Unit]
+Description=NAS100 ORB executor (V5_FINDINGS §3fd) - Switch 40082928 demo, magic 360632
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/trader/MT5
+ExecStart=/home/trader/MT5/deploy/nas-orb-switch3.sh
