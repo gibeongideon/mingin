@@ -1,0 +1,25 @@
+PHASE 3: survivors combined with the live book (each sleeve at 10% vol, equal risk)
+  common window 2016-01-01 -> 2026-11-12 (2835 weekdays)
+  BOOK  alone: SR +1.47  maxDD -9.2% (own vol)
+  PDH   alone: SR +0.91  maxDD -16.7% (own vol)
+  NAS   alone: SR +1.24  maxDD -41.0% (own vol)
+  BTCO  alone: SR +0.88  maxDD -69.9% (own vol)
+
+  correlation (daily):
+       BOOK    PDH    NAS   BTCO
+BOOK  1.000  0.427  0.037  0.130
+PDH   0.427  1.000  0.004  0.020
+NAS   0.037  0.004  1.000  0.055
+BTCO  0.130  0.020  0.055  1.000
+
+  combination                  SR full   maxDD   holdout SR   matched-vol t vs BOOK
+  BOOK                           +1.47   -12.9%     +0.20       +0.00
+  BOOK+PDH                       +1.41   -12.3%     +0.40       -0.38
+  BOOK+NAS                       +1.89    -9.8%     +0.37       +1.85
+  BOOK+BTCO                      +1.57    -9.1%     +0.29       +0.45
+  BOOK+PDH+NAS                   +1.83   -11.0%     +0.49       +1.64
+  BOOK+PDH+BTCO                  +1.60   -10.1%     +0.44       +0.63
+  BOOK+NAS+BTCO                  +1.94    -7.6%     +0.42       +1.82
+  BOOK+PDH+NAS+BTCO              +1.95    -8.7%     +0.52       +2.03
+
+  PATH TO 3: best combination BOOK+PDH+NAS+BTCO SR +1.95. With mean pairwise corr +0.11, N equal sleeves of Sharpe s give s*sqrt(N/(1+(N-1)rho)); reaching 3.0 at s = 0.8 needs N = infinite (corr too high) independent sleeves.

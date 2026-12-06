@@ -1,0 +1,8 @@
+FAMILY C (pre-registered): Time Machine verdict as a trade gate, event set fixed, vs random drop
+  stocks real-share PACK TM    kept  300/1009  EV kept +0.080R dropped +0.032R (all +0.047)  SR all +1.15 -> gated +1.13 (H1 +1.43 H2 +0.81)  vs random drop: SR pctile 76, EV pctile 76
+  stocks real-share SESSION TM kept  383/1009  EV kept +0.080R dropped +0.026R (all +0.047)  SR all +1.15 -> gated +1.30 (H1 +0.86 H2 +1.81)  vs random drop: SR pctile 79, EV pctile 82
+  stocks Switch CFD PACK TM    kept  300/1009  EV kept -0.109R dropped -0.120R (all -0.117)  SR all -2.85 -> gated -1.53 (H1 -1.47 H2 -1.58)  vs random drop: SR pctile 61, EV pctile 57
+  stocks Switch CFD SESSION TM kept  383/1009  EV kept -0.104R dropped -0.125R (all -0.117)  SR all -2.85 -> gated -1.66 (H1 -1.96 H2 -1.35)  vs random drop: SR pctile 62, EV pctile 64
+  correlation of TM lean with realised R: PACK +0.014, SESSION +0.011
+  NAS100 OR60 survivor [EXPLORATORY, TM at a 3R reference] PACK TM    kept 240/3070  EV kept +0.168R dropped +0.162R  SR +0.83 -> +0.25  vs random drop SR pctile 52
+  NAS100 OR60 survivor [EXPLORATORY, TM at a 3R reference] SESSION TM kept 522/3070  EV kept +0.242R dropped +0.146R  SR +0.83 -> +0.49  vs random drop SR pctile 79

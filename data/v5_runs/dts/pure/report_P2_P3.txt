@@ -1,0 +1,53 @@
+DAY-TRADER-SKILL ORB, PURE (pack defaults; stop-first same-bar rule = pessimistic bound)
+
+P2 SPX500USD: 5676 full NY sessions 2003-03-21 -> 2026-11-12
+  1R gross                           n   4220  hit  47.6% (b/e 50.0%)  EV -0.015R  SR  -0.21  H1 -0.52 H2 +0.11  maxDD  -76.4%
+  1R Switch CFD                      n   4220  hit  47.6% (b/e 50.0%)  EV -0.468R  SR  -6.02  H1 -8.47 H2 -3.58  maxDD -100.0%
+    baselines (gross EV/trade): bracket -0.015R | same entry to 15:55 +0.065R | random entry to 15:55 +0.095R | spread/R median 0.395
+  2R gross                           n   4220  hit  28.0% (b/e 33.3%)  EV +0.013R  SR  +0.13  H1 -0.14 H2 +0.39  maxDD  -74.0%
+  2R Switch CFD                      n   4220  hit  28.0% (b/e 33.3%)  EV -0.440R  SR  -4.29  H1 -6.26 H2 -2.34  maxDD -100.0%
+    baselines (gross EV/trade): bracket +0.013R | same entry to 15:55 +0.065R | random entry to 15:55 +0.051R | spread/R median 0.395
+
+P2 NAS100USD: 5834 full NY sessions 2003-03-21 -> 2026-11-12
+  1R gross                           n   4221  hit  47.3% (b/e 50.0%)  EV +0.004R  SR  +0.05  H1 -0.34 H2 +0.44  maxDD  -59.6%
+  1R Switch CFD                      n   4221  hit  47.3% (b/e 50.0%)  EV -0.231R  SR  -3.09  H1 -5.30 H2 -0.84  maxDD -100.0%
+    baselines (gross EV/trade): bracket +0.004R | same entry to 15:55 +0.070R | random entry to 15:55 -0.028R | spread/R median 0.200
+  2R gross                           n   4221  hit  25.7% (b/e 33.3%)  EV +0.009R  SR  +0.10  H1 -0.21 H2 +0.40  maxDD  -76.4%
+  2R Switch CFD                      n   4221  hit  25.7% (b/e 33.3%)  EV -0.225R  SR  -2.27  H1 -3.98 H2 -0.55  maxDD -100.0%
+    baselines (gross EV/trade): bracket +0.009R | same entry to 15:55 +0.070R | random entry to 15:55 -0.004R | spread/R median 0.200
+
+P2 US30USD: 5843 full NY sessions 2003-03-21 -> 2026-11-12
+  1R gross                           n   4193  hit  48.6% (b/e 50.0%)  EV +0.027R  SR  +0.37  H1 +0.23 H2 +0.52  maxDD  -34.4%
+  1R Switch CFD                      n   4193  hit  48.6% (b/e 50.0%)  EV -0.067R  SR  -0.92  H1 -1.58 H2 -0.22  maxDD  -95.5%
+    baselines (gross EV/trade): bracket +0.027R | same entry to 15:55 +0.056R | random entry to 15:55 +0.069R | spread/R median 0.080
+  2R gross                           n   4193  hit  27.6% (b/e 33.3%)  EV +0.030R  SR  +0.30  H1 +0.19 H2 +0.42  maxDD  -46.1%
+  2R Switch CFD                      n   4193  hit  27.6% (b/e 33.3%)  EV -0.064R  SR  -0.65  H1 -1.14 H2 -0.13  maxDD  -97.5%
+    baselines (gross EV/trade): bracket +0.030R | same entry to 15:55 +0.056R | random entry to 15:55 -0.031R | spread/R median 0.080
+
+P2 US2000USD: 5837 full NY sessions 2003-03-21 -> 2026-11-12
+  1R gross                           n   3978  hit  48.9% (b/e 50.0%)  EV +0.045R  SR  +0.61  H1 +0.61 H2 +0.61  maxDD  -22.6%
+  1R Switch CFD                      n   3978  hit  48.9% (b/e 50.0%)  EV -0.379R  SR  -4.83  H1 -6.76 H2 -2.85  maxDD -100.0%
+    baselines (gross EV/trade): bracket +0.045R | same entry to 15:55 +0.064R | random entry to 15:55 +0.102R | spread/R median 0.371
+  2R gross                           n   3978  hit  26.2% (b/e 33.3%)  EV +0.072R  SR  +0.71  H1 +0.84 H2 +0.58  maxDD  -38.0%
+  2R Switch CFD                      n   3978  hit  26.2% (b/e 33.3%)  EV -0.353R  SR  -3.42  H1 -4.76 H2 -2.01  maxDD -100.0%
+    baselines (gross EV/trade): bracket +0.072R | same entry to 15:55 +0.064R | random entry to 15:55 +0.014R | spread/R median 0.371
+  P2 4-index equal-weight book 1R gross: SR +0.29 H1 -0.01 H2 +0.62 maxDD -38.0%
+  P2 4-index equal-weight book 1R Switch CFD: SR -5.47 H1 -8.03 H2 -2.84 maxDD -100.0%
+  P2 4-index equal-weight book 2R gross: SR +0.42 H1 +0.21 H2 +0.64 maxDD -39.2%
+  P2 4-index equal-weight book 2R Switch CFD: SR -3.66 H1 -5.51 H2 -1.75 maxDD -100.0%
+
+P3 XAUUSD: 5028 full NY sessions 2006-05-18 -> 2026-11-12
+  1R gross                           n   3506  hit  46.8% (b/e 50.0%)  EV -0.007R  SR  -0.09  H1 -0.63 H2 +0.46  maxDD  -67.5%
+  1R Switch CFD                      n   3506  hit  46.8% (b/e 50.0%)  EV -0.132R  SR  -1.79  H1 -2.55 H2 -1.02  maxDD  -99.2%
+    baselines (gross EV/trade): bracket -0.007R | same entry to 15:55 +0.083R | random entry to 15:55 -0.028R | spread/R median 0.105
+  2R gross                           n   3506  hit  26.7% (b/e 33.3%)  EV -0.006R  SR  -0.06  H1 -0.53 H2 +0.42  maxDD  -75.6%
+  2R Switch CFD                      n   3506  hit  26.7% (b/e 33.3%)  EV -0.132R  SR  -1.32  H1 -1.96 H2 -0.68  maxDD  -99.3%
+    baselines (gross EV/trade): bracket -0.006R | same entry to 15:55 +0.083R | random entry to 15:55 +0.125R | spread/R median 0.105
+
+P3 BTCUSD: 2879 full NY sessions 2016-01-01 -> 2026-11-12
+  1R gross                           n   2038  hit  50.8% (b/e 50.0%)  EV +0.048R  SR  +0.65  H1 +1.26 H2 +0.04  maxDD  -22.7%
+  1R Switch CFD                      n   2038  hit  50.8% (b/e 50.0%)  EV -0.111R  SR  -1.51  H1 -1.50 H2 -1.51  maxDD  -91.3%
+    baselines (gross EV/trade): bracket +0.048R | same entry to 15:55 +0.606R | random entry to 15:55 +0.168R | spread/R median 0.116
+  2R gross                           n   2038  hit  33.9% (b/e 33.3%)  EV +0.124R  SR  +1.18  H1 +2.25 H2 +0.06  maxDD  -29.6%
+  2R Switch CFD                      n   2038  hit  33.9% (b/e 33.3%)  EV -0.035R  SR  -0.34  H1 +0.37 H2 -1.08  maxDD  -85.9%
+    baselines (gross EV/trade): bracket +0.124R | same entry to 15:55 +0.606R | random entry to 15:55 +0.115R | spread/R median 0.116

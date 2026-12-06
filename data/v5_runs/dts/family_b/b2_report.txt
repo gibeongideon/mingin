@@ -1,0 +1,13 @@
+FAMILY B2: pack daily tags (prior close) as a pre-filter on the stock ORB default cell, vs random filters
+
+ real-share: all ORB triggers -> SR +1.29, EV +0.050R
+  breakout_20d     n  5244  EV -0.095R  SR -2.35 (H1 -0.63 H2 -3.94)  random-filter pctile 0 (median -0.41)
+  bull_flag        n  1753  EV +0.009R  SR +0.21 (H1 +0.59 H2 -0.14)  random-filter pctile 96 (median -1.02)
+  reclaim_ma20     n  2363  EV +0.000R  SR +0.00 (H1 -0.71 H2 +0.67)  random-filter pctile 89 (median -0.92)
+  oversold_bounce  n   744  EV -0.044R  SR -0.76 (H1 +0.13 H2 -1.65)  random-filter pctile 69 (median -1.14)
+
+ Switch CFD: all ORB triggers -> SR -2.79, EV -0.110R
+  breakout_20d     n  5244  EV -0.370R  SR -8.13 (H1 -4.16 H2 -12.28)  random-filter pctile 8 (median -7.19)
+  bull_flag        n  1753  EV -0.336R  SR -5.80 (H1 -2.04 H2 -8.78)  random-filter pctile 100 (median -7.95)
+  reclaim_ma20     n  2363  EV -0.329R  SR -6.56 (H1 -3.34 H2 -9.53)  random-filter pctile 97 (median -7.90)
+  oversold_bounce  n   744  EV -0.357R  SR -4.78 (H1 -1.66 H2 -7.27)  random-filter pctile 100 (median -6.89)

@@ -1,0 +1,63 @@
+FAMILY E (pre-registered transfer, DISCOVERY < 2025-11-14): frozen cell OR60_atr1_EOD_v1.5
+
+frozen OR60_atr1_EOD_v1.5
+  [frozen OR60_atr1_EOD_v1.5] family max-stat: best NET cell SPX500USD_NY t +2.83 -> p 0.097; best GROSS t +3.94 (SPX500USD_NY) -> p 0.006  (null 95% 3.03)
+  BTCUSD_NY      2016-01-01 n   460  EV +0.797R (drift +0.193, cost 0.214R)  SR gross +1.07 net +0.79 2x +0.50  H1 +1.00 H2 +0.50  PASS-candidate
+  SPX500USD_NY   2003-03-21 n   317  EV +0.663R (drift +0.135, cost 0.188R)  SR gross +0.85 net +0.62 2x +0.38  H1 +0.81 H2 +0.41  PASS-candidate
+  XAUUSD_NY      2006-05-18 n   693  EV +0.278R (drift +0.042, cost 0.061R)  SR gross +0.60 net +0.47 2x +0.34  H1 +0.53 H2 +0.40  PASS-candidate
+  US30USD_NY     2003-03-21 n   276  EV +0.322R (drift +0.126, cost 0.049R)  SR gross +0.44 net +0.37 2x +0.31  H1 +0.41 H2 +0.33  PASS-candidate
+  NAS100USD_NY   2003-03-21 n   277  EV +0.268R (drift +0.076, cost 0.044R)  SR gross +0.35 net +0.30 2x +0.24  H1 +0.47 H2 +0.08  PASS-candidate
+  XAUEUR_NY      2006-03-20 n   586  EV +0.291R (drift -0.005, cost 0.159R)  SR gross +0.51 net +0.23 2x -0.05  H1 +0.62 H2 -0.28  
+  DE30EUR_LDN    2003-04-14 n   914  EV +0.140R (drift +0.013, cost 0.072R)  SR gross +0.40 net +0.20 2x -0.01  H1 +0.37 H2 -0.04  
+  XAGUSD_NY      2006-08-28 n   598  EV +0.274R (drift -0.016, cost 0.269R)  SR gross +0.55 net +0.01 2x -0.53  H1 +0.09 H2 -0.12  
+  XAUUSD_LDN     2006-04-04 n  2168  EV +0.076R (drift -0.000, cost 0.083R)  SR gross +0.26 net -0.02 2x -0.31  H1 +0.31 H2 -0.41  
+  DE30EUR_NY     2005-11-21 n   279  EV +0.018R (drift +0.222, cost 0.070R)  SR gross +0.03 net -0.10 2x -0.23  H1 -0.21 H2 +0.03  
+  WTICOUSD_NY    2006-06-19 n  1807  EV +0.122R (drift +0.125, cost 0.173R)  SR gross +0.53 net -0.22 2x -0.97  H1 +0.40 H2 -1.21  
+  GBPUSD_NY      2005-01-03 n   683  EV +0.078R (drift +0.174, cost 0.177R)  SR gross +0.19 net -0.24 2x -0.67  H1 +0.18 H2 -0.70  
+  US2000USD_NY   2003-03-21 n   325  EV +0.072R (drift +0.086, cost 0.273R)  SR gross +0.13 net -0.34 2x -0.79  H1 -0.56 H2 -0.09  
+  GBPJPY_NY      2005-01-03 n   580  EV +0.033R (drift +0.250, cost 0.182R)  SR gross +0.08 net -0.37 2x -0.81  H1 -0.57 H2 -0.22  
+  USDCAD_NY      2005-01-03 n   604  EV -0.025R (drift -0.079, cost 0.165R)  SR gross -0.06 net -0.46 2x -0.86  H1 -0.56 H2 -0.39  
+  EURUSD_NY      2005-01-03 n   580  EV -0.046R (drift +0.129, cost 0.194R)  SR gross -0.11 net -0.56 2x -1.00  H1 -0.66 H2 -0.49  
+  USDCHF_NY      2005-01-03 n   575  EV +0.003R (drift -0.079, cost 0.264R)  SR gross +0.01 net -0.66 2x -1.30  H1 -0.27 H2 -1.15  
+  USDJPY_NY      2005-01-03 n   428  EV -0.151R (drift +0.091, cost 0.209R)  SR gross -0.30 net -0.71 2x -1.10  H1 -0.99 H2 -0.44  
+  AU200AUD_NY    2007-07-26 n   115  EV +0.034R (drift +0.199, cost 0.417R)  SR gross +0.06 net -0.72 2x -1.40  H1 -0.62 H2 -0.92  
+  EURJPY_NY      2005-01-03 n   485  EV -0.075R (drift +0.226, cost 0.215R)  SR gross -0.19 net -0.73 2x -1.24  H1 -1.00 H2 -0.44  
+  JP225USD_NY    2005-10-06 n   227  EV -0.130R (drift +0.029, cost 0.213R)  SR gross -0.28 net -0.74 2x -1.17  H1 -0.42 H2 -1.64  
+  AUDUSD_NY      2005-01-03 n   631  EV -0.047R (drift +0.103, cost 0.299R)  SR gross -0.11 net -0.81 2x -1.47  H1 -1.05 H2 -0.67  
+  BCOUSD_NY      2006-02-01 n  1500  EV +0.045R (drift +0.096, cost 0.237R)  SR gross +0.19 net -0.81 2x -1.79  H1 -0.58 H2 -1.20  
+  AUDJPY_NY      2005-01-03 n   500  EV -0.210R (drift +0.176, cost 0.237R)  SR gross -0.51 net -1.07 2x -1.59  H1 -1.02 H2 -1.12  
+  EURGBP_NY      2005-01-03 n   498  EV -0.163R (drift -0.032, cost 0.285R)  SR gross -0.40 net -1.09 2x -1.73  H1 -1.54 H2 -0.85  
+  UK100GBP_LDN   2003-03-24 n   678  EV +0.104R (drift +0.008, cost 0.619R)  SR gross +0.25 net -1.20 2x -2.43  H1 -1.35 H2 -1.04  
+  NZDUSD_NY      2005-01-03 n   804  EV -0.216R (drift +0.030, cost 0.331R)  SR gross -0.73 net -1.79 2x -2.72  H1 -1.83 H2 -1.77  
+  UK100GBP_NY    2008-06-03 n   599  EV -0.158R (drift +0.230, cost 0.602R)  SR gross -0.56 net -2.45 2x -3.76  H1 -2.40 H2 -2.54  
+
+EXPLORATORY nas-cell OR60_atr1_EOD_v0
+  [EXPLORATORY nas-cell OR60_atr1_EOD_v0] family max-stat: best NET cell BTCUSD_NY t +3.99 -> p 0.000; best GROSS t +5.27 (BTCUSD_NY) -> p 0.000  (null 95% 2.87)
+  BTCUSD_NY      2016-01-01 n  1336  EV +0.871R (drift +0.198, cost 0.211R)  SR gross +1.64 net +1.25 2x +0.85  H1 +1.56 H2 +0.83  PASS-candidate
+  NAS100USD_NY   2003-03-21 n  3083  EV +0.211R (drift +0.087, cost 0.046R)  SR gross +1.08 net +0.85 2x +0.61  H1 +0.32 H2 +1.36  PASS-candidate
+  DE30EUR_NY     2005-11-21 n  2424  EV +0.156R (drift +0.218, cost 0.068R)  SR gross +0.80 net +0.45 2x +0.10  H1 +0.42 H2 +0.48  
+  US30USD_NY     2003-03-21 n  2943  EV +0.119R (drift +0.137, cost 0.047R)  SR gross +0.61 net +0.37 2x +0.13  H1 -0.06 H2 +0.80  
+  XAUUSD_NY      2006-05-18 n  2317  EV +0.126R (drift +0.043, cost 0.061R)  SR gross +0.51 net +0.26 2x +0.01  H1 +0.51 H2 -0.06  
+  DE30EUR_LDN    2003-04-14 n  2984  EV +0.087R (drift +0.041, cost 0.071R)  SR gross +0.43 net +0.08 2x -0.28  H1 +0.31 H2 -0.17  
+  XAUUSD_LDN     2006-04-04 n  2541  EV +0.077R (drift -0.027, cost 0.085R)  SR gross +0.26 net -0.03 2x -0.32  H1 +0.32 H2 -0.46  
+  WTICOUSD_NY    2006-06-19 n  2722  EV +0.146R (drift +0.135, cost 0.170R)  SR gross +0.75 net -0.12 2x -0.99  H1 +0.01 H2 -0.27  
+  SPX500USD_NY   2003-03-21 n  2994  EV +0.135R (drift +0.137, cost 0.176R)  SR gross +0.69 net -0.21 2x -1.11  H1 -0.65 H2 +0.20  
+  BCOUSD_NY      2006-02-01 n  2400  EV +0.158R (drift +0.107, cost 0.231R)  SR gross +0.79 net -0.36 2x -1.51  H1 -0.16 H2 -0.61  
+  GBPUSD_NY      2005-01-03 n  1869  EV +0.088R (drift +0.182, cost 0.180R)  SR gross +0.36 net -0.38 2x -1.11  H1 -0.15 H2 -0.64  
+  XAGUSD_NY      2006-08-28 n  2007  EV +0.157R (drift -0.027, cost 0.269R)  SR gross +0.65 net -0.47 2x -1.58  H1 -0.19 H2 -0.82  
+  XAUEUR_NY      2006-03-20 n  2490  EV +0.028R (drift -0.005, cost 0.153R)  SR gross +0.13 net -0.58 2x -1.29  H1 -0.64 H2 -0.51  
+  EURUSD_NY      2005-01-03 n  1705  EV +0.047R (drift +0.135, cost 0.198R)  SR gross +0.20 net -0.64 2x -1.46  H1 -0.45 H2 -0.87  
+  JP225USD_NY    2005-10-06 n  1569  EV +0.054R (drift -0.043, cost 0.227R)  SR gross +0.29 net -0.92 2x -2.11  H1 -0.81 H2 -1.06  
+  EURJPY_NY      2005-01-03 n  1871  EV -0.022R (drift +0.227, cost 0.205R)  SR gross -0.10 net -1.05 2x -1.97  H1 -1.19 H2 -0.89  
+  US2000USD_NY   2003-03-21 n  2980  EV +0.071R (drift +0.106, cost 0.290R)  SR gross +0.39 net -1.20 2x -2.73  H1 -1.14 H2 -1.26  
+  AUDUSD_NY      2005-01-03 n  2080  EV +0.018R (drift +0.099, cost 0.290R)  SR gross +0.08 net -1.22 2x -2.48  H1 -1.15 H2 -1.30  
+  GBPJPY_NY      2005-01-03 n  2297  EV -0.056R (drift +0.257, cost 0.180R)  SR gross -0.29 net -1.23 2x -2.14  H1 -2.10 H2 -0.50  
+  USDJPY_NY      2005-01-03 n  1492  EV -0.133R (drift +0.097, cost 0.202R)  SR gross -0.56 net -1.40 2x -2.21  H1 -2.00 H2 -0.76  
+  USDCAD_NY      2005-01-03 n  1843  EV -0.149R (drift -0.080, cost 0.164R)  SR gross -0.69 net -1.44 2x -2.17  H1 -1.35 H2 -1.57  
+  USDCHF_NY      2005-01-03 n  1803  EV -0.076R (drift -0.079, cost 0.267R)  SR gross -0.33 net -1.49 2x -2.60  H1 -1.16 H2 -1.95  
+  EURGBP_NY      2005-01-03 n  1308  EV -0.137R (drift -0.044, cost 0.288R)  SR gross -0.55 net -1.68 2x -2.74  H1 -2.17 H2 -1.25  
+  AU200AUD_NY    2007-07-26 n   939  EV +0.075R (drift +0.198, cost 0.399R)  SR gross +0.40 net -1.71 2x -3.69  H1 -1.71 H2 -1.71  
+  AUDJPY_NY      2005-01-03 n  2469  EV -0.120R (drift +0.177, cost 0.231R)  SR gross -0.64 net -1.85 2x -3.01  H1 -2.68 H2 -1.02  
+  NZDUSD_NY      2005-01-03 n  2226  EV -0.151R (drift +0.026, cost 0.329R)  SR gross -0.76 net -2.39 2x -3.91  H1 -2.86 H2 -1.91  
+  UK100GBP_LDN   2003-03-24 n  2843  EV +0.031R (drift +0.001, cost 0.592R)  SR gross +0.15 net -2.74 2x -5.31  H1 -2.48 H2 -3.01  
+  UK100GBP_NY    2008-06-03 n  2199  EV +0.041R (drift +0.194, cost 0.569R)  SR gross +0.23 net -2.86 2x -5.56  H1 -2.43 H2 -3.35  

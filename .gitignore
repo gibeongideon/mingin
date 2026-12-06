@@ -66,3 +66,5 @@ data/v5_runs/scalp_bot/*.joblib
 external/
 data/v5_runs/dts/cache/
 .venv/
+data/daily_free/
+data/house_ptr/

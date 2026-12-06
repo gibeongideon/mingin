@@ -1,0 +1,91 @@
+FAMILY A (pre-registered, DISCOVERY ONLY): 192 ORB cells per source
+
+STOCKS 274 names, 2024-05-28 -> 2025-11-05 (359 days), pack book 3/day
+  [stocks, Switch CFD cost] family max-stat: best NET cell OR5_atr2_EOD_v1.5 t -0.90 -> p 1.000; best GROSS t +3.04 (OR5_atr2_2R_v1.5) -> p 0.062  (null 95% 3.11)
+  [stocks, real-share cost] family max-stat: best NET cell OR5_atr2_2R_v1.5 t +2.74 -> p 0.120; best GROSS t +3.04 (OR5_atr2_2R_v1.5) -> p 0.062  (null 95% 3.11)
+
+SPX500USD: 5428 discovery sessions 2003-03-21 -> 2025-11-13
+  [SPX500USD] family max-stat: best NET cell OR60_or_low0_3R_v2 t -0.35 -> p 1.000; best GROSS t +3.94 (OR60_atr1_EOD_v1.5) -> p 0.003  (null 95% 3.16)
+
+NAS100USD: 5587 discovery sessions 2003-03-21 -> 2025-11-13
+  [NAS100USD] family max-stat: best NET cell OR60_or_low0_EOD_v2 t -0.36 -> p 1.000; best GROSS t +5.10 (OR60_atr1_EOD_v0) -> p 0.000  (null 95% 3.21)
+
+US30USD: 5595 discovery sessions 2003-03-21 -> 2025-11-13
+  [US30USD] family max-stat: best NET cell OR5_atr1_3R_v2 t +1.24 -> p 0.936; best GROSS t +3.63 (OR5_atr1_EOD_v0) -> p 0.017  (null 95% 3.23)
+
+US2000USD: 5590 discovery sessions 2003-03-21 -> 2025-11-13
+  [US2000USD] family max-stat: best NET cell OR30_or_low0_1R_v2 t -0.71 -> p 1.000; best GROSS t +3.59 (OR15_atr2_3R_v0) -> p 0.017  (null 95% 3.20)
+
+4-INDEX EQUAL-WEIGHT BOOK
+  [4-index book] family max-stat: best NET cell OR60_or_mid0_3R_v2 t -1.15 -> p 1.000; best GROSS t +4.37 (OR60_atr1_EOD_v0) -> p 0.000  (null 95% 3.04)
+
+TOP 8 by NET Sharpe per source (discovery):
+ NAS100USD
+   OR60_or_low0_EOD_v2                n   117  EV +0.075R (drift +0.014)  SR gross +0.19 net -0.08 2x -0.33  H1 -0.24 H2 +0.09
+   OR60_or_low0_2R_v2                 n   117  EV +0.070R (drift +0.014)  SR gross +0.20 net -0.09 2x -0.37  H1 -0.25 H2 +0.09
+   OR60_or_low0_1R_v2                 n   117  EV +0.069R (drift +0.014)  SR gross +0.22 net -0.11 2x -0.42  H1 -0.25 H2 +0.07
+   OR60_or_low0_3R_v2                 n   117  EV +0.061R (drift +0.014)  SR gross +0.17 net -0.12 2x -0.39  H1 -0.24 H2 +0.03
+   OR60_or_mid0_3R_v2                 n   117  EV +0.101R (drift +0.022)  SR gross +0.20 net -0.12 2x -0.42  H1 -0.33 H2 +0.15
+   OR60_or_mid0_EOD_v2                n   117  EV +0.086R (drift +0.022)  SR gross +0.15 net -0.13 2x -0.40  H1 -0.43 H2 +0.16
+   OR30_or_low0_3R_v2                 n   143  EV +0.069R (drift +0.021)  SR gross +0.18 net -0.16 2x -0.48  H1 -0.45 H2 +0.24
+   OR60_atr1_EOD_v2                   n   114  EV +0.308R (drift +0.077)  SR gross +0.24 net -0.17 2x -0.56  H1 -0.42 H2 +0.05
+ NAS100USD-extra
+   OR15_or_mid0_1R_v0 SHORT           n  3821  EV +0.010R (drift -0.058)  SR gross +0.14 net -2.97 2x -5.63  H1 -4.44 H2 -1.43
+ SPX500USD
+   OR60_or_low0_3R_v2                 n   137  EV +0.116R (drift +0.026)  SR gross +0.29 net -0.08 2x -0.43  H1 -0.07 H2 -0.08
+   OR60_or_mid0_EOD_v2                n   137  EV +0.182R (drift +0.042)  SR gross +0.29 net -0.08 2x -0.43  H1 -0.07 H2 -0.08
+   OR60_or_low0_2R_v2                 n   137  EV +0.106R (drift +0.026)  SR gross +0.28 net -0.11 2x -0.48  H1 -0.03 H2 -0.16
+   OR60_atr1_EOD_v2                   n   132  EV +0.570R (drift +0.133)  SR gross +0.43 net -0.11 2x -0.61  H1 -0.42 H2 +0.10
+   OR60_or_low0_EOD_v2                n   137  EV +0.089R (drift +0.026)  SR gross +0.21 net -0.14 2x -0.48  H1 +0.03 H2 -0.29
+   OR60_or_mid0_3R_v2                 n   137  EV +0.139R (drift +0.042)  SR gross +0.27 net -0.18 2x -0.59  H1 -0.29 H2 -0.09
+   OR5_atr1_EOD_v2                    n   176  EV +0.440R (drift +0.124)  SR gross +0.43 net -0.19 2x -0.75  H1 -0.68 H2 +0.11
+   OR60_or_low0_3R_v1.5               n   328  EV +0.131R (drift +0.029)  SR gross +0.55 net -0.19 2x -0.90  H1 -0.13 H2 -0.26
+ SPX500USD-extra
+   OR15_or_mid0_1R_v0 SHORT           n  3886  EV -0.021R (drift -0.094)  SR gross -0.28 net -6.01 2x -9.95  H1 -7.87 H2 -4.10
+ US2000USD
+   OR30_or_low0_1R_v2                 n   220  EV +0.154R (drift +0.022)  SR gross +0.60 net -0.15 2x -0.84  H1 -0.50 H2 +0.43
+   OR30_or_low0_3R_v2                 n   220  EV +0.122R (drift +0.022)  SR gross +0.40 net -0.23 2x -0.83  H1 -0.47 H2 +0.10
+   OR30_or_low0_2R_v2                 n   220  EV +0.121R (drift +0.022)  SR gross +0.41 net -0.24 2x -0.85  H1 -0.44 H2 +0.05
+   OR30_or_low0_EOD_v2                n   220  EV +0.107R (drift +0.022)  SR gross +0.36 net -0.29 2x -0.89  H1 -0.48 H2 -0.01
+   OR30_or_mid0_3R_v2                 n   220  EV +0.164R (drift +0.034)  SR gross +0.40 net -0.34 2x -0.99  H1 -0.54 H2 -0.06
+   OR15_or_low0_1R_v2                 n   207  EV +0.127R (drift +0.024)  SR gross +0.46 net -0.34 2x -1.04  H1 -0.71 H2 +0.23
+   OR5_or_low0_3R_v2                  n   178  EV +0.144R (drift +0.033)  SR gross +0.33 net -0.35 2x -0.94  H1 -0.65 H2 +0.09
+   OR30_or_mid0_EOD_v2                n   220  EV +0.154R (drift +0.034)  SR gross +0.38 net -0.36 2x -1.01  H1 -0.49 H2 -0.17
+ US2000USD-extra
+   OR15_or_mid0_1R_v0 SHORT           n  3841  EV +0.031R (drift -0.065)  SR gross +0.42 net -4.96 2x -8.92  H1 -6.64 H2 -3.25
+ US30USD
+   OR5_atr1_3R_v2                     n   151  EV +0.337R (drift +0.119)  SR gross +0.47 net +0.27 2x +0.06  H1 +0.32 H2 +0.20
+   OR5_or_mid0_2R_v2                  n   151  EV +0.203R (drift +0.073)  SR gross +0.41 net +0.24 2x +0.06  H1 +0.57 H2 -0.18
+   OR60_atr1_EOD_v1.5                 n   276  EV +0.322R (drift +0.126)  SR gross +0.44 net +0.19 2x -0.06  H1 +0.13 H2 +0.26
+   OR5_or_mid0_3R_v2                  n   151  EV +0.192R (drift +0.073)  SR gross +0.34 net +0.19 2x +0.03  H1 +0.51 H2 -0.25
+   OR5_atr1_EOD_v2                    n   151  EV +0.347R (drift +0.119)  SR gross +0.32 net +0.18 2x +0.05  H1 +0.35 H2 -0.08
+   OR15_atr1_EOD_v2                   n   141  EV +0.299R (drift +0.117)  SR gross +0.28 net +0.15 2x +0.02  H1 +0.34 H2 -0.11
+   OR5_atr1_2R_v2                     n   151  EV +0.217R (drift +0.119)  SR gross +0.38 net +0.12 2x -0.14  H1 +0.13 H2 +0.12
+   OR5_or_low0_2R_v2                  n   154  EV +0.110R (drift +0.056)  SR gross +0.24 net +0.09 2x -0.06  H1 +0.48 H2 -0.41
+ US30USD-extra
+   OR15_or_mid0_1R_v0 SHORT           n  3885  EV -0.014R (drift -0.099)  SR gross -0.18 net -1.43 2x -2.64  H1 -1.80 H2 -1.04
+ index-book
+   OR60_or_mid0_3R_v2                 n     1  EV +nanR (drift +nan)  SR gross +0.22 net -0.25 2x -0.71  H1 -0.37 H2 -0.14
+   OR60_or_mid0_EOD_v2                n     1  EV +nanR (drift +nan)  SR gross +0.17 net -0.26 2x -0.67  H1 -0.27 H2 -0.25
+   OR60_or_low0_2R_v2                 n     1  EV +nanR (drift +nan)  SR gross +0.14 net -0.28 2x -0.69  H1 -0.23 H2 -0.32
+   OR60_or_low0_3R_v2                 n     1  EV +nanR (drift +nan)  SR gross +0.11 net -0.30 2x -0.71  H1 -0.21 H2 -0.39
+   OR60_or_low0_EOD_v2                n     1  EV +nanR (drift +nan)  SR gross +0.08 net -0.31 2x -0.69  H1 -0.19 H2 -0.42
+   OR15_or_low0_1R_v2                 n     1  EV +nanR (drift +nan)  SR gross +0.39 net -0.35 2x -1.04  H1 -0.62 H2 -0.08
+   OR30_or_low0_1R_v2                 n     1  EV +nanR (drift +nan)  SR gross +0.35 net -0.36 2x -1.04  H1 -0.77 H2 +0.06
+   OR60_or_mid0_2R_v2                 n     1  EV +nanR (drift +nan)  SR gross +0.17 net -0.37 2x -0.88  H1 -0.58 H2 -0.18
+ stocks
+   OR5_atr2_EOD_v1.5                  n  1074  EV +0.110R (drift +0.136)  SR gross +2.52 net -0.75 2x -3.90  H1 -0.32 H2 -1.19 real +2.29 (2x +2.06)
+   OR15_or_low0_1R_v0                 n  1074  EV +0.068R (drift +0.100)  SR gross +2.02 net -0.88 2x -3.69  H1 -1.43 H2 -0.34 real +1.77 (2x +1.52)
+   OR15_atr2_1R_v0                    n  1074  EV +0.071R (drift +0.104)  SR gross +2.05 net -0.92 2x -3.81  H1 -1.58 H2 -0.30 real +1.81 (2x +1.56)
+   OR5_atr2_3R_v1.5                   n  1074  EV +0.103R (drift +0.136)  SR gross +2.42 net -0.94 2x -4.16  H1 -0.66 H2 -1.21 real +2.18 (2x +1.95)
+   OR5_atr2_2R_v1.5                   n  1074  EV +0.102R (drift +0.136)  SR gross +2.54 net -1.00 2x -4.37  H1 -0.74 H2 -1.24 real +2.30 (2x +2.05)
+   OR15_atr2_2R_v0                    n  1074  EV +0.060R (drift +0.104)  SR gross +1.49 net -1.06 2x -3.56  H1 -1.99 H2 -0.23 real +1.28 (2x +1.06)
+   OR15_or_low0_2R_v0                 n  1074  EV +0.055R (drift +0.100)  SR gross +1.43 net -1.13 2x -3.65  H1 -1.13 H2 -1.13 real +1.21 (2x +0.99)
+   OR15_or_low0_EOD_v0                n  1074  EV +0.048R (drift +0.100)  SR gross +1.17 net -1.23 2x -3.59  H1 -1.38 H2 -1.10 real +0.96 (2x +0.76)
+ stocks-extra
+   OR15_or_mid0_1R_v0 SIP top20 relvol n  1073  EV +0.048R (drift +0.131)  SR gross +1.23 net -5.82 2x -10.09  H1 -3.61 H2 -7.89 real +0.39 (2x -0.45)
+   OR15_or_mid0_1R_v0 SHORT           n  1074  EV -0.058R (drift +0.187)  SR gross -1.46 net -6.10 2x -9.15  H1 -4.60 H2 -7.48 real -2.02 (2x -2.57)
+   OR15_or_mid0_1R_v0 BOTH            n  2148  EV +0.003R (drift +0.182)  SR gross +0.13 net -6.95 2x -11.93  H1 -6.01 H2 -7.85 real -0.60 (2x -1.34)
+   OR15_or_mid0_1R_v0 SIP top20 gap   n  1071  EV -0.002R (drift +0.095)  SR gross -0.05 net -8.55 2x -12.67  H1 -6.11 H2 -10.93 real -1.08 (2x -2.10)
+
+BEST 4-index-book cell by discovery net Sharpe (Family E input, frozen): OR60_or_mid0_3R_v2
