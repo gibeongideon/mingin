@@ -22,6 +22,7 @@ Every account has one Wine prefix, one Xvfb display and one rpyc port.
 | .mt5k | :109 | 18822 | Switch 40082928 (classic "s" suffix) | pure book 360629, NAS100 ORB 360632 (USTECs, 0.3% risk, from 2026-12-07) |
 | .mt5l | :110 | 18823 | Switch 40082929 (raw) | scalper 360631, ZigZag B 360630 |
 
+- Desk: `desk-brief.timer` Mon-Fri 13:00 UTC runs `scripts/desk.py --scope all --send` (read-only, Telegram). `scripts/forward_audit.py` audits live arms.
 - Stopped (units disabled, restart by enabling): FTMO .mt5c/18814, FundingPips .mt5e/18816, Goat .mt5h/18819, Goat Pay Later .mt5i/18820.
 - Units: `xvfbN.service`, `mt5-terminal-<name>.service` (oneshot, `scripts/start_mt5_<name>.sh`), and one `<bot>.timer` per bot (wrapper in `deploy/<bot>.sh`).
 - Python on the VPS: `~/miniconda3/envs/envmt5/bin/python` (3.10: no nested-quote f-strings).

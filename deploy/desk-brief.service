@@ -1,0 +1,7 @@
+[Unit]
+Description=Daily desk brief to Telegram (read-only)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/trader/MT5
+ExecStart=/home/trader/MT5/deploy/desk-brief.sh

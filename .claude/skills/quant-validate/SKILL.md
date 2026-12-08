@@ -58,16 +58,22 @@ Report every number beside its control, never alone.
 - **Report** the correlation matrix, combined SR and maxDD, the matched-vol t against the book, and the holdout slice.
 - **Diversification ceiling.** N sleeves of Sharpe s at mean correlation ρ give s·√(N/(1+(N−1)ρ)), which tends to s/√ρ. Sharpe 3 needs ρ < (s/3)².
 
-## Tools
+## Tools: ONE canonical library, `src/evaluation/controls.py`
+Import from it; never copy a control into a new script (the old per-script copies exist only for history).
+Its copies are pinned to their originals and to known answers by `tests/test_controls.py`.
+
 | need | call |
 |---|---|
-| reality check / max-stat | `scripts/v5_intraday_m1.py::reality_check(A, n, blk, seed)` |
-| signed max-stat | `scripts/v5_exog_signals.py::maxstat_signed` |
-| paired t / vol match | `scripts/v5_btc_two_cell.py::paired_t`, `vol_match` |
-| fixed event set | `scripts/v5_zigzag_two_axis_sizing.py::assert_fixed_event_set` |
-| DSR / PBO | `src/evaluation/dsr_pbo.py` |
-| walk-forward select | `src/evaluation/walk_forward_grid.py::walk_forward_select` |
-| lookahead probe | `src/evaluation/lookahead_probe.py` |
+| family significance (gross null, net statistic) | `controls.family_p(G, K)` (wraps `reality_check`) |
+| signed max-stat over cells | `controls.maxstat_signed(store, draws, block)` |
+| overlay / combination test | `controls.paired_t(a, b)` (matched vol) |
+| exit test | `controls.assert_fixed_event_set(control, candidate)` |
+| leak / bad-feed screens | `controls.intrabar_leak(d)`, `controls.daily_bar_check(idx)` |
+| baselines and placebos | `controls.drift_baseline`, `random_filter_pctile`, `placebo_pctile` |
+| the pass bar, printed | `controls.verdict_card(name, gross, cost, family=, baseline_ev=, ev=, holdout=, control_pctile=)` |
+| DSR / PBO / lookahead | re-exported: `controls.deflated_sharpe_ratio`, `pbo_cscv`, `probe_lookahead` |
+| does it earn a slot in the book? | `scripts/sleeve_test.py file.csv:COL` (see /sleeve-test) |
+| has it been tried? | `scripts/idea_intake.py words...` (see /idea-intake) |
 | intraday ORB engine | `scripts/dts_engine.py` (see /intraday-backtest) |
 | prop pass rate | see /prop-sim |
 

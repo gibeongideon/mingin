@@ -9770,3 +9770,47 @@ different way … select 10 most promising … especially the old ones. Plan fir
 - Expected behaviour: trades on about 55% of days; R sd 2.28; the right tail pays.
 
 **Skills written** (`.claude/skills/`): `quant-validate`, `intraday-backtest`, `prop-sim`, `mt5-deploy`. The pack's `trader-*` skills are installed verbatim.
+
+### §3fe — OUR OWN SKILL PACK (a portfolio pipeline) + the gold-first SLEEVE HUNT: 0 of 40 candidates earn a slot over BOOK+NAS (2026-12-08, prereg `data/v5_runs/sleeve_hunt/PREREG.md`, `scripts/dts_sleeve_hunt.py`)
+
+**Why a different pack.**
+- The day-trader-skill pack is a one-trade pipeline (scan → entry → exit → size → broker), and §3fd closed all of it except one sleeve.
+- What 150+ studies here proved pays is different: cost/financing, low-correlation sleeves, laws that kill false positives fast, and turning forward tests into decisions.
+- So our skills form a **portfolio pipeline**: `/idea-intake` → `/intraday-backtest` → `/quant-validate` → `/sleeve-test` → `/prop-sim` → `/mt5-deploy` → `/forward-audit` → `/xau-desk` / `/book-desk`. See `.claude/skills/README.md`.
+
+**Built.**
+- `src/evaluation/controls.py`: one canonical copy of every control that was copy-pasted across 4–8 scripts.
+  - `reality_check`, `family_p` (gross null, net statistic), `maxstat_signed`, `paired_t`/`vol_match`, `assert_fixed_event_set`, `intrabar_leak`, `daily_bar_check` (the Yahoo trap), `drift_baseline`, `random_filter_pctile`, `placebo_pctile`, `verdict_card`.
+  - Pinned by `tests/test_controls.py`: copies equal their originals; NAS net +0.85 / 2× +0.61; BOOK+NAS 1.89 / t +1.85.
+- `scripts/idea_intake.py`: searches memory, RANK and section titles; classifies hits DEAD/LIVE/LEAD/LAW; checks the census; writes the PREREG.
+  - Rejects ICT sweep, martingale, regime gate and the pack's tags with the right sections cited.
+- `scripts/sleeve_test.py`: marginal equal-risk lift over BOOK+NAS, matched-vol t, Sharpe-3 headroom ρ < (s/3)², Goat pass delta.
+  - Self-test NAS on BOOK: 1.47 → 1.89, t +1.85, 88.0 → 98.2%.
+  - BTC-ORB on BOOK+NAS: NO SLOT (t +0.32).
+- `scripts/forward_audit.py` and `scripts/desk.py` (VPS, read-only), plus the daily Telegram brief (`desk-brief.timer`, Mon–Fri 13:00 UTC).
+
+**Sleeve hunt H.**
+- 40 long-only intraday-flat candidates, each judged by MARGINAL lift over the live BOOK+NAS at equal risk (sleeve vols fixed on discovery):
+  - NY / London / Tokyo ORB, OR30 and OR60, on gold, BTC, SPX, US30, DAX and UK100
+  - the frozen PDH long leg on all 24 panel instruments
+- Discovery 2016-01..2025-11-13 (base SR +2.01); holdout 2025-11-14..2026-11-12 (base +0.37).
+- Family null over the 40 matched-vol t: 95% **3.04**.
+
+| result | numbers |
+|---|---|
+| best lift | ORB NY BTC OR30: SR 2.01 → 2.16, **t +0.80**, p 0.988, 2× cost t −0.50 |
+| next | PDH USDJPY t +0.79 (holdout t +2.34, but the holdout was spent in §3fa); PDH BTC t +0.78 |
+| gold | **all 7 gold candidates subtract** (best Tokyo OR60 t −0.46); PDH XAU on top of BOOK+NAS t −0.78 |
+| pass | **0 / 40**; the book stays BOOK+NAS |
+
+**Lessons.**
+1. With equal-risk weighting, a third sleeve must carry Sharpe above about 0.6 (at ρ ≈ 0) just to lift a 1.9 base. Proving that lift against a 40-way max-stat needs t > 3.
+   - Even BTC ORB at a standalone 1.06 shows up as a point lift (+0.15) that is pure selection noise.
+   - **The bar for a new sleeve is now very high, by construction.** Look for sleeves with standalone Sharpe ≥ 1 and ρ < 0.07, or for a different yardstick (prop pass, drawdown).
+2. Gold-only intraday sleeves overlap the gold leg of the book: the PDH-XAU correlation to the book is 0.44. They add nothing once NAS is in. Gold research should target the book's gold leg (cost, financing, sizing), not more gold sleeves.
+
+**Forward-audit snapshot (2026-12-08).**
+- PDH n 6 (−0.04R), scalpers n 7 / 4, NAS 0 trades: all UNDECIDED.
+  - The audit shows they need **1,200–4,000 trades** to confirm their backtest edges, so these forward tests check fills and plumbing, not edge.
+- **ZigZag C 360613 (Switch): n 8, −86bp/trade, t −3.19 → KILL flag**, reported to the user and not acted on.
+- ZigZag V vs B: no difference yet (n 4).
