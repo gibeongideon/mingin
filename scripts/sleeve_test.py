@@ -24,7 +24,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
-from src.evaluation.controls import paired_t, sharpe  # noqa: E402
+from src.evaluation.controls import paired_t, residual_alpha_hac, sharpe  # noqa: E402
 
 LIVE = ROOT / "data" / "v5_runs" / "dts" / "combine" / "sleeves_daily.csv"
 GOAT = dict(targets=(0.10, 0.05), daily=0.03, maxloss=0.08, split=0.80, consistency=0.40)
@@ -69,6 +69,9 @@ def test(cand: pd.Series, base_cols: list[str], live: pd.DataFrame, prop: bool =
     t, n = paired_t(withc, base)
     L.append(f"  equal-risk SR: base {sharpe(base):+.2f} -> with candidate {sharpe(withc):+.2f}  "
              f"(matched-vol paired t {t:+.2f}, n {n})")
+    ra = residual_alpha_hac(df[cand.name], df[base_cols])
+    L.append(f"  residual alpha vs the base (Newey-West, {ra['lags']} lags): {100 * ra['alpha_ann']:+.2f}%/yr, "
+             f"HAC t {ra['t_alpha']:+.2f}, betas {ra['betas']}, R2 {ra['r2']:.3f}")
     hold = df.index >= df.index[-1] - pd.Timedelta(days=365)
     if hold.sum() > 150:
         th, _ = paired_t(withc[hold], base[hold])

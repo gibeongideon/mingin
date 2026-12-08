@@ -23,6 +23,7 @@ Standalone Sharpe is the wrong question. A sleeve is worth what it ADDS at equal
 - The live sleeves come from `data/v5_runs/dts/combine/sleeves_daily.csv` (BOOK, PDH, NAS, BTCO, 2016-01 → 2026-11). Rebuild it with `scripts/dts_combine.py` when the live book changes.
 
 ## Reading the result
+- **Residual alpha (HAC t):** the Newey-West OLS of the candidate on the base sleeves (§3ff, borrowed from tradermonty). It answers "is there return the book doesn't explain". It is necessary but NOT sufficient: NAS has HAC t +4.40 but a matched-vol t of only +1.85. The slot bar stays the matched-vol t.
 - **EARNS A SLOT:** matched-vol t ≥ 1.65 against the base. Propose a forward test on a demo account (/mt5-deploy). It is not proof.
 - **LEAD:** t between 1.0 and 1.65. **NO SLOT:** t below 1.0, even with a high standalone Sharpe.
 - **Headroom:** a candidate whose correlation to the base is above (s/3)² cannot help reach Sharpe 3, however good it looks alone.

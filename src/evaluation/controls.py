@@ -163,9 +163,34 @@ def sharpe(x, periods: int = 252) -> float:
     return float(x.mean() / x.std() * np.sqrt(periods)) if len(x) > 1 and x.std() > 0 else float("nan")
 
 
+def residual_alpha_hac(y: pd.Series, X: pd.DataFrame, lags: int | None = None, periods: int = 252) -> dict:
+    """OLS of a candidate's daily returns on DECLARED baselines (the live sleeves) with Newey-West (Bartlett)
+    standard errors: is there return left after the book explains what it can? Borrowed from tradermonty
+    residual-edge-analyzer (§3ff). Returns annualised alpha, its HAC t, betas and R^2."""
+    df = pd.concat([y.rename("_y"), X], axis=1).dropna()
+    Y = df["_y"].to_numpy(float)
+    A = np.column_stack([np.ones(len(df)), df.drop(columns="_y").to_numpy(float)])
+    beta, *_ = np.linalg.lstsq(A, Y, rcond=None)
+    e = Y - A @ beta
+    T = len(Y)
+    L = int(lags if lags is not None else np.floor(4 * (T / 100) ** (2 / 9)))
+    Xe = A * e[:, None]
+    S = Xe.T @ Xe
+    for l in range(1, L + 1):
+        w = 1 - l / (L + 1)
+        G = Xe[l:].T @ Xe[:-l]
+        S += w * (G + G.T)
+    inv = np.linalg.inv(A.T @ A)
+    se = np.sqrt(np.diag(inv @ S @ inv))
+    r2 = 1 - e.var() / Y.var() if Y.var() > 0 else float("nan")
+    return dict(alpha_ann=float(beta[0] * periods), t_alpha=float(beta[0] / se[0]), lags=L,
+                betas={c: round(float(v), 4) for c, v in zip(df.drop(columns="_y").columns, beta[1:])}, r2=float(r2), n=T)
+
+
 def verdict_card(name: str, gross: pd.Series, cost: pd.Series, *, family: dict | None = None,
                  baseline_ev: float | None = None, ev: float | None = None, holdout: pd.Series | None = None,
-                 control_pctile: float | None = None, periods: int = 252) -> tuple[bool, str]:
+                 control_pctile: float | None = None, periods: int = 252,
+                 n_events: int | None = None) -> tuple[bool, str]:
     """The standard pass bar (PREREG.md template). gross/cost are daily series over DISCOVERY.
     Pass = net SR > 0 in both halves AND at 2x cost > 0 AND family p < 0.05 AND EV > baseline (when given)
     AND holdout net SR > 0 (when given) AND random-control pctile >= 95 (when given)."""
@@ -184,6 +209,13 @@ def verdict_card(name: str, gross: pd.Series, cost: pd.Series, *, family: dict |
         rows.append(("random-control pctile", control_pctile, control_pctile >= 95))
     if holdout is not None:
         rows.append(("HOLDOUT net Sharpe (opened once)", sharpe(holdout, periods), sharpe(holdout, periods) > 0))
+    # blocking reasons (borrowed from tradermonty backtest-expert, §3ff): too few events, too short, too good
+    years = (g.index[-1] - g.index[0]).days / 365.25 if isinstance(g.index, pd.DatetimeIndex) and len(g) else len(g) / periods
+    rows.append(("years of discovery (>= 5)", years, years >= 5))
+    if n_events is not None:
+        rows.append(("events (>= 30)", float(n_events), n_events >= 30))
+    s_net = sharpe(net, periods)
+    rows.append(("too-good check (net SR <= 3)", s_net, not s_net > 3))
     ok = all(r[2] for r in rows if r[2] is not None)
     lines = [f"VERDICT CARD  {name}  ->  {'PASS' if ok else 'FAIL'}"]
     for lab, v, good in rows:

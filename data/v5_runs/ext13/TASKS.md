@@ -1,0 +1,11 @@
+# ext13 task list (§3ff)
+- [x] 1 intake I1-I8
+- [x] 2 data (QQQ/NDX daily; funding/MVRV only if GO)
+- [x] 3 PREREG before results
+- [x] 4 scripts/ext13_tests.py
+- [x] 5 controls + holdout once
+- [x] 6 sleeve-test survivors
+- [x] 7 tooling T1-T3
+- [x] 8 rank 13 sources
+- [x] 9 write-up §3ff + memory
+- [x] 10 report

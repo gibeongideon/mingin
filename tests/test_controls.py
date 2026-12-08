@@ -91,6 +91,26 @@ class KnownAnswers(unittest.TestCase):
         self.assertAlmostEqual(K.sharpe(r), 1.89, delta=0.01)
         self.assertAlmostEqual(K.paired_t(r, z["BOOK"])[0], 1.85, delta=0.01)
 
+    def test_residual_alpha_hac(self):
+        rng = np.random.default_rng(3)
+        idx = pd.bdate_range("2010-01-01", periods=3000)
+        X = pd.DataFrame({"BOOK": rng.normal(0, 0.01, 3000)}, index=idx)
+        pure_beta = 0.8 * X["BOOK"] + rng.normal(0, 0.005, 3000)        # no alpha: t ~ 0
+        with_alpha = pure_beta + 0.0005                                 # 12.6%/yr alpha: t large
+        a0, a1 = K.residual_alpha_hac(pure_beta, X), K.residual_alpha_hac(with_alpha, X)
+        self.assertLess(abs(a0["t_alpha"]), 2.5)
+        self.assertGreater(a1["t_alpha"], 4)
+        self.assertAlmostEqual(a1["betas"]["BOOK"], 0.8, delta=0.05)
+
+    def test_verdict_card_blocking(self):
+        idx = pd.bdate_range("2023-01-01", periods=500)                 # ~2 years: must block
+        g = pd.Series(np.random.default_rng(5).normal(0.002, 0.01, 500), index=idx)
+        ok, txt = K.verdict_card("short", g, pd.Series(0.0, index=idx), n_events=12)
+        self.assertFalse(ok)
+        self.assertIn("years of discovery (>= 5)", txt)
+        self.assertIn("events (>= 30)", txt)
+        self.assertIn("too-good check", txt)
+
     def test_quarterly_bars_refused(self):
         with self.assertRaises(AssertionError):
             K.daily_bar_check(pd.date_range("2000-01-01", periods=100, freq="QS"))

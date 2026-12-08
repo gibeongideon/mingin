@@ -9814,3 +9814,43 @@ different way … select 10 most promising … especially the old ones. Plan fir
   - The audit shows they need **1,200–4,000 trades** to confirm their backtest edges, so these forward tests check fills and plumbing, not edge.
 - **ZigZag C 360613 (Switch): n 8, −86bp/trade, t −3.19 → KILL flag**, reported to the user and not acted on.
 - ZigZag V vs B: no difference yet (n 4).
+
+### §3ff — 13 EXTERNAL SOURCES (AI/LLM trading repos, Claude skill packs, MT5 tools): 8 ideas, 5 stopped at intake, 3 tested as one family → p 0.942, 0 survivors; 2 validation tools adopted (2026-12-08, prereg `data/v5_runs/ext13/PREREG.md`, `scripts/ext13_tests.py`, ranking `data/v5_runs/ext13/RANKING.md`)
+
+**Sources.** Vibe-Trading, FinGPT, ai-hedge-fund, TradingAgents, ml-forex-prediction, everything-claude-trading, agiprolabs, tradermonty, jakeschincariol/trader-skill, ariadng/metatrader-mcp-server, MQL5 39150, Snyk, Agensi.
+- **No source holds a validated, cost-aware edge.** TradingAgents' Sharpe 5.6–8.2 comes from one 3-month window on 3 hand-picked tickers, with no costs.
+- The only source with exact rules is **tradermonty**, and it calls its own thresholds "uncalibrated".
+
+**Intake (`scripts/idea_intake.py`).** These five were stopped before any code, each with the correct killing section:
+- BTC funding (§3ea)
+- momentum burst / NR contraction (§3bi/§3bj)
+- Turtle skip-after-winner (§3l/§3bo)
+- Alpha101 formulas (§3ak)
+- crypto regime score (§3u/§3ea)
+
+**Tested (one family, K=5, matched-vol difference vs the incumbent, RANK 24):**
+
+| cell | rule | t (discovery) | halves | random-ctl pctile | holdout t |
+|---|---|---|---|---|---|
+| I1a | NAS ORB skips when QQQ distribution-day tier SEVERE (prior close) | −1.22 | −/− | 69 | −0.19 |
+| I1b | NAS ORB half size when tier ≥ HIGH | −1.57 | −/− | 16 | −0.11 |
+| I2 | follow-through-day long, NAS D1 (QQQ), vs hold | −1.25 | −/− | — | +0.79 |
+| I5a | BTC leg half size when MVRV > 3.5 | −0.04 | −/+ | 57 | −0.93 |
+| I5b | BTC leg × clip(2/MVRV, 0.25, 1) | −0.30 | −/− | 45 | −0.85 |
+
+- **Family:** gross max-stat p **0.942** (null95 2.21).
+- **Distribution days:** the tier is SEVERE on 46% of days. NAS ORB days in that tier still earn +20.7bp vs +24.9bp overall, so skipping them throws away positive days.
+- **FTD sleeve:** standalone SR +0.48, but correlation 0.19 to NAS. It *lowers* BOOK+NAS from 1.89 to 1.67 (t −1.39), and Goat pass falls from 98.2% to 92.1%.
+- **MVRV:** above 3.5 on only 1.1% of 2016+ days. It is a crash-top rule with roughly 2 episodes, so there is no power.
+
+**Tooling adopted (`src/evaluation/controls.py`, 14/14 tests):**
+- `residual_alpha_hac`: Newey-West OLS of a candidate on the declared live sleeves (tradermonty residual-edge-analyzer), now printed by `sleeve_test`. Known answer: NAS on BOOK has HAC alpha t **+4.40**, yet matched-vol t only +1.85. **Residual alpha is necessary, not sufficient**; the slot bar stays the matched-vol t.
+- `verdict_card` blocking reasons (tradermonty backtest-expert): fewer than 5 years, fewer than 30 events, or net SR above 3 now FAIL the card.
+- Rejected: agiprolabs `overfit_detector`, because its CSCV is our `pbo_cscv`. Deferred: the MT5 MCP server (close-all tools, no auth, no read-only mode; xau-desk/book-desk cover reads).
+
+**Path to Sharpe 3: unchanged.** The book is BOOK+NAS 1.89. The next sleeve still needs ρ < (s/3)² ≈ 0.07 to the book and matched-vol t ≥ 1.65. None of the 13 sources supplies one.
+
+**Do not re-open:**
+- DD-count or FTD market timing on NAS (either as an overlay on the ORB or as a D1 sleeve).
+- MVRV threshold sizing on the BTC leg.
+- Any LLM-as-trader repo, unless it shows costed out-of-sample results longer than 3 months.

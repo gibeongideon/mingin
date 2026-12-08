@@ -1,0 +1,21 @@
+EXT13 FAMILY  run 2026-12-08T19:10Z  holdout 2025-12-08+ OPENED
+  NAS sleeve 2016-01-06->2026-11-12; SEVERE prior-close days 45.9%, >=HIGH 63.5%
+  NAS on SEVERE days: n 703, mean +20.70bp vs all-active +24.89bp
+  FTD: 128 entries since 2000, in market 49% of days
+  rebuilt book vs live BOOK corr 1.0000; MVRV>3.5 on 1.1% of days; mean scalar I5b 0.94
+
+  FAMILY (gross max-stat, net stat): best I5a t_net -0.04  p 0.942  null95 2.21
+
+  cell      n  t(diff)  SR cand  SR inc  half1 bp  half2 bp  rand%  verdict
+  I1a    2588    -1.22    +1.07   +1.34    -2.636    -2.923   69.0  fail
+        HOLDOUT n 244  mean diff -1.383bp/day  t -0.19
+  I1b    2588    -1.57    +1.17   +1.34    -2.016    -1.511   15.6  fail
+        HOLDOUT n 244  mean diff -0.322bp/day  t -0.11
+  I2     6522    -1.25    +0.03   +0.24    -1.165    -3.500    nan  fail
+        HOLDOUT n 251  mean diff +6.846bp/day  t +0.79
+  I5a    2591    -0.04    +1.56   +1.56    -0.015    +0.009   56.8  fail
+        HOLDOUT n 159  mean diff -0.022bp/day  t -0.93
+  I5b    2591    -0.30    +1.55   +1.56    -0.050    -0.016   45.0  fail
+        HOLDOUT n 159  mean diff -0.123bp/day  t -0.85
+
+  DISCOVERY SURVIVORS: none

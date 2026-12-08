@@ -1,0 +1,121 @@
+=================== I1 :: distribution regime gate overlay
+IDEA INTAKE: distribution regime gate overlay  (39 hits)
+  [DEAD] memory             - [XAU regime accuracy fails as P&L](xau-regime-features-fwd-accuracy.md) — standalone/overlay/gate/horizons/brackets 79/80 negative; needs a new…
+  [DEAD] memory             - [Regime-gating the champion disproven](regime-gate-champion-disproven.md) — ADX gate: SR 1.08→1.01, DD WORSE, paired-t −2.88, pass 95%→80%; don't…
+  [DEAD] memory             - [6-component stack 0/29; vol taper CLOSED](xau-volregime-taper-lead.md) — taper is gold-specific (1/4 sleeves); test overlays at BOOK level
+  [DEAD] memory             - [Five champion lifts all fail](xau-champion-five-lifts-fail.md) — range-vol was a 2022+ artifact; gate de-risking overlays at MATCHED VOL, not raw…
+  [DEAD] V5_FINDINGS:958    ### 3u. Regime-GATING the champion (not another ML feature) — DISPROVEN, cleanly (2026-08-19, `scripts/v5_xau_regime_gate.py`)
+  [DEAD] V5_FINDINGS:9171   ### §3et — The vol gate is REGIME INSURANCE, not alpha: it fails the incremental half-sample bar 4/8
+  [INFO] memory             - [Sharpe to 1.2 = fast curated basket](sharpe-to-12-fast-basket.md) — FAST basket10-btc ~1.0, not single-XAU overlays; session/regime/carry/RL all…
+  [LAW ] RANK               | 24 |  **Gate de-risking overlays at MATCHED VOLATILITY** (raw paired t is wrong for any overlay that holds less) |  raw t rejected §3p's trim (−2.30) whose matched-vol 
+  [INFO] V5_FINDINGS:2821   ### §3dy — Regime-adaptive ZigZag (trend gates, short tops in downtrends): no variant survives (2026-11-10, `scripts/v5_zigzag_regime.py`)
+  [INFO] V5_FINDINGS:2871   ### §3ea — Free external data (FRED macro regimes, Binance BTC funding): 0 of 10 cells (2026-11-10, `scripts/v5_free_data_gates.py`)
+  [DEAD] memory             - [Fast trend runner spread-gated](fast-trend-runner-spread-gated.md) — real but dead at $0.34 (SR 0.50), needs $0.12 raw/ECN; deployed…
+  [DEAD] memory             - [Claude LLM H4 trader: no edge](claude-llm-h4-trader-no-edge.md) — 50% gated hit, net −2.07% vs buy&hold −1.25%; 4th proof intraday dies
+  [DEAD] memory             - [Five research directions fail](research-round-five-directions-fail.md) — value/BAB/skew/seasonality, volume bars, risk overlays, spread trend…
+  [DEAD] memory             - [MT5 server clock vs host clock](mt5-server-clock-vs-host-clock.md) — 3 dead gates from one mistake; a gate that cannot fire CERTIFIES what it was…
+  [DEAD] memory             - [Free data: macro + funding fail](free-data-macro-funding-fail.md) — §3ea FRED regimes + BTC funding 0/10; funding backwards; GDELT API blocked…
+  [DEAD] RANK               | 7 |  **Downside-vol SIZE DIAL — half size, do not skip** |  **16/16** cells ≥ 95th pctile as first measured — **AMENDED 2026-11-28 (§3fa):** that backtest read the gate
+  [DEAD] V5_FINDINGS:297    ### 2. Martingale / anti-martingale overlays on the fade — DEAD (ruin machine)
+  [DEAD] V5_FINDINGS:367    ### 3e. Profit-take + dip re-entry overlay — DISPROVEN (2026-07-20, `scripts/v5_profit_take_overlay.py`)
+  [DEAD] V5_FINDINGS:669    ### 3r. XAU H4 fwd-direction classifier (regime features) — ONE real accuracy edge found, FIVE trade structures ALL fail to monetise it (2026-08-10/11, `scripts/v5_xau_in
+  [DEAD] V5_FINDINGS:1511   ### 3ac. The proposed 6-component stack (vol regime / trend strength / vol sizing / HTF / hours / cost threshold) — 0/29 pass, but ONE survives the split and stays a live
+  [DEAD] V5_FINDINGS:1595   ### 3ad. High-vol taper CLOSED — it is gold-specific and it HURTS the portfolio (2026-09-03, `scripts/v5_volregime_taper_crossasset.py`)
+  [DEAD] V5_FINDINGS:1782   ### 3ag. Five untested research directions ALL fail — and then the real win: a SWAP-FREE gold instrument found by measuring Maven's live carry (2026-09-03, `scripts/v5_fa
+  [DEAD] V5_FINDINGS:2270   ### 3an. Phase 0b — the conditional-short GATE FAILS; programme STOPPED per pre-registration (2026-09-09, `data/v5_runs/short_variant/PREREGISTRATION.md`)
+  [DEAD] V5_FINDINGS:2421   ### 3ap. M15 intrabar-path down-signal as a champion TRIM — real information, but a 2022+ artifact: 0/16 (2026-09-09, `scripts/v5_m15_trim_overlay.py`)
+  [DEAD] V5_FINDINGS:2556   ### 4. Earlier disproven overlays (see memory for detail)
+  ... 14 more (narrow with --all)
+VERDICT: NO-GO - 23 DEAD hit(s); read them. To proceed, state what is materially different with --new-angle.
+=================== I2 :: follow-through drift hold
+IDEA INTAKE: follow-through drift hold  (35 hits)
+  [INFO] memory             - [Drift baseline inverts 3r](xau-drift-baseline-inverts-3r.md) — the one direction edge LOSES to "gold rises"; thresholds sit at the base rate…
+  [DEAD] memory             - [Claude LLM H4 trader: no edge](claude-llm-h4-trader-no-edge.md) — 50% gated hit, net −2.07% vs buy&hold −1.25%; 4th proof intraday dies
+  [DEAD] memory             - [COT positioning disproven](cot-positioning-disproven.md) — 0/36 beat buy-and-hold; contrarian reading is the WRONG sign; benchmark vs HOLDING gold
+  [DEAD] memory             - [Daily certainty = holding period](daily-certainty-is-holding-period.md) — 0/761 patterns; best trigger below its own null MEDIAN; 1yr hold = 0.753
+  [DEAD] memory             - [Gold overnight decayed; BTC weekend dead](gold-overnight-decayed-and-btc-weekend-dead.md) — overnight nets +1.07% vs hold +11.96%, died after 2020
+  [DEAD] memory             - [Volume zones: premise is backwards](volume-zones-premise-backwards.md) — revert-to-POC is WORSE than holding, break-OUT beats it; feature corr…
+  [DEAD] memory             - [Reversal audit closed on arithmetic](reversal-audit-closed-on-arithmetic.md) — flip-the-worst needs g < −b (lose to HOLD by more than the whole…
+  [DEAD] memory             - [Session blocks + local-hour wrap](session-blocks-and-local-hour-wrap.md) — local hour wraps at midnight and faked t=14.5; no hand-over beats holding
+  [DEAD] RANK               | 10 |  **Benchmark against buy-and-hold, never against zero** (control #2) |  COT 0/36, external playbook 0/60 — every "win" was a loss against simply holding gold |  **
+  [DEAD] RANK               | 23 |  **Crypto trend is real timing skill, not beta** — the BTC sleeve earns its place over simply holding |  champion recipe vs each coin's OWN hold at matched vol: po
+  [DEAD] RANK               | 26 |  **Diversify into an INTRADAY index-open sleeve, not more daily trend** — the NAS100 60-min ORB (hold to close, 1 ATR stop) is the only day-trader-skill rule that 
+  [DEAD] V5_FINDINGS:1511   ### 3ac. The proposed 6-component stack (vol regime / trend strength / vol sizing / HTF / hours / cost threshold) — 0/29 pass, but ONE survives the split and stays a live
+  [DEAD] V5_FINDINGS:2735   ### §3du — Nasdaq-100: the champion recipe fails; a plain long-hold sleeve is a weak, unproven add (2026-11-09, `scripts/v5_ndx_study.py`)
+  [DEAD] V5_FINDINGS:2760   ### §3dv — BTC-specific ZigZag (incl. gold features): FAILS the holdout (2026-11-09, `scripts/v5_zigzag_btc.py`)
+  [DEAD] V5_FINDINGS:3583   ### 3ay. Range/extremes across TIMEFRAMES and barriers — 0 skill in 12 cells; the reusable output is the BREAKEVEN TABLE, and two more drift artifacts die (2026-09-18, `s
+  [DEAD] V5_FINDINGS:8797   ### §3ek — Friend's H4 sweep-and-reject short: no survivor; the sweep matters a little, gold's drift more (2026-11-12, `scripts/v5_sweep_reject_h4.py`)
+  [LIVE] memory             - [Sharpe 1.6 drift portfolio](sharpe16-drift-portfolio.md) — champion recipe verbatim across drift classes = 1.60, DSR 0.9998; single-XAU ceiling ~1.06
+  [INFO] memory             - [Extreme-timing patterns are drift](extreme-timing-patterns-are-drift.md) — where the high/low falls is set by the window's return sign; split by…
+  [LEAD] memory             - [BTC trend: REVIVED](btc-trend-real-unproven-lead.md) — §3fa crypto trend beats own hold, pooled t +2.74, 5/5 coins; keep BTC only (breadth adds 0)
+  [INFO] memory             - [Trial lab: 675 trials, 0 survive](trial-lab-675-locked-holdout.md) — §3dd locked 2024-07+ holdout; BTC composite t 4.09→0.12; holdout used 3x…
+  [LIVE] memory             - [ZigZag live WF 2024-26](zigzag-live-wf-2024-26.md) — §3dg/§3dx variant B 1.58 is 2024-26 only; 15yr CME 0.21, 9yr Switch 0.42, below hold, timing…
+  [LIVE] memory             - [Scalp ML detector bot](scalp-ml-detector-bot.md) — §3fc gold ML detector +2.88bp holdout at Goat cost; live Switch demo 360626, long-only
+  [LAW ] RANK               | 11 |  **`excess(LONG) + excess(SHORT) = −2 × base`** |  an identity, not a result: on a drifting asset both sides of a mirror pair lose unless the rule is genuinely sel
+  [LAW ] RANK               | 14 |  **An exit-rule test must hold the EVENT SET fixed** |  the breakeven stop flipped +0.20 → **−3.55** purely from exposure; §3eu: sizing ≠ skipping, because skippin
+  [LIVE] RANK               | 21 |  **Intraday on gold: momentum is real everywhere, and LATENCY is the cost** — only a resting stop at the prior server-day high clears it |  7/7 M1 cells t +3.0..+5
+  ... 10 more (narrow with --all)
+VERDICT: NO-GO - 15 DEAD hit(s); read them. To proceed, state what is materially different with --new-angle.
+=================== I3 :: funding
+IDEA INTAKE: funding  (12 hits)
+  [DEAD] memory             - [Free data: macro + funding fail](free-data-macro-funding-fail.md) — §3ea FRED regimes + BTC funding 0/10; funding backwards; GDELT API blocked…
+  [LIVE] memory             - [FundingPips challenge plan](fundingpips-challenge-plan.md) — Flex 10K LIVE; see `FUNDED-STAGE-PLAN.md` and `SPRINT-OPTIONS.md`
+  [INFO] memory             - [FundingPips B account plan](fundingpips-b-account-plan.md) — 100K Option B (12% max, 95% split); all restrict weekends; needs Friday-flatten
+  [INFO] memory             - [FundingPips 2-Step: Standard @5% daily](fundingpips-2step-standard-5pct-daily.md) — the free 3%/5% toggle is worth +11.9pp; buy swap-free + swing
+  [LIVE] memory             - [FundingPips trial LIVE + BTC carry](fundingpips-trial-live-and-btc-carry.md) — magic 360598/bridge 18816; BTC carry −40.10%/yr so swap-free is…
+  [INFO] V5_FINDINGS:199    ### FundingPips challenge — DIVERSIFY the book (2026-07-15)
+  [INFO] V5_FINDINGS:207    ### FundingPips — FOCUSED book beats the 12-instrument basket (2026-07-18, `scripts/v5_xau_focus_challenge.py`)
+  [INFO] V5_FINDINGS:434    ### 3h. FundingPips 10K — XAU sleeve went CLOSE-ONLY, and no replacement exists (2026-07-24, `scripts/v5_fp_xau_replacement.py`)
+  [INFO] V5_FINDINGS:519    ### 3m. Prop-firm account selection + two-stage weekend-flat plan (2026-07-27, `configs/v5_fundingpips_funded.json`, `scripts/v5_cushion_engine.asset_stream`)
+  [LAW ] V5_FINDINGS:1654   ### 3ae. BOOK SHOOTOUT — FundingPips (XAUmicro+ETH+DJI30) vs FTMO (XAU+BTC+NDX+BRENT): statistically equivalent; the RULE SET and the LEFT TAIL decide, not Sharpe (2026-0
+  [INFO] V5_FINDINGS:2871   ### §3ea — Free external data (FRED macro regimes, Binance BTC funding): 0 of 10 cells (2026-11-10, `scripts/v5_free_data_gates.py`)
+  [INFO] V5_FINDINGS:5781   ### 3cb. FundingPips 2-Step: Standard, but ONLY with the 5% daily toggle — and buy both options (2026-10-28, `scripts/v5_fundingpips_2step_2026_10.py`)
+VERDICT: NO-GO - 1 DEAD hit(s); read them. To proceed, state what is materially different with --new-angle.
+=================== I4 :: NR7 burst contraction
+IDEA INTAKE: NR7 burst contraction  (4 hits)
+  [DEAD] memory             - [Twelve setups closed; NR7 non-directional](twelve-setups-closed-nr7-nondirectional.md) — AGAINST-trend beat WITH-trend across 51 assets; VWAP…
+  [DEAD] V5_FINDINGS:4771   ### 3bi. The user's twelve setups — four already closed, eight tested; NR7 looked like the best candidate of the session and died on cross-asset replication because the t
+  [INFO] memory             - [Order-of-events needs intraday](order-of-events-needs-intraday.md) — NR7 first-break +8.23 on D1 vs +0.43 on M15 from 3 flattering bugs
+  [INFO] V5_FINDINGS:4866   ### 3bj. NR7 backtested properly — Sharpe +0.43 against a non-NR7 control of +0.47, so the narrow range is not the mechanism; and three separate bugs in the daily version
+VERDICT: NO-GO - 2 DEAD hit(s); read them. To proceed, state what is materially different with --new-angle.
+=================== I5 :: MVRV on-chain 200-week
+IDEA INTAKE: MVRV on-chain 200-week  (0 hits)
+VERDICT: GO-WITH-PREREG - no closed family matched
+=================== I6 :: serially winner progression
+IDEA INTAKE: serially winner progression  (3 hits)
+  [DEAD] memory             - [Lot progressions are pure leverage](lot-progressions-are-pure-leverage.md) — win/loss signs serially independent (z +0.88); flat 0.5% = 0.20% ruin…
+  [DEAD] V5_FINDINGS:495    ### 3l. Martingale "gambling" bot on the direction predictor — the spec RUINS; only a gentle progression survives (2026-07-24, `scripts/v5_martingale_predictor.py`)
+  [DEAD] V5_FINDINGS:5441   ### 3bo. Lot-increase schemes on the live champion, and the probability of ruin (2026-10-16, `scripts/v5_lot_progression_ruin.py`)
+VERDICT: NO-GO - 3 DEAD hit(s); read them. To proceed, state what is materially different with --new-angle.
+=================== I7 :: alpha101 trigger formulaic
+IDEA INTAKE: alpha101 trigger formulaic  (7 hits)
+  [DEAD] memory             - [Release trigger disproven](release-trigger-disproven.md) — 08:30 ET is 2.3x a normal bar but 0/72 cells clear cost; "first move is fake" is BACKWARDS
+  [DEAD] memory             - [Daily certainty = holding period](daily-certainty-is-holding-period.md) — 0/761 patterns; best trigger below its own null MEDIAN; 1yr hold = 0.753
+  [INFO] memory             - [Trigger search + max-stat null](trigger-search-max-stat-null.md) — 21,300 triggers, best indistinguishable from a no-edge dataset; searching…
+  [INFO] V5_FINDINGS:2051   ### 3ak. Exhaustive conditional TRIGGER search with a maximum-statistic null — nothing survives, and searching harder provably makes it worse (2026-09-09, `scripts/v5_tri
+  [LEAD] V5_FINDINGS:4349   ### 3be. Session-open behaviour on XAUUSD: the opening-range BREAKOUT direction is real (19/27 cells, mirror negative) but worth ~1-2bp against a 2.34bp round trip — a ge
+  [INFO] V5_FINDINGS:4465   ### 3bf. Scheduled-release trigger on XAUUSD — the 08:30 ET reaction is 2.3x a normal bar and carries NO forecastable direction: 0 of 72 cells clear the spread, best sign
+  [INFO] V5_FINDINGS:7883   ### §3cw — Conditional session triggers: 0 of 140, and the volume column that is 60% zeros
+VERDICT: NO-GO - 2 DEAD hit(s); read them. To proceed, state what is materially different with --new-angle.
+=================== I8 :: crypto regime dominance
+IDEA INTAKE: crypto regime dominance  (19 hits)
+  [DEAD] memory             - [XAU regime accuracy fails as P&L](xau-regime-features-fwd-accuracy.md) — standalone/overlay/gate/horizons/brackets 79/80 negative; needs a new…
+  [DEAD] memory             - [Regime-gating the champion disproven](regime-gate-champion-disproven.md) — ADX gate: SR 1.08→1.01, DD WORSE, paired-t −2.88, pass 95%→80%; don't…
+  [DEAD] memory             - [6-component stack 0/29; vol taper CLOSED](xau-volregime-taper-lead.md) — taper is gold-specific (1/4 sleeves); test overlays at BOOK level
+  [DEAD] memory             - [Free data: macro + funding fail](free-data-macro-funding-fail.md) — §3ea FRED regimes + BTC funding 0/10; funding backwards; GDELT API blocked…
+  [DEAD] memory             - [Second-look round: 10 ideas](second-look-round-10-ideas.md) — §3fa: crypto trend revived, §3p trim qualified, 8 closed for the right reason
+  [DEAD] RANK               | 23 |  **Crypto trend is real timing skill, not beta** — the BTC sleeve earns its place over simply holding |  champion recipe vs each coin's OWN hold at matched vol: po
+  [DEAD] V5_FINDINGS:669    ### 3r. XAU H4 fwd-direction classifier (regime features) — ONE real accuracy edge found, FIVE trade structures ALL fail to monetise it (2026-08-10/11, `scripts/v5_xau_in
+  [DEAD] V5_FINDINGS:958    ### 3u. Regime-GATING the champion (not another ML feature) — DISPROVEN, cleanly (2026-08-19, `scripts/v5_xau_regime_gate.py`)
+  [DEAD] V5_FINDINGS:1511   ### 3ac. The proposed 6-component stack (vol regime / trend strength / vol sizing / HTF / hours / cost threshold) — 0/29 pass, but ONE survives the split and stays a live
+  [DEAD] V5_FINDINGS:1595   ### 3ad. High-vol taper CLOSED — it is gold-specific and it HURTS the portfolio (2026-09-03, `scripts/v5_volregime_taper_crossasset.py`)
+  [DEAD] V5_FINDINGS:9171   ### §3et — The vol gate is REGIME INSURANCE, not alpha: it fails the incremental half-sample bar 4/8
+  [INFO] memory             - [Sharpe to 1.2 = fast curated basket](sharpe-to-12-fast-basket.md) — FAST basket10-btc ~1.0, not single-XAU overlays; session/regime/carry/RL all…
+  [INFO] memory             - [Research regimes P vs U](research-regimes-p-vs-u.md) — repo `RESEARCH-REGIMES.md`; WIDTH, dial and risk_frac conclusions FLIP between them; regime…
+  [LEAD] memory             - [BTC trend: REVIVED](btc-trend-real-unproven-lead.md) — §3fa crypto trend beats own hold, pooled t +2.74, 5/5 coins; keep BTC only (breadth adds 0)
+  [LEAD] memory             - [ORB crypto breakout: cost-fragile](orb-crypto-breakout-cost-fragile.md) — §3di both-direction 9:30ET breakout real on BTC/ETH, book 1.26→1.35…
+  [INFO] V5_FINDINGS:2821   ### §3dy — Regime-adaptive ZigZag (trend gates, short tops in downtrends): no variant survives (2026-11-10, `scripts/v5_zigzag_regime.py`)
+  [INFO] V5_FINDINGS:2871   ### §3ea — Free external data (FRED macro regimes, Binance BTC funding): 0 of 10 cells (2026-11-10, `scripts/v5_free_data_gates.py`)
+  [INFO] V5_FINDINGS:2919   6. Do **not** re-open (§3r): the fwd-direction/regime classifier as a tradeable signal —
+  [LIVE] V5_FINDINGS:2934   8. Do **not** re-open (§3u): regime-gating the champion's own forecast (ADX-percentile or
+VERDICT: NO-GO - 11 DEAD hit(s); read them. To proceed, state what is materially different with --new-angle.
