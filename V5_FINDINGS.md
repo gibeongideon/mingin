@@ -9854,3 +9854,58 @@ different way … select 10 most promising … especially the old ones. Plan fir
 - DD-count or FTD market timing on NAS (either as an overlay on the ORB or as a D1 sleeve).
 - MVRV threshold sizing on the BTC leg.
 - Any LLM-as-trader repo, unless it shows costed out-of-sample results longer than 3 months.
+
+### §3fg — VALIDATING THE BOOK+NAS 1.89: robust to costs, parameters, bootstrap and years; NOT fully confirmed on unseen data (honest forward estimate ~1.2–1.5) (2026-12-08, `scripts/validate_book.py`, `data/v5_runs/validate_book/report.txt`)
+The parameterised legs reproduce the live builder exactly (asserted to 1e-12). The baseline is 1.89 for 2016-01 to 2026-11.
+
+| Guideline | Result | Pass? |
+|---|---|---|
+| Unseen data | pre-2016 (OANDA gold, never used in design, + NAS; BTC only from 2014-09): **0.93**. Gold leg alone 0.55 vs gold hold 0.32. Full 2006+: 1.41. NAS holdout year (2025-11-14+): 0.35 (SE ~1.0). Causal trailing-vol weights: 1.67 vs 1.93 | **partial**: the 1.89 is largely an in-sample number |
+| Walk-forward (yearly re-selection of XAU speed, BTC speed, NAS cell on prior data only) | **1.46** vs fixed 1.75 for the same years. Causal weights: 1.24. WF never picks the live NAS OR60 cell | **partial**: about 0.3 of selection premium |
+| Market conditions | gold up years 2.16 / down years 1.34. Equity vol: calm 2.22, normal 1.66, stressed 1.78. Crisis windows small but mostly positive: 2008 +4.5%, 2013 +3.4%, COVID +0.2%, 2022 −1.8% | yes, weaker in crises |
+| Realistic costs | 1x 1.89, gross 2.12 (swap not included) | yes |
+| Increased costs | 2x **1.67** (>1.5), 3x 1.44 | yes |
+| Monte Carlo (block bootstrap) | SR 5/50/95% 1.44 / 1.89 / 2.32. P(SR<1.5) 7.6%. maxDD median −9.6%, 95th pct −14.5%. Missing 10% of NAS trades: 1.85 | yes (but it does not cover selection bias) |
+| Parameter sensitivity | XAU speed 0.5–2x: 1.82–1.89; BTC speed: 1.88–1.92; concentration: 1.87–1.93. **NAS grid 1.49–1.89, and the live cell is the best of 16** (median 1.62) | trend legs yes; NAS cell is selected |
+
+**The five questions:**
+1. **Unseen data:** no. Truly unseen evidence points to roughly 0.9–1.5.
+2. **Trades:** 1,492 NAS trades. The XAU and BTC legs are near-continuous longs (91%/90% in market, 1 entry from flat each, 5,808 and 2,077 resizes). Their evidence is 11 years of daily returns, partly beta to two rallying assets. The timing value is shown by gold 0.55 vs hold 0.32 pre-2016 and by RANK 23 for BTC.
+3. **Max drawdown:** −9.8% at 10% vol (MC 95th pct −14.5%).
+4. **Doubled costs:** 1.67, still above 1.5.
+5. **Year-to-year consistency:** 10 of 11 years positive, 8 with SR > 1.5. 2022 was −0.21; **2025 was 1.28 and 2026 is 0.15**, so the recent years are weaker.
+
+**Use 1.2–1.5 as the planning Sharpe, not 1.9.** Forward-test evidence on the live accounts is now the binding proof.
+
+### §3fh — SKILL OR BETA? About half of the book's Sharpe is simply owning gold and BTC; the timing adds a real but modest +0.37 (t 2.07); the weak recent year has three causes at once (2026-12-08, `scripts/validate_book_benchmarks.py`, `data/v5_runs/validate_book/benchmarks.txt`)
+
+**Data bug found first.** The broker gold H4 file ends 2026-07-16 and BTC D1 ends 2026-10-21, so the published series had **no book legs after mid-July 2026**. Gold was extended with OANDA H4 and BTC with the Switch H1 feed. The extension does not rescue the year: 2016+ is 1.87, 2026 is 0.07, the holdout year 0.26.
+
+**Sharpe ladder (2016-01..2026-11, equal risk, costs included):**
+
+| step | Sharpe | added |
+|---|---|---|
+| hold gold + BTC (equal risk, 1x) | 0.98 | (beta) |
+| the same, vol-targeted at the strategy's average exposure | 1.05 | +0.07 vol targeting |
+| the live trend recipe (BOOK, no NAS) | 1.42 | **+0.37 timing**: matched-vol t +2.07 vs VT-hold, +2.22 vs hold; HAC alpha t +3.52 on both holds |
+| + NAS100 ORB | 1.87 | +0.45 diversification (t +1.93 vs VT-holds+NAS) |
+
+**Per leg.**
+- **Gold:** 0.95 vs hold 0.57 / VT-hold 0.69. t +1.94 vs hold, +1.50 vs VT-hold. HAC alpha +6.6%/yr (t +2.64), beta 0.62.
+- **BTC:** 1.13 vs hold 0.84 / VT-hold 0.85. t +1.31 / +1.43. HAC alpha +6.4%/yr (t +2.56).
+- Neither leg is significant on its own against the vol-targeted hold. Together they are (t 2.07).
+
+**By era (gold leg, OANDA):**
+- 2006–10 strat 0.96 vs VT 1.04 (t −0.24)
+- **2011–15 bear: 0.12 vs −0.40 (t +1.63)**
+- 2016–20: 0.86 vs 0.89
+- 2021–26: 1.14 vs 0.99
+
+The timing earns its keep in gold bear markets and matches holding in bull runs, which is the expected signature of a trend filter.
+
+**Recent year (2025-11-14..2026-11-03): all three legs weakened together, 0.26 combined.**
+- Gold −6.7% (leg +0.49 vs hold −0.12).
+- BTC −20.9% (leg −0.62 vs hold −0.37). The long-only recipe keeps a 0.15 forecast floor, so it cannot fully step aside.
+- NAS ORB: 133 trades (normal count), same 29–30% hit rate, but **+4.5bp/trade vs +26.8bp historically**. The winners were smaller.
+- A 1-year Sharpe has SE ~1.0, so a true 1.24 sleeve lands below 0.35 in ~19% of years. That is not yet evidence of decay, but it is the first thing the forward audit must watch.
+- 2025 by itself: gold leg 2.98, BTC 0.11, NAS −1.62.

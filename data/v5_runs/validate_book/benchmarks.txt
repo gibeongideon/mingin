@@ -1,0 +1,39 @@
+A. DATA COVERAGE
+  broker gold H4 ends 2026-07-16; extended with OANDA H4 from 2026-07-16 to 2026-11-13
+  BTC D1 ends 2026-10-21; extended with Switch H1 from 2026-10-22 to 2026-11-03
+  published (book legs missing after mid-2026)   2016+ SR +1.89   2026 SR +0.15   holdout 2025-11-14+ SR +0.35
+  extended data                                  2016+ SR +1.87   2026 SR +0.07   holdout 2025-11-14+ SR +0.26
+
+B. SKILL OR BETA?  (2016-01 .. 2026-11-03, weekdays, costs in STRAT and VT-HOLD)
+  gold leg:
+    STRAT                  SR +0.95   buy-and-hold gold (1x)     SR +0.57   matched-vol t +1.94
+    STRAT                  SR +0.95   vol-targeted hold (same exp) SR +0.69   matched-vol t +1.50
+    HAC regression on gold: alpha +6.62%/yr  t +2.64  beta 0.62  R2 0.58
+  BTC leg:
+    STRAT                  SR +1.13   buy-and-hold BTC (1x)      SR +0.84   matched-vol t +1.31
+    STRAT                  SR +1.13   vol-targeted hold (same exp) SR +0.85   matched-vol t +1.43
+    HAC regression on BTC: alpha +6.44%/yr  t +2.56  beta 0.14  R2 0.50
+  book (gold+BTC, equal risk):
+    BOOK (no NAS)          SR +1.42   gold+BTC hold, equal risk  SR +0.98   matched-vol t +2.22
+    BOOK (no NAS)          SR +1.42   gold+BTC vol-targeted hold SR +1.05   matched-vol t +2.07
+    HAC regression on both holds: alpha +814.48%/yr (book at own vol)  t +3.52  betas {'gold': 38.8134, 'btc': 9.6018}  R2 0.56
+  with the NAS ORB sleeve:
+    BOOK+NAS               SR +1.87   holds+NAS                  SR +1.57   matched-vol t +2.22
+    BOOK+NAS               SR +1.87   vol-targeted holds+NAS     SR +1.64   matched-vol t +1.93
+    for reference: NAS alone SR +1.27; BOOK without NAS SR +1.42
+  by period (gold leg vs gold hold, OANDA gold pre-2016):
+    2006-06..2010-12: STRAT +0.96  hold +0.63  VT-hold +1.04   t vs hold +0.85  t vs VT -0.24
+    2011-01..2015-12: STRAT +0.12  hold -0.35  VT-hold -0.40   t vs hold +1.34  t vs VT +1.63
+    2016-01..2020-12: STRAT +0.86  hold +0.71  VT-hold +0.89   t vs hold +0.55  t vs VT -0.10
+    2021-01..2026-11: STRAT +1.14  hold +0.77  VT-hold +0.99   t vs hold +1.37  t vs VT +0.66
+
+C. RECENT-YEAR ATTRIBUTION (2025-11-14 .. 2026-11-03, extended data)
+  gold leg  SR +0.49  (history 2016-2025: +1.04);  asset move -6.7%, hold SR -0.12
+  BTC leg   SR -0.62  (history 2016-2025: +1.26);  asset move -20.9%, hold SR -0.37
+  NAS ORB   SR +0.28  (history +1.35); trades 133 (history 139/yr); mean/trade +4.5bp vs +26.8bp; hit 29% vs 30%
+  1-year Sharpe standard error ~1.02: a true 1.2 sleeve lands below 0.35 about 19% of years
+  combined: BOOK+NAS +0.26; correlation BOOK-NAS this year +0.11 (history +0.03)
+    2023: gold leg +0.77  BTC leg +1.67  NAS +2.62  BOOK+NAS +2.87
+    2024: gold leg +1.58  BTC leg +1.10  NAS +1.13  BOOK+NAS +1.98
+    2025: gold leg +2.98  BTC leg +0.11  NAS -1.62  BOOK+NAS +1.26
+    2026: gold leg +0.46  BTC leg -0.53  NAS +0.02  BOOK+NAS +0.07

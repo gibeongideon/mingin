@@ -1,0 +1,69 @@
+BOOK+NAS VALIDATION   window 2016-01-01 -> 2026-11-12 (2834 weekdays)
+  baseline Sharpe +1.89  (BOOK +1.48, NAS +1.24, corr +0.033)
+
+1. UNSEEN / OUT-OF-SAMPLE DATA
+  check: OANDA-rebuilt gold leg vs broker gold leg 2016+: corr 0.980, SR +1.04 vs +1.02
+  gold leg ALONE 2006-2015 (never seen by the recipe): SR +0.55; gold buy-and-hold same years SR +0.32
+  BOOK+NAS 2006-06..2015 (gold OANDA@$0.35 + NAS; BTC only from 2014-09): SR +0.93, maxDD -11.5%
+  causal weights (trailing-1y vol, no full-sample scaling) 2016+: SR +1.67 vs full-sample +1.93 (2017+)
+  NAS holdout window 2025-11-14+ (NAS cell frozen before it): BOOK+NAS SR +0.35 (n 259 days; SE of a 1y Sharpe ~1.0)
+  FULL 2006-06..now (OANDA gold pre-2016, broker after): SR +1.41, maxDD -11.8%
+
+2. TRADES BEHIND THE NUMBER (2016+)
+  XAU champion: 1 entries from flat, 5808 H4 resizes, in market 91% of bars
+  BTC trend:    1 entries from flat, 2077 daily resizes, in market 90% of days
+  NAS100 ORB:   1492 trades 2016+ (3219 since 2003)
+  independent return days: 2834; t-stat of the mean +6.35
+
+3. MAX DRAWDOWN (scaled to 10% annual vol)
+  BOOK+NAS maxDD -9.8%   BOOK alone -13.0%   NAS alone -17.7%
+  worst calendar year -2.2% (2022), best +45.3% (2017)
+
+4. COST STRESS (spread + slippage multiplier)
+  0x cost: SR +2.12  maxDD -9.2%   <- gross
+  1x cost: SR +1.89  maxDD -9.8%
+  2x cost: SR +1.67  maxDD -10.5%
+  3x cost: SR +1.44  maxDD -11.1%
+
+5. BY CALENDAR YEAR (10% vol)
+  2016: SR +1.51  return +15.7%  (261 days)
+  2017: SR +3.49  return +45.3%  (260 days)
+  2018: SR +2.16  return +23.2%  (261 days)
+  2019: SR +1.53  return +15.2%  (261 days)
+  2020: SR +2.27  return +30.6%  (262 days)
+  2021: SR +2.75  return +30.1%  (261 days)
+  2022: SR -0.21  return -2.2%  (260 days)
+  2023: SR +2.87  return +38.7%  (260 days)
+  2024: SR +1.98  return +27.3%  (262 days)
+  2025: SR +1.28  return +12.4%  (261 days)
+  2026: SR +0.15  return +0.8%  (225 days)
+  positive years 10/11;  years with SR > 1.5: 8
+
+6. MONTE CARLO (stationary block bootstrap, mean block 20d, 5000 paths)
+  Sharpe 5/50/95%: +1.44 / +1.89 / +2.32;  P(SR < 1.5) 7.6%,  P(SR < 1.0) 0.1%
+  maxDD median -9.6%, 95th pct worst -14.5%
+  10% of NAS trades randomly missed (500 paths): SR 5/50/95% +1.76 / +1.85 / +1.94
+
+7. PARAMETER SENSITIVITY (one sleeve varied, others at live settings)
+  XAU speed x  0.5:+1.86  0.67:+1.87  0.83:+1.89  1:+1.89  1.2:+1.84  1.5:+1.84  2:+1.82
+  BTC speed x  0.5:+1.88  0.67:+1.89  0.83:+1.89  1:+1.89  1.2:+1.89  1.5:+1.91  2:+1.92
+  conc power   1:+1.87  1.25:+1.88  1.5:+1.89  2:+1.91  3:+1.93
+  NAS OR x stop(ATR):   0.5  1  1.5  2
+    OR30              +1.56  +1.62  +1.49  +1.51
+    OR45              +1.89  +1.84  +1.70  +1.59
+    OR60              +1.77  +1.89  +1.75  +1.61
+    OR90              +1.61  +1.72  +1.58  +1.58
+  NAS grid: min +1.49  median +1.62  max +1.89;  live cell rank 1/16
+
+8. WALK-FORWARD (each year: choose XAU speed, BTC speed and NAS cell by Sharpe on ALL PRIOR years, trade that year)
+  walk-forward 2018+ SR +1.46  vs fixed live params same years +1.75  (both legs stitched then combined once; causal weights: WF +1.24 2019+)
+  picks: 2018: xau 0.67 btc 1.5 nas OR90/1; 2019: xau 0.67 btc 1.5 nas OR90/1; 2020: xau 1 btc 1.5 nas OR45/0.5; 2021: xau 1 btc 1.5 nas OR45/0.5; 2022: xau 1 btc 1.5 nas OR45/1; 2023: xau 1 btc 1.5 nas OR45/1; 2024: xau 1 btc 1.5 nas OR45/1; 2025: xau 1 btc 1.5 nas OR45/1; 2026: xau 1 btc 1.5 nas OR45/1
+
+9. MARKET CONDITIONS
+  gold UP years: SR +2.16   gold DOWN years: SR +1.34  (down years: [2018, 2021, 2022, 2026])
+  equity-vol tercile (SPY 21d vol, prior day): calm SR +2.22  normal SR +1.66  stressed SR +1.78
+  2008 GFC         SR +0.37  return +4.5%
+  2013 gold crash  SR +0.47  return +3.4%
+  2020 COVID       SR +0.15  return +0.2%
+  2022 rate hikes  SR -0.16  return -1.8%
+  2025-26          SR +0.75  return +13.0%
