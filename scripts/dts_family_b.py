@@ -64,6 +64,7 @@ def tag_matrix(closes: np.ndarray) -> np.ndarray:
 def one_ticker(path: str):
     d = pd.read_parquet(path)
     d = d[(d.index >= D0 - pd.Timedelta(days=150)) & (d.index <= D1)].dropna()
+    d = d[(d[["open", "high", "low", "close"]] > 0).all(axis=1)]      # Yahoo has zero-price rows on some names
     if len(d) < 80:
         return None
     tg = tag_matrix(d.close.to_numpy())
@@ -121,7 +122,10 @@ def daily_book(trades, closes: dict, cost_rt_bp: dict):
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     lines = ["FAMILY B (pre-registered, DISCOVERY 2005-2024): the pack's daily tags (vendor find_setups, bit-exact)"]
-    paths = sorted(str(p) for p in DATA.glob("*.parquet"))
+    # PRE-REGISTERED universe only: current S&P 500 + SPY/QQQ/sector ETFs. data/daily_free also holds the
+    # ~1,600 PTR-only names fetched for Family D1; they are NOT part of Family B.
+    uni = set(pd.read_csv(DATA / "_universe.csv").Symbol) | {"SPY", "QQQ"} | {f"XL{x}" for x in "KFVYPEIBUC"} | {"XLRE"}
+    paths = sorted(str(p) for p in DATA.glob("*.parquet") if p.stem in uni)
     with ProcessPoolExecutor() as ex:
         got = [g for g in ex.map(one_ticker, paths, chunksize=4) if g is not None]
     data = {s: d for s, d, _ in got}

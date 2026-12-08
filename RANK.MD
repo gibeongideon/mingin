@@ -52,6 +52,7 @@ a dead idea back through the door. Three tiers:
 | 23 |  **Crypto trend is real timing skill, not beta** — the BTC sleeve earns its place over simply holding |  champion recipe vs each coin's OWN hold at matched vol: pooled t **+2.74**, 5/5 coins (BTC +2.50), both halves; **+2.38 with financing removed**. 5-coin breadth adds nothing (t 0.00) — keep BTC only. Settles what §3bp's DSR could not |  **Live** |  §3fa #10b, §3bp |
 | 24 |  **Gate de-risking overlays at MATCHED VOLATILITY** (raw paired t is wrong for any overlay that holds less) |  raw t rejected §3p's trim (−2.30) whose matched-vol t is **+2.73**, and flattered §3bz's hysteresis whose drawdown edge was just 46% exposure (matched t −0.87) |  **Law** |  §3fa #1, #3 |
 | 25 |  **Read every gate on the bar you DECIDE on, never the entry bar** |  a one-bar lookahead on 1% of trades doubled the CME vol-taper effect (+0.056 → +0.109) and moved it from the 84th to the 96th percentile |  **Law** |  §3fa #4 |
+| 26 |  **Diversify into an INTRADAY index-open sleeve, not more daily trend** — the NAS100 60-min ORB (hold to close, 1 ATR stop) is the only day-trader-skill rule that survives |  discovery net **+0.85**, family p 0.005; holdout +0.35; corr to book **0.037**; BOOK 1.47 → **1.89** (t +1.85), Goat pass 88 → 98%. Everything else in the pack (stock ORB, 4 tags, Time Machine, Pelosi feed) is dead |  **Live** (forward test, Switch 40082928 magic 360632) |  §3fd |  
   
    
   

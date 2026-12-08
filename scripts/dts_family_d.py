@@ -151,11 +151,13 @@ def main() -> int:
         for cname, cst in COST.items():
             pn, _ = portfolio(P, len(days), cst)
             NET[(h, cname)] = np.where(on, pn - spy_r, 0.0)
-        x, half = exc[disc], disc.sum() // 2
+        f0 = int(np.flatnonzero(on)[0])                     # halves from the first event, not from 2000
+        x = exc[f0:][disc[f0:]]
+        half = len(x) // 2
         L.append(f"   calendar portfolio (discovery): days invested {100 * on[disc].mean():.0f}%  "
-                 f"SR raw {sharpe(port[disc]):+.2f}  SPY {sharpe(spy_r[disc]):+.2f}  "
-                 f"excess SR gross {sharpe(x):+.2f} real {sharpe(NET[(h, 'real-share')][disc]):+.2f} "
-                 f"CFD {sharpe(NET[(h, 'Switch CFD')][disc]):+.2f}  H1 {sharpe(x[:half]):+.2f} H2 {sharpe(x[half:]):+.2f}")
+                 f"SR raw {sharpe(port[f0:][disc[f0:]]):+.2f}  SPY {sharpe(spy_r[f0:][disc[f0:]]):+.2f}  "
+                 f"excess SR gross {sharpe(x):+.2f} real {sharpe(NET[(h, 'real-share')][f0:][disc[f0:]]):+.2f} "
+                 f"CFD {sharpe(NET[(h, 'Switch CFD')][f0:][disc[f0:]]):+.2f}  H1 {sharpe(x[:half]):+.2f} H2 {sharpe(x[half:]):+.2f}")
         hx = exc[~disc]
         L.append(f"   HOLDOUT 2024+: event excess mean {100 * np.mean(ev_ex[~dsel]):+.2f}% (n {int((~dsel).sum())})  "
                  f"excess SR gross {sharpe(hx):+.2f} real {sharpe(NET[(h, 'real-share')][~disc]):+.2f}")

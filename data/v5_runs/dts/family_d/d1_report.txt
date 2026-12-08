@@ -1,27 +1,27 @@
 FAMILY D1: House PTR purchases (pack's ptr.py parser), long next open after FILING, hold 5/20/60d
-  PTR rows 3880, stock purchases 1121, unique ticker-days 880, priced in our universe 18 (398 tickers unpriced)
-  filing years 2015..2017; discovery < 2024-01-01, holdout after
+  PTR rows 46317, stock purchases 15686, unique ticker-days 12372, priced in our universe 11279 (446 tickers unpriced)
+  filing years 2015..2026; discovery < 2024-01-01, holdout after
   universe = current S&P 500 + names fetched for the PTR list (Yahoo; delisted names are missing: SURVIVORSHIP).
 
- hold  5d: events 18 (discovery 18, holdout 0)
-   event excess vs SPY (discovery): mean +0.07%  (month-clustered t +0.14)  placebo mean +0.03%  -> placebo pctile 51
-   calendar portfolio (discovery): days invested 1%  SR raw -0.04  SPY +0.44  excess SR gross +0.09 real +0.08 CFD -0.08  H1 +nan H2 +0.13
-   HOLDOUT 2024+: event excess mean +nan% (n 0)  excess SR gross +nan real +nan
+ hold  5d: events 11135 (discovery 6425, holdout 4710)
+   event excess vs SPY (discovery): mean -0.05%  (month-clustered t -0.71)  placebo mean +0.07%  -> placebo pctile 24
+   calendar portfolio (discovery): days invested 35%  SR raw +0.38  SPY +0.71  excess SR gross -0.28 real -0.36 CFD -1.51  H1 -0.17 H2 -0.38
+   HOLDOUT 2024+: event excess mean +0.19% (n 4710)  excess SR gross +0.56 real +0.50
 
- hold 20d: events 18 (discovery 18, holdout 0)
-   event excess vs SPY (discovery): mean +1.60%  (month-clustered t +1.27)  placebo mean +1.22%  -> placebo pctile 65
-   calendar portfolio (discovery): days invested 4%  SR raw +0.27  SPY +0.44  excess SR gross +0.52 real +0.51 CFD +0.34  H1 +nan H2 +0.73
-   HOLDOUT 2024+: event excess mean +nan% (n 0)  excess SR gross +nan real +nan
+ hold 20d: events 11043 (discovery 6425, holdout 4618)
+   event excess vs SPY (discovery): mean -0.08%  (month-clustered t -0.50)  placebo mean +0.53%  -> placebo pctile 3
+   calendar portfolio (discovery): days invested 37%  SR raw +0.59  SPY +0.71  excess SR gross -0.24 real -0.27 CFD -1.60  H1 -0.16 H2 -0.30
+   HOLDOUT 2024+: event excess mean +0.05% (n 4618)  excess SR gross -0.50 real -0.53
 
- hold 60d: events 18 (discovery 18, holdout 0)
-   event excess vs SPY (discovery): mean +1.30%  (month-clustered t +0.70)  placebo mean +2.44%  -> placebo pctile 22
-   calendar portfolio (discovery): days invested 9%  SR raw +0.43  SPY +0.44  excess SR gross +0.31 real +0.31 CFD +0.07  H1 +nan H2 +0.44
-   HOLDOUT 2024+: event excess mean +nan% (n 0)  excess SR gross +nan real +nan
+ hold 60d: events 10954 (discovery 6425, holdout 4529)
+   event excess vs SPY (discovery): mean -0.03%  (month-clustered t -0.10)  placebo mean +1.69%  -> placebo pctile 4
+   calendar portfolio (discovery): days invested 37%  SR raw +0.74  SPY +0.71  excess SR gross +0.19 real +0.18 CFD -1.23  H1 +0.41 H2 +0.09
+   HOLDOUT 2024+: event excess mean -0.42% (n 4529)  excess SR gross -0.24 real -0.26
 
  FAMILY (3 cells, discovery, gross bootstrap max-stat, net-real statistic):
-   hold  5d  t gross +0.44  t net-real +0.39  family p 0.585
-   hold 20d  t gross +2.53  t net-real +2.50  family p 0.044
-   hold 60d  t gross +1.52  t net-real +1.51  family p 0.211
-   null 95% 2.37
+   hold  5d  t gross -0.85  t net-real -1.07  family p 0.972
+   hold 20d  t gross -0.71  t net-real -0.82  family p 0.944
+   hold 60d  t gross +0.58  t net-real +0.53  family p 0.543
+   null 95% 2.01
 
- unpriced tickers (398): AAPL ABC ACE ACRE ACT ADI ADM ADP ADSK AEP AFG AINV ALNY AM AMCX AMP AMZN AN ANSS APA APC APD APH ARCC ASHS ATR ATVI AWK AXP AZN AZO BA BABA BCE BDX BEN BIIB BLK BP BRK.B BSX BUD BX C CAH CAT CCE CCI CCL CDNS CE CERN CF CGO CHKP CHTR CI CINF CJNK CL CMBS CMCSA CME CMI CMS CNP CNSL COF COL COST CPPL CRM CSCO CSX CTAS CTB CTXS CVI CVS CVX ...
+ unpriced tickers (446): AAN AAWW ABB ABC ACE ACST ADS AES AESE AFSI AINV AJINY AKRO ALEX ALLK ALXN ALYF AMED AMEH AMI AMJ ANDX ANSS ANTM APEN APHA APPL AQUA ARGO ARI ARNA ASGN ASXC ATASY ATHA ATUS ATVI AVB AVLR AVYA AY AZEK AZPN AZSEY BBL BCEL BERY BHLB BIF BIPC BK BKH BKI BLFS BLL BPMP BRCM BRKS BRMK BT BXS CADE CAJ CATM CBS CBZ CCE CCH CCMP CCP CCXI CCXX CDEV CDK CELG CEQP CERN CHL CHUY CHX ...

@@ -9733,3 +9733,40 @@ different way … select 10 most promising … especially the old ones. Plan fir
 - **Plain trail.** 1-2A trails cut the holdout from +3.83 to +0.65/+2.40bp. A 4A trail without TP was +4.36 on OANDA (t +0.81) but −0.80 vs +2.17 on PAXG.
 - **Breakeven then trail.** 18 variants. An early BE (at +0.25-0.5A) lifts the win rate to 65-71% and cuts the money to +0.8..+2.7bp. A late BE (+1A) at best ties CONTROL on OANDA and loses on PAXG in every cell.
 - **Decision.** Keep TP 2A / SL 4A. Third confirmation of the breakeven law (§3co, §3cx): win rate up, money down.
+
+### §3fd — DAY-TRADER-SKILL pack (github.com/Jakeschincariol/day-trader-skill @3d0f4ef): replicated purely, every lever tested, ONE survivor (NAS100 ORB60), now forward-testing (2026-12-06..08, branch `day-trader-skill`, prereg `data/v5_runs/dts/PREREG.md`, provenance `data/v5_runs/dts/PROVENANCE.md`)
+
+**What the pack is.** 11 Claude skills, one trade rule: long-only 15-min opening-range breakout on 5-min bars (strict close above the OR high, entry 09:45–15:30 ET, stop OR-mid, target 1R/2R, flat 15:55, 3/day). Plus 4 daily watchlist tags (`breakout_20d`, `bull_flag`, `reclaim_ma20`, `oversold_bounce`), a "Time Machine" (10k i.i.d. same-slot bar bootstrap), a House-PTR "Pelosi" feed and a news feed. **No cost model and no performance claim**; its own TSLA fixture averages −0.062R gross.
+
+**Engine.** `scripts/dts_engine.py` (reference loop + numba twin) reproduces the pack's `history_replay` bit-exactly (TSLA 59 sessions, 33 triggers, 13/15/5, −0.062R) and the TM to ±0.015 (`tests/test_dts_engine.py`, 5 tests). Costs: Switch census bp of price for index CFDs (US500 1.94, USTEC 0.64, US30 0.49, US2000 4.68), the bar's own `sp` for stock CFDs, $0.02/share round trip for real shares.
+
+| Family | Test | Result | Verdict |
+|---|---|---|---|
+| P1 pure | pack rule on 313 Switch US stocks 2024-05..2026-11, 3/day, 1R | gross +0.01, real-share −0.34, CFD −4.9 | DEAD (as §3dh) |
+| P2/P3 pure | same rule on SPX/NAS/US30/US2000 (OANDA M5 2003-26), XAU, BTC | gross −0.2..+0.6, BTC 2R +1.18; holding the SAME entries to 15:55 beats the 1R/2R bracket everywhere | the bracket is the weak part |
+| A | 192-cell grid (OR 5/15/30/60 × stop × target × volume), stocks + 4 indices + 4-index book, gross max-stat | **NAS100 `OR60_atr1_EOD_v0`: net SR +0.85, 2× cost +0.61, H1 +0.32 H2 +1.36, family p 0.005, EV +0.211R vs drift +0.087R**; holdout 2025-11-14..2026-11-13: 136 trades, net +0.35, 2× +0.11, EV +0.097R vs drift −0.020R. Stocks real-share best p 0.12 (EV < drift); SPX p 0.12; US30 EV = drift; book p 0.70 | **1 SURVIVOR** |
+| B1 | the 4 tags as stand-alone swings (next open, hold 1/5/10d, 2×ATR stop), S&P 500 2005-24 | all 12 cells lose to the equal-weight universe (+0.84): excess t −1.5..−6.0, family p 1.000 | DEAD |
+| B2 | tags as pre-filters on the stock ORB vs 1,000 random same-count filters | all 4 below the no-filter base (real-share base +1.29 vs best +0.21) | DEAD |
+| C | Time Machine verdict as a gate vs random drop | pctile 52–82, corr(lean, R) +0.01 | DEAD (TM = barrier geometry, control #8) |
+| D1 | House PTR purchases (pack's own parser, 8,215 filings 2015-26, 11,279 priced events), long next open after FILING, hold 5/20/60d | discovery event excess vs SPY −0.05/−0.08/−0.03%; **placebo pctile 24/3/4 (random tickers on the same days do BETTER)**; family p 0.97/0.94/0.54; holdout +0.56/−0.50/−0.24 | DEAD |
+| E | frozen best-book cell across the 25-symbol OANDA panel + London opens | family p 0.097; holdout collapsed (1–18 trades, negative). Exploratory NAS cell on BTC: discovery +1.25, holdout +0.22 (2× −0.43) | DEAD / BTC = weak lead |
+
+**Phase 3 (combine, equal risk, 2016-01..2026-11).** Corr NAS–BOOK **0.037**, BTC-ORB–BOOK 0.13, PDH–BOOK 0.43. BOOK 1.47 → BOOK+NAS **1.89** (matched-vol t +1.85, maxDD −12.9% → −9.8%); all four 1.95 (t +2.03). Holdout-year slices only +0.20..+0.52. Goat 2-step pass (7% dial, 2% guard) 88.0% → 98.2%; no-guard daily breaches 43.9% → 7.4%.
+
+**Path to Sharpe 3.** s·√(N/(1+(N−1)ρ)) → s/√ρ. At the measured mean ρ ≈ 0.11 and sleeve s ≈ 0.8 the ceiling is ~2.4 for infinite sleeves; 3.0 needs ρ < (s/3)² ≈ 0.07 *and* many more net-positive sleeves. This pack supplies one. More ORB variants are not independent sleeves (they share the same index-open beta).
+
+**Traps found this round.**
+1. **Yahoo `range=max&interval=1d` silently returns 3-MONTH bars for stocks (1-month for SPY).** The first B1 run showed an equal-weight S&P Sharpe of +3.79 from quarterly bars. Use `period1/period2`, and assert `meta.dataGranularity == "1d"` and a median bar gap ≤ 3 days (`scripts/fetch_daily_free.py`).
+2. **Fixed 2026 point spreads overcharge early years about 4×** on indices that rose 10×. Price index costs in bp of price (NAS net −1.06 → +0.85).
+3. **A random baseline sampled only on trigger days is biased** (+0.28R). Sample a random session.
+
+**Deployed (user, 2026-12-06): forward test only.** `scripts/v5_nas_orb_executor.py` on Switch demo 40082928 beside the pure book 360629. Details:
+- Magic 360632, USTECs, `nas-orb-switch3.timer` every 5 minutes, Mon–Fri UTC 13–21.
+- Entry: market buy on the first M5 close above the 09:30–10:30 NY high, up to 15:30 NY.
+- Stop: server-side, entry − 1×ATR14 of the session bars. Exit: flat at 15:55 NY.
+- Risk: 0.30% of balance per trade (about 8% vol, equal risk to the 9% book). Kill at −60R (worst since 2010: −44R).
+- Verification: decision logic matches the engine on all 3,219 historical trades.
+- First live sessions: Dec 7 had no trigger (best close 26,568.7 < OR high 26,643.3), which is correct.
+- Expected behaviour: trades on about 55% of days; R sd 2.28; the right tail pays.
+
+**Skills written** (`.claude/skills/`): `quant-validate`, `intraday-backtest`, `prop-sim`, `mt5-deploy`. The pack's `trader-*` skills are installed verbatim.
