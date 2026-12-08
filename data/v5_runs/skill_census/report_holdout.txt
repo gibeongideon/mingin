@@ -1,0 +1,50 @@
+SKILL CENSUS  2026-12-08T20:13Z  discovery 2010-01-01..2024-12-31  holdout 2025-01-01+ OPENED
+  eligible 32; skipped 19: AUDJPY(leak 0.46) AUDNZD(leak 0.54) AUDUSD(leak 0.49) CADJPY(leak 0.49) EURAUD(leak 0.51) EURCHF(leak 0.48) EURGBP(leak 0.53) EURJPY(leak 0.52) EURUSD(leak 0.42) GBPAUD(leak 0.53) GBPCHF(leak 0.52) GBPJPY(leak 0.50) GBPUSD(leak 0.53) NZDJPY(leak 0.46) NZDUSD(leak 0.51) PLAT(leak 0.23) USDCAD(leak 0.47) USDCHF(leak 0.51) USDJPY(leak 0.32)
+
+  per asset (discovery): STRAT vs VT-hold timing t, HAC alpha t vs hold, hedged-timing Sharpe
+            t  sr_s  sr_v  sr_h  t_hac  beta  sr_hedged
+sym                                                    
+BRENT    1.28  0.20 -0.03  0.17   0.46  0.19       0.11
+ETH      1.21  0.74  0.42  0.46   1.58  0.10       0.24
+BTC      1.17  1.30  1.06  0.96   2.74  0.14       0.51
+UST10Y   0.77  0.04 -0.09 -0.04   0.43  1.45      -0.77
+UST5Y    0.76 -0.09 -0.22 -0.13   0.06  2.05      -1.43
+HEATOIL  0.74  0.20  0.07  0.19   0.34  0.23       0.10
+SILVER   0.59  0.31  0.21  0.27   0.63  0.26       0.05
+UST30Y   0.59  0.20  0.11  0.05   1.02  0.84      -0.23
+GASOIL   0.52  0.13  0.04  0.20  -0.03  0.17       0.04
+WTI      0.45  0.02 -0.06  0.20  -0.54  0.13       0.02
+UST2Y    0.29 -0.23 -0.28 -0.26  -0.15  3.44      -4.47
+SOL      0.23  1.01  0.93  1.01   1.29  0.05       1.07
+GOLD    -0.01  0.48  0.48  0.44   0.87  0.53      -0.27
+DJI     -0.04  0.67  0.68  0.64   1.15  0.35      -0.02
+SOY     -0.13  0.16  0.18  0.09   0.50  0.40      -0.13
+NIKKEI  -0.13  0.44  0.46  0.52   0.30  0.37      -0.02
+COTTON  -0.30  0.13  0.18  0.12   0.25  0.28      -0.17
+COPPER  -0.49  0.03  0.11  0.16  -0.54  0.35      -0.35
+NATGAS  -0.49  0.20  0.28  0.23   0.22  0.15       0.02
+LTC     -0.52  0.35  0.46  0.48   0.01  0.12      -0.38
+COFFEE  -0.56  0.24  0.33  0.33  -0.15  0.28      -0.29
+DAX     -0.60  0.32  0.42  0.50  -0.20  0.34      -0.06
+SPX     -0.66  0.61  0.72  0.72   0.68  0.40      -0.12
+SUGAR   -0.67 -0.07  0.05  0.08  -0.81  0.26      -0.32
+AVA     -0.68  0.56  0.82  0.82   0.47  0.04       0.57
+PALL    -0.87  0.19  0.34  0.32  -0.14  0.19      -0.15
+CORN    -0.88  0.09  0.23  0.16  -0.21  0.33      -0.20
+STOXX   -0.94  0.02  0.19  0.26  -0.87  0.32      -0.20
+NDX     -1.03  0.72  0.88  0.87   0.51  0.32      -0.22
+WHEAT   -1.51 -0.02  0.22  0.16  -0.99  0.30      -0.32
+ASX     -1.90 -0.11  0.22  0.30  -1.75  0.44      -0.51
+FTSE    -2.61 -0.30  0.14  0.25  -2.70  0.40      -0.76
+
+  FAMILY (any asset's timing beyond chance): best BRENT t +1.28  p 0.895  null95 2.93;  assets with t>=2: 0, t<0: 20 of 32
+  pooled timing (equal-risk mean of d across all assets): t -0.70
+
+  CME replication (Databento 2010+, 2bp/side): 0 of 36 with t>=2, 26 negative; median t -0.38
+    NG:+2.0  BTC:+1.0  ZM:+0.6  GF:+0.4  HO:+0.3  BZ:+0.2  CL:+0.1  NKD:+0.1  ZC:+0.1  6C:+0.0  ZL:-0.0  PA:-0.0  HE:-0.1  KE:-0.1  ZB:-0.1  ZS:-0.2  UB:-0.3  RB:-0.3  SI:-0.4  PL:-0.5  ETH:-0.5  GC:-0.5  ZW:-0.5  6B:-0.5  6E:-0.6  RTY:-0.7  YM:-0.8  HG:-1.0  LE:-1.1  6A:-1.3  ES:-1.3  ZN:-1.5  6J:-1.5  NQ:-1.6  ZF:-2.0  6S:-2.8
+
+  HARVEST (sleeve lift over BOOK+NAS).  H1/H2b selection (t>=2, not in book): []
+  disc H2a hedged timing (all)    SR -0.59  corr BOOK +0.10 NAS +0.01  BOOK+NAS +2.08 -> +1.33  t -4.00 (halves -2.74/-3.00)  n 2348
+  HOLD H2a hedged timing (all)    SR -1.95  corr BOOK -0.02 NAS +0.03  BOOK+NAS +0.66 -> -0.56  t -2.61 (halves -2.36/-1.33)  n 404
+  disc H2c hedged timing gold+BTC SR +0.11  corr BOOK +0.43 NAS +0.00  BOOK+NAS +2.08 -> +1.56  t -3.18 (halves -2.46/-2.04)  n 2348
+  HOLD H2c hedged timing gold+BTC SR -0.37  corr BOOK +0.11 NAS +0.02  BOOK+NAS +0.66 -> +0.33  t -0.81 (halves -0.93/-0.40)  n 471

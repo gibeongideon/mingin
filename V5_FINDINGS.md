@@ -9909,3 +9909,25 @@ The timing earns its keep in gold bear markets and matches holding in bull runs,
 - NAS ORB: 133 trades (normal count), same 29–30% hit rate, but **+4.5bp/trade vs +26.8bp historically**. The winners were smaller.
 - A 1-year Sharpe has SE ~1.0, so a true 1.24 sleeve lands below 0.35 in ~19% of years. That is not yet evidence of decay, but it is the first thing the forward audit must watch.
 - 2025 by itself: gold leg 2.98, BTC 0.11, NAS −1.62.
+
+### §3fi — SKILL CENSUS: the trend recipe's timing skill is NOT a broad resource; it lives in crypto (and weakly in gold H4), so it cannot be "expanded" by adding markets or hedging out beta (2026-12-08, prereg `data/v5_runs/skill_census/PREREG.md`, `scripts/skill_vs_beta.py`, skill `/skill-vs-beta`)
+
+Each asset is scored on TIMING only: the live recipe vs the same engine at constant exposure (VT-hold), matched-vol t.
+
+| arm | eligible | t ≥ 2 | negative | family p | best |
+|---|---|---|---|---|---|
+| D1 files (19 FX dropped by the leak screen) | 32 | **0** | 20 | 0.895 | BRENT 1.28, ETH 1.21, BTC 1.17 |
+| CME D1 (Databento 2010+, replication) | 36 | 0 | 26 | — | NG 2.0, BTC 1.0 |
+| CME H4, the live gold construction (post-hoc) | 36 | **1 (BTC 2.44)** | 22 | 0.203 | BTC; GC only 0.59 |
+
+- **Pooled timing across all D1 assets:** t −0.70.
+- **Equity indices: trend timing *subtracts* vs holding** (NQ −1.97, ES −1.43, FTSE −2.61, ASX −1.90). This matches §3bi's "against-trend beat with-trend".
+- **Gold's timing depends on bar size and venue.** It is +0.26 on the broker H4 engine (§3fh), +0.02 on D1, and t 0.59 on CME H4.
+- **Harvest cells, all fail.** H1/H2b had no asset with t ≥ 2 to select.
+  - H2a (hedged timing across all assets): discovery t −4.00, holdout −2.61.
+  - H2c (hedged gold+BTC timing as a sleeve): discovery −3.18, holdout −0.81. Hedging the beta out of the book's own legs removes the beta that the timing needs.
+
+**Conclusion.** The "skill" in the trend book is essentially crypto trend (RANK 23), plus a modest gold-H4 contribution. More trend markets, skill-selected or beta-hedged, add nothing.
+- Skill without beta in this repo comes from **intraday-flat sleeves** (NAS ORB, PDH), which are flat overnight and so have ~0 beta. That hunt (§3fe) found 0/40 more.
+
+**Do not re-open:** trend-timing breadth (raw or skill-selected), or beta-hedged trend residual sleeves.
