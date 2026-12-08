@@ -28,9 +28,32 @@ spec.loader.exec_module(ptr)
 UA = {"User-Agent": "Mozilla/5.0 (research-script/1.0)"}
 
 
-def get(url: str) -> bytes:
-    time.sleep(0.35)
-    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+def get(url: str, tries: int = 3) -> bytes:
+    for k in range(tries):
+        time.sleep(0.35 * (k + 1))
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+        except Exception:  # noqa: BLE001
+            if k == tries - 1:
+                raise
+    raise RuntimeError("unreachable")
+
+
+def prefetch(idx: list[dict], workers: int = 4) -> None:
+    """Download the year's missing PDFs with a few polite threads (each still sleeps per request)."""
+    from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+
+    def one(f):
+        pdf = OUT / "pdf" / f"{f['doc_id']}.pdf"
+        if pdf.exists() or pdf.with_suffix(".txt").exists():
+            return
+        try:
+            pdf.write_bytes(get(f["url"]))
+        except Exception as exc:  # noqa: BLE001
+            print(f"  {f['doc_id']}: {type(exc).__name__}", flush=True)
+
+    with ThreadPoolExecutor(workers) as ex:
+        list(ex.map(one, idx))
 
 
 def main() -> int:
@@ -43,13 +66,14 @@ def main() -> int:
             zf.write_bytes(get(ptr.INDEX_URL % (y, "FD")))
         idx = [f for f in ptr.parse_index(ptr.read_index_bytes(zf.read_bytes()), y) if f["type"] == "P"]
         n_txt = n_rows = 0
+        prefetch(idx)
         for i, f in enumerate(idx):
             pdf = OUT / "pdf" / f"{f['doc_id']}.pdf"
             txt = pdf.with_suffix(".txt")
             try:
                 if not txt.exists():
                     if not pdf.exists():
-                        pdf.write_bytes(get(f["url"]))
+                        continue
                     subprocess.run(["pdftotext", "-layout", str(pdf), str(txt)], check=False, timeout=60)
                 text = txt.read_text(errors="ignore") if txt.exists() else ""
             except Exception as exc:  # noqa: BLE001
