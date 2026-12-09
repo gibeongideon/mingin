@@ -9966,3 +9966,26 @@ Each asset is scored on TIMING only: the live recipe vs the same engine at const
 In 2012–22 the gap is wider: +1.52 (t 3.18) at raw vs +0.45 at Goat. The raw accounts (40082926, 40082929) are the right home.
 
 **Frequency.** About 210 trades per year per account, so confirming live needs years. Three accounts give ~630 per year combined.
+
+### §3fk — COMBINED SCALPER (scalper + ZigZag bottom detector + matched label) and TRAILING re-test: nothing beats the live scalper; wide no-TP trails win only in 2023+ (2026-12-09, prereg `data/v5_runs/scalp_combo/PREREG.md`, `scripts/v5_scalp_combo.py`)
+**Setup.**
+- The ZigZag P(bottom) model was rebuilt walk-forward on H1 from the same OANDA M1 feed. It is used only after each H1 bar closes.
+- Judged at Goat $0.34 against the live cell C0: 2012–22 +0.45bp, 2023–26 +4.50bp.
+
+**Combination cells (family p 1.000, 0 survivors):**
+
+| cell | 2012–22 bp | 2023–26 bp | verdict |
+|---|---|---|---|
+| C1 gate: only when P(bottom) ≥ 0.5 | +2.13 | +3.36 | random drop of the same count does as well (pctile **32**) |
+| C2 stack P(bottom) as a feature | +0.42 | +3.13 | worse |
+| C3 matched label (TP2A before SL4A) | −1.42 | +0.03 | much worse: the noisier trade label generalises worse (same as §3dk's payoff label) |
+| C4 stack + matched | −1.29 | −0.12 | worse |
+
+At live fires, P(bottom) terciles earn +0.91 / +1.02 / +1.69bp. The direction is right but too weak to filter on.
+
+**Trailing exits** on the live scalper's 4,483 entries (event set fixed):
+- **Tight trails and breakeven variants lose** (1–2A: t −2 to −3.3 vs control). The breakeven law holds for the 4th time: win rate up to 73%, money down.
+- **Wide no-TP trails (3–4A) are a regime effect.** In 2023–26 they reach **+7.6bp vs +4.50 (t +2.60)**, but 2012–22 is −0.12/+0.20 vs +0.45. In trending gold, letting winners run pays; in choppy years it does not.
+- §3fc saw the same split: +4.36 on OANDA, but lost on PAXG.
+- Fails the both-windows bar, so **keep TP2A/SL4A**.
+- If wanted, a no-TP 3A trail could run as a separate forward-test ARM on the monitoring account, as a bet that the trending regime persists. It is a lead, not an improvement.

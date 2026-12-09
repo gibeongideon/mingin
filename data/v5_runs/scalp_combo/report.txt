@@ -1,0 +1,29 @@
+COMBINED SCALPER  OANDA M1 2007-01-01..2026-11-13  LONG TP2A/SL4A/240m
+  P(bottom) at C0 fires, by tercile (diagnostic): low +0.91bp (n 1490)  mid +1.02bp (n 1490)  high +1.69bp (n 1491)
+
+  cell                                sel n  sel bp  sel t | conf n  conf bp conf t  exc t | raw conf |   2026
+  C0 LIVE                              3662   +0.45  +0.93 |    821    +4.50  +3.31  +3.86 |    +5.03 |  +3.30
+  C1 GATE P(bottom)>=0.5                848   +2.13  +1.71 |    197    +3.36  +1.05  +1.32 |    +3.92 |  +3.39
+  C2 STACK                             3873   +0.42  +0.86 |    730    +3.13  +2.12  +2.64 |    +3.67 |  +4.00
+  C3 MATCHED LABEL (thr 0.854)         3662   -1.42  -2.92 |    998    +0.03  +0.02  +0.58 |    +0.58 |  -4.21
+  C4 STACK+MATCHED (thr 0.857)         3662   -1.29  -2.62 |    897    -0.12  -0.09  +0.45 |    +0.43 |  -6.22
+  C1 random-drop control (same count 1045/4483): gate conf +3.36bp at pctile 32
+  FAMILY (C1-C4 daily excess vs C0, confirmation): best C2 STACK t -1.62 p 1.000
+  cells beating C0 in BOTH windows with excess t>=2: none
+
+  TRAILING EXITS on the live scalper's 4483 entries (fixed event set; Goat cost; pessimistic same-minute)
+  exit                                sel bp  conf bp conf t vs ctl  win%
+  CONTROL TP2A/SL4A                    +0.45    +4.50          +nan    66
+  trail 1A +TP2A                       -1.16    +0.63         -3.26    42
+  trail 1A no TP                       -1.03    +0.80         -3.00    42
+  trail 2A +TP2A                       -0.14    +2.64         -2.07    49
+  trail 2A no TP                       -0.41    +5.45         +0.73    48
+  trail 3A +TP2A                       +0.14    +4.33         -0.32    61
+  trail 3A no TP                       -0.12    +7.63         +2.60    54
+  trail 4A +TP2A                       +0.42    +4.58         +0.22    65
+  trail 4A no TP                       +0.20    +7.59         +2.58    57
+  BE at +0.5A then trail 1A +TP        -0.67    +1.46         -3.04    66
+  BE at +0.5A then trail 2A +TP        -0.62    +1.50         -3.03    60
+  BE at +1A then trail 1A +TP          +0.03    +2.88         -2.28    73
+  BE at +1A then trail 2A +TP          +0.18    +2.96         -2.27    64
+  trails beating the fixed exit in BOTH windows: none -> keep TP2A/SL4A
