@@ -33,6 +33,7 @@ RUNS = ROOT / "data" / "v5_runs"
 R_ARMS = [
     ("PDH gold (Switch)", RUNS / "pdh_switch_log.csv", 360614, 0.039, 0.574, "§3ex backtest +0.039R sd 0.574"),
     ("NAS100 ORB (Switch3)", RUNS / "nas_orb_switch3_log.csv", 360632, 0.097, 2.28, "§3fd holdout +0.097R sd 2.28"),
+    ("NAS100 ORB (Switch 40080430)", RUNS / "nas_orb_switch_log.csv", 360633, 0.097, 2.28, "§3fd holdout +0.097R sd 2.28"),
     ("Scalper (Switch)", RUNS / "scalp_bot" / "scalp_switch_log.csv", 360626, 0.034, None, "§3fc +2.88bp ~ +0.034R (approx)"),
     ("Scalper (Switch4)", RUNS / "scalp_bot" / "scalp_switch4_log.csv", 360631, 0.034, None, "§3fc +2.88bp ~ +0.034R (approx)"),
 ]

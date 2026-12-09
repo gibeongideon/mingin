@@ -247,6 +247,9 @@ def run(a) -> int:
     st.update(last_bar=bar, last_p=round(float(p_now), 4))
     print(f"  p(prev) {p_prev:.3f}  p(now) {p_now:.3f}  -> {'FIRE LONG' if fire else 'no fire'}")
     halt = st.get("halt") or kill_status(rows)
+    if halt and getattr(a, "no_kill", False):
+        print(f"  (kill rule would trip: {halt}; --no-kill -> not blocking)")
+        halt = None
     if fire and halt:
         print(f"  KILL RULE ACTIVE: {halt} -> no new entries"); st["halt"] = halt
     elif fire and pos:
@@ -306,6 +309,8 @@ def main() -> int:
     ap.add_argument("--allow-real-login", type=int, default=None)
     ap.add_argument("--execute", action="store_true")
     ap.add_argument("--ignore-closed", action="store_true", help="DRY RUN ONLY: run the decision path while the market is closed")
+    ap.add_argument("--no-kill", action="store_true",
+                    help="monitoring account: report a tripped kill rule but do NOT block entries (2026-12-09, 40080430)")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--train", action="store_true")
     a = ap.parse_args()

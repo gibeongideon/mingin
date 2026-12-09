@@ -318,6 +318,9 @@ class Runner:
             return self.close_day(day, "missed", f"trigger bar {k} closed {last - k} bars ago; not chased",
                                   or_high=oh, trigger_bar=k)
         halted, dd = kill_status(self.rows)
+        if halted and getattr(self.a, "no_kill", False):
+            print(f"  (kill rule would trip: {halted}; --no-kill -> entering anyway)")
+            halted = None
         if halted:
             if self.execute and not self.st.get("kill_alerted"):
                 alert("KILL RULE: no new entries", halted)
@@ -367,6 +370,8 @@ def main() -> int:
     ap.add_argument("--magic", type=int, default=MAGIC)
     ap.add_argument("--tag", default="switch3")
     ap.add_argument("--execute", action="store_true", help="send orders and write state/log")
+    ap.add_argument("--no-kill", action="store_true",
+                    help="monitoring account: report a tripped kill rule but do NOT block entries (2026-12-09, 40080430)")
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args()
     MAGIC = a.magic

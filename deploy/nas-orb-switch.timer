@@ -1,0 +1,15 @@
+# NAS100 ORB executor. Every 5 minutes, 15 s after each M5 bar closes (server = NY+7, a whole number
+# of hours from UTC, so the minutes line up). UTC hours 13-21 cover the NY 09:30-16:00 session in
+# both summer and winter; the entry closes at 15:30 NY and the exit fires on the 22:55 server run
+# (15:55 NY), with later runs as retries. Persistent=false: a missed slot is worthless later.
+[Unit]
+Description=NAS100 ORB executor every 5 min in the NY session (Switch 40080430, magic 360633)
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 13..21:00/5:15
+Persistent=false
+AccuracySec=2s
+Unit=nas-orb-switch.service
+
+[Install]
+WantedBy=timers.target

@@ -612,6 +612,9 @@ class Runner:
                     alert("PROP RULE STOP — no new entries", prop)
         if not halted:
             reason, kst = kill_status(self.rows)
+            if reason and getattr(self.a, "no_kill", False):
+                print(f"  (kill rule would trip: {reason}; --no-kill -> not blocking)")
+                reason = None
             if reason:
                 halted = reason
                 if self.execute:
@@ -740,6 +743,8 @@ def main() -> int:
                     help="stop new entries once equity <= peak equity - X x initial (trailing max-loss rules)")
     ap.add_argument("--target-frac", type=float, default=None,
                     help="stop new entries once equity >= initial x (1 + X) (challenge profit target)")
+    ap.add_argument("--no-kill", action="store_true",
+                    help="monitoring account: report a tripped kill rule but do NOT block entries (2026-12-09, 40080430)")
     ap.add_argument("--report", action="store_true", help="summarise the log; no bridge")
     a = ap.parse_args()
     MAGIC = a.magic
