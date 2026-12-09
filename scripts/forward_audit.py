@@ -36,6 +36,7 @@ R_ARMS = [
     ("NAS100 ORB (Switch 40080430)", RUNS / "nas_orb_switch_log.csv", 360633, 0.097, 2.28, "§3fd holdout +0.097R sd 2.28"),
     ("Scalper (Switch)", RUNS / "scalp_bot" / "scalp_switch_log.csv", 360626, 0.034, None, "§3fc +2.88bp ~ +0.034R (approx)"),
     ("Scalper (Switch4)", RUNS / "scalp_bot" / "scalp_switch4_log.csv", 360631, 0.034, None, "§3fc +2.88bp ~ +0.034R (approx)"),
+    ("Scalper (Switch2 40082926)", RUNS / "scalp_bot" / "scalp_switch2_log.csv", 360634, 0.034, None, "§3fc +2.88bp ~ +0.034R (approx)"),
 ]
 # name, port, magic: ZigZag's own edge is NOT established (RANK: SR [-0.30, +0.70]), so its expectation is 0
 BP_ARMS = [

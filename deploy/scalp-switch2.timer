@@ -1,0 +1,7 @@
+[Unit]
+Description=scalper switch2 every minute
+[Timer]
+OnCalendar=*-*-* *:*:40
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

@@ -30,7 +30,7 @@ ACCOUNTS = {18815: "Switch 40080430", 18821: "Switch 40082926", 18822: "Switch 4
             18823: "Switch 40082929", 18817: "Darwinex"}
 MAGICS = {0: "MANUAL (yours)", 360595: "Book", 360614: "PDH gold", 360601: "ZigZag A", 360613: "ZigZag C",
           360626: "Scalper", 360627: "ZigZag B", 360628: "ZigZag V", 360629: "Book (pure)", 360630: "ZigZag B",
-          360631: "Scalper", 360632: "NAS100 ORB", 360633: "NAS100 ORB (monitor)", 360605: "Book (Darwinex)", 360606: "ZigZag (Darwinex)",
+          360631: "Scalper", 360632: "NAS100 ORB", 360633: "NAS100 ORB (monitor)", 360634: "Scalper", 360605: "Book (Darwinex)", 360606: "ZigZag (Darwinex)",
           360607: "Trail-runner (Darwinex)", 360610: "ZigZag C (Darwinex)"}
 # label, log file, expected minutes between runs, scope, patterns worth showing from the last block
 BOTS = [
@@ -39,6 +39,7 @@ BOTS = [
     ("PDH gold 360614", "pdh-switch.log", 5, "xau", [r"prior-day high", r"RESTING|DECISION|POSITION|>>"]),
     ("Scalper 360626", "scalp-switch.log", 1, "xau", [r"p\(prev\)"]),
     ("Scalper 360631", "scalp-switch4.log", 1, "xau", [r"p\(prev\)"]),
+    ("Scalper 360634", "scalp-switch2.log", 1, "xau", [r"p\(prev\)"]),
     ("ZigZag A 360601", "zigzag-trail-switch.log", 60, "xau", [r"P\(bottom\)", r"open under", r"ACTION"]),
     ("ZigZag C 360613", "zigzag-trail-switch-c.log", 60, "xau", [r"P\(bottom\)", r"open under", r"ACTION"]),
     ("ZigZag B 360627", "zigzag-switch2-b.log", 60, "xau", [r"P\(bottom\)", r"open under", r"ACTION"]),

@@ -9931,3 +9931,38 @@ Each asset is scored on TIMING only: the live recipe vs the same engine at const
 - Skill without beta in this repo comes from **intraday-flat sleeves** (NAS ORB, PDH), which are flat overnight and so have ~0 beta. That hunt (§3fe) found 0/40 more.
 
 **Do not re-open:** trend-timing breadth (raw or skill-selected), or beta-hedged trend residual sleeves.
+
+### §3fj — SCALPER RE-BACKTEST: the live settings are already the best of 8; the edge is real but concentrated in 2023+; raw accounts are the best venue (2026-12-09, prereg `data/v5_runs/scalp_v2/PREREG.md`, `scripts/v5_scalp_v2.py`)
+**Method.**
+- OANDA M1 2007..2026-11-13, yearly walk-forward HistGB refits from 2012, live model, LONG ONLY, TP2A/SL4A/240m.
+- 8 cells: threshold {0.55, 0.60 live, 0.65, 0.70} × size {flat, LIN by p}.
+- Judged at Goat $0.34.
+
+**Live cell (0.60 flat), bp per trade at Goat cost:**
+
+| period | bp/trade | t | other |
+|---|---|---|---|
+| 2012–22 | **+0.45** | 0.93 | |
+| 2023–26 | **+4.50** | 3.31 | excess over random longs +5.24bp (t 3.86), hit 47.1% |
+| 2026 YTD | +3.30 | — | n 213; it was −1.6 in §3fc before the 2025 refit |
+
+- **Family p 0.000:** the timing is not luck.
+- **But the edge is mostly a 2023+ phenomenon**, the same high-volatility gold era as the book's best years.
+
+**Variants: nothing beats the live cell in both windows.**
+- LIN sizing: +0.23bp in 2023–26, but −0.02 in 2012–22, so not adopted.
+- Threshold 0.65: better in 2012–22 (+2.43) but worse in 2023–26 (+1.79), and 2026 is −5.9.
+- Threshold 0.55: negative in 2012–22. Threshold 0.70: too few trades.
+- **Keep the live bot unchanged.**
+
+**Venue: lower cost = more edge.** Live cell, 2023–26:
+
+| venue | all-in cost | bp/trade |
+|---|---|---|
+| Switch raw | $0.19 | **+5.03** |
+| Switch-s | $0.24 | +4.85 |
+| Goat | $0.34 | +4.50 |
+
+In 2012–22 the gap is wider: +1.52 (t 3.18) at raw vs +0.45 at Goat. The raw accounts (40082926, 40082929) are the right home.
+
+**Frequency.** About 210 trades per year per account, so confirming live needs years. Three accounts give ~630 per year combined.

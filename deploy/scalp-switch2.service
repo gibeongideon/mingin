@@ -1,0 +1,5 @@
+[Unit]
+Description=scalper on Switch 40082926
+[Service]
+Type=oneshot
+ExecStart=/home/trader/MT5/deploy/scalp-switch2.sh
