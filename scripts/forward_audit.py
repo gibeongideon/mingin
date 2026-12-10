@@ -37,6 +37,7 @@ R_ARMS = [
     ("Scalper (Switch)", RUNS / "scalp_bot" / "scalp_switch_log.csv", 360626, 0.034, None, "§3fc +2.88bp ~ +0.034R (approx)"),
     ("Scalper (Switch4)", RUNS / "scalp_bot" / "scalp_switch4_log.csv", 360631, 0.034, None, "§3fc +2.88bp ~ +0.034R (approx)"),
     ("Scalper (Switch2 40082926)", RUNS / "scalp_bot" / "scalp_switch2_log.csv", 360634, 0.034, None, "§3fc +2.88bp ~ +0.034R (approx)"),
+    ("Scalper TRAIL 3A (Switch)", RUNS / "scalp_bot" / "scalp_switch-trail_log.csv", 360635, 0.09, None, "§3fk 2023-26 +7.6bp ~ +0.09R (approx; 2012-22 ~0)"),
 ]
 # name, port, magic: ZigZag's own edge is NOT established (RANK: SR [-0.30, +0.70]), so its expectation is 0
 BP_ARMS = [

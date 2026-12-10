@@ -206,6 +206,27 @@ def run(a) -> int:
                    slip_bp=round((p.price_open / sc - 1) * 1e4, 2), lots=p.volume, sl=p.sl, tp=p.tp)
             info["fill_logged"] = True
         age = (srv_now - pd.to_datetime(int(p.time), unit="s")).total_seconds() / 60
+        k_tr = float(getattr(a, "trail_k", 0.0) or 0.0)
+        if k_tr > 0 and age < HOLD_MIN:
+            # §3fk trail: stop = max(entry - 4A, peak - k*A), A frozen at entry; peak from CLOSED M1 highs since entry
+            A_e = float(info.get("a") or A[-1])
+            opened_ny = pd.to_datetime(int(p.time), unit="s") - pd.Timedelta(hours=7)
+            since = d[d.index >= opened_ny.floor("min")]
+            peak = max(float(p.price_open), float(since.high.max()) if len(since) else float(p.price_open))
+            new_sl = round(peak - k_tr * A_e, int(si.digits))
+            min_gap = float(si.trade_stops_level or 0) * float(si.point)
+            if new_sl > float(p.sl) + float(si.point) and new_sl < float(tk2.bid) - min_gap:
+                req = dict(action=m.TRADE_ACTION_SLTP, symbol=sym, position=int(p.ticket), sl=float(new_sl),
+                           tp=float(p.tp), magic=a.magic)
+                if a.execute:
+                    res = m.order_send(req)
+                    rc = int(getattr(res, "retcode", 0) or 0)
+                    print(f"  trail #{tkt}: peak {peak:.2f} -> SL {p.sl} -> {new_sl} (retcode {rc})")
+                    info["last_trail_sl"] = new_sl
+                else:
+                    print(f"  (dry) would trail #{tkt}: peak {peak:.2f}, SL {p.sl} -> {new_sl}")
+            else:
+                print(f"  trail #{tkt}: peak {peak:.2f}, SL {p.sl} stays (candidate {new_sl})")
         if age >= HOLD_MIN:
             req = dict(action=m.TRADE_ACTION_DEAL, symbol=sym, volume=float(p.volume), type=m.ORDER_TYPE_SELL,
                        position=int(p.ticket), price=float(tk2.bid), deviation=50, magic=a.magic, comment="scalp-time",
@@ -267,6 +288,8 @@ def run(a) -> int:
         else:
             ask = float(m.symbol_info_tick(sym).ask)
             sl, tpx = round(ask - TB * Aa, int(si.digits)), round(ask + TA * Aa, int(si.digits))
+            if float(getattr(a, "trail_k", 0.0) or 0.0) > 0:
+                tpx = 0.0                                    # §3fk trail arm: no take-profit, the trail exits
             req = dict(action=m.TRADE_ACTION_DEAL, symbol=sym, volume=float(lots), type=m.ORDER_TYPE_BUY, price=ask,
                        sl=float(sl), tp=float(tpx), deviation=30, magic=a.magic, comment="scalp-long",
                        type_filling=fill_type(m, si))
@@ -280,7 +303,7 @@ def run(a) -> int:
                        price=round(float(getattr(res, "price", ask) or ask), 2), sl=sl, tp=tpx, lots=lots,
                        note=f"retcode {rc}; risk ${risk_usd:,.0f}")
                 if ok:
-                    st.setdefault("tickets", {})[tkt] = dict(signal_close=float(d.close.iloc[-1]), risk_usd=risk_usd,
+                    st.setdefault("tickets", {})[tkt] = dict(signal_close=float(d.close.iloc[-1]), risk_usd=risk_usd, a=Aa,
                                                               fill_price=float(getattr(res, "price", ask) or ask))
             else:
                 print(f"  (dry) would BUY {lots} {sym} @ {ask} SL {sl} TP {tpx} (risk ${risk_usd:,.0f}, A {Aa:.2f})")
@@ -311,6 +334,8 @@ def main() -> int:
     ap.add_argument("--ignore-closed", action="store_true", help="DRY RUN ONLY: run the decision path while the market is closed")
     ap.add_argument("--no-kill", action="store_true",
                     help="monitoring account: report a tripped kill rule but do NOT block entries (2026-12-09, 40080430)")
+    ap.add_argument("--trail-k", type=float, default=0.0,
+                    help="§3fk forward-test arm: no TP, SL trails at peak - K x ATR(entry) (0 = live fixed TP2A/SL4A)")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--train", action="store_true")
     a = ap.parse_args()

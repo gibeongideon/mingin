@@ -1,0 +1,28 @@
+§3fl NON-XAU HUNT  2026-12-10T11:11Z  panel 2010-06-07..2026-11-06
+
+DISCOVERY 2010-08-03..2024-12-31: family best C1_IDX_RSI2 net t +1.09 p 0.678 null95 2.41 (gross max t +1.59 p 0.329)
+cell           grossSR  netSR mirror cost/yr  turn     h1     h2  net t
+C1_IDX_RSI2      +0.41  +0.28  -0.54   1.30%    11  +0.85  -0.09  +1.09
+C2_IDX_TSREV     +0.00  -0.37  -0.37   3.69%    65  +0.03  -0.69  -1.42
+C3_IDX_XSREV     -0.25  -1.52  -1.02  12.70%   103  -2.02  -1.16  -5.85
+C4_FX_XSREV      +0.23  -1.29  -1.76  15.23%   207  -0.98  -1.64  -4.95
+C5_FX_TSREV      +0.16  -0.86  -1.18  10.18%   134  -0.86  -0.86  -3.30
+C6_MET_XSREV     +0.00  -2.29  -2.28  22.95%    69  -2.73  -1.86  -8.81
+C7_CLBZ_Z        -0.61  -1.40  -0.17   7.87%    48  -1.26  -1.52  -5.38
+C8_ESNQ_Z        -0.13  -1.01  -0.76   8.83%    62  -1.52  -0.58  -3.87
+C9_ALL_TSREV     -0.13  -1.94  -1.68  18.09%    79  -2.05  -1.83  -7.44
+
+BOOK LIFT vs BOOK+NAS, 2016..2024 (net, scaled 10%):
+  C1_IDX_RSI2                SR +0.07  corr BOOK +0.04 NAS +0.14  BOOK+NAS +2.07 -> +1.64  t -2.31 (halves -2.51/-0.47)  n 2324
+  C2_IDX_TSREV               SR -0.55  corr BOOK -0.02 NAS +0.04  BOOK+NAS +2.07 -> +1.37  t -3.54 (halves -3.27/-1.66)  n 2324
+  C3_IDX_XSREV               SR -1.55  corr BOOK +0.02 NAS -0.01  BOOK+NAS +2.07 -> +0.81  t -6.41 (halves -5.92/-3.38)  n 2324
+  C4_FX_XSREV                SR -1.54  corr BOOK -0.02 NAS +0.03  BOOK+NAS +2.07 -> +0.81  t -6.40 (halves -4.35/-4.81)  n 2324
+  C5_FX_TSREV                SR -0.89  corr BOOK -0.05 NAS -0.00  BOOK+NAS +2.07 -> +1.21  t -4.27 (halves -3.23/-2.84)  n 2324
+  C6_MET_XSREV               SR -2.07  corr BOOK -0.05 NAS -0.02  BOOK+NAS +2.07 -> +0.53  t -7.58 (halves -7.04/-3.60)  n 2324
+  C7_CLBZ_Z                  SR -1.49  corr BOOK -0.05 NAS +0.00  BOOK+NAS +2.07 -> +0.86  t -6.02 (halves -3.25/-5.62)  n 2324
+  C8_ESNQ_Z                  SR -0.88  corr BOOK +0.03 NAS +0.04  BOOK+NAS +2.07 -> +1.17  t -4.66 (halves -4.13/-2.30)  n 2324
+  C9_ALL_TSREV               SR -1.91  corr BOOK -0.08 NAS +0.02  BOOK+NAS +2.07 -> +0.61  t -7.22 (halves -6.23/-3.95)  n 2324
+
+C1 vs matched-vol index HOLD: C1 SR +0.28, hold SR +0.54, paired t -0.98 (exposure 21% of days)
+
+PASSERS (net t >= null95 2.41): none

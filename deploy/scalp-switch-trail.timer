@@ -1,0 +1,7 @@
+[Unit]
+Description=scalper TRAIL arm (3A, no TP) every minute - Switch 40080430 magic 360635
+[Timer]
+OnCalendar=*-*-* *:*:28
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

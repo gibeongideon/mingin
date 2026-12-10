@@ -9989,3 +9989,8 @@ At live fires, P(bottom) terciles earn +0.91 / +1.02 / +1.69bp. The direction is
 - §3fc saw the same split: +4.36 on OANDA, but lost on PAXG.
 - Fails the both-windows bar, so **keep TP2A/SL4A**.
 - If wanted, a no-TP 3A trail could run as a separate forward-test ARM on the monitoring account, as a bet that the trending regime persists. It is a lead, not an improvement.
+
+### §3fl — Non-XAU hunt round 1: mean reversion / relative value on clean CME — 0/9, every cell net-negative (2026-12-10, `scripts/nonxau_hunt.py`)
+PREREG `data/v5_runs/nonxau/PREREG.md` (written before results). 9 fixed cells on Databento CME H1 sampled at one 20:00 UTC snapshot (synchronous), discovery 2010-08..2024, Switch-census costs + 3%/yr financing.
+Family best C1 index RSI(2) dip-buy net t +1.09, **p 0.678** (null95 2.41); gross max t +1.59 p 0.329. Net SR: C1 +0.28 (halves +0.85/−0.09; LOSES to matched-vol index hold, t −0.98), index TS reversal −0.37, index XS reversal −1.52, FX XS −1.29, FX TS −0.86, metals XS −2.29, CL–BZ z-spread −1.40, ES–NQ z-spread −1.01, all-market TS reversal −1.94. Gross Sharpes are ~0 (−0.61..+0.41): there is no gross mean-reversion edge for cost to eat. All correlations to BOOK/NAS are |ρ| ≤ 0.14, so diversification is available — but with negative sleeves every one SUBTRACTS (book lift t −2.3..−7.6). Holdout not opened (no passers).
+**Closed:** short-horizon reversal (TS and XS), within-group relative value, and z-spread pairs on CME indices/FX/metals/energy. Don't re-run with other lookbacks: the gross is zero, so this is not a parameter problem.

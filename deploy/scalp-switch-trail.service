@@ -1,0 +1,5 @@
+[Unit]
+Description=scalper TRAIL arm on Switch 40080430 (magic 360635)
+[Service]
+Type=oneshot
+ExecStart=/home/trader/MT5/deploy/scalp-switch-trail.sh
