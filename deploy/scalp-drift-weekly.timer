@@ -1,0 +1,10 @@
+[Unit]
+Description=Scalper drift report, Saturdays 07:10 UTC
+
+[Timer]
+OnCalendar=Sat *-*-* 07:10:00
+Persistent=true
+Unit=scalp-drift-weekly.service
+
+[Install]
+WantedBy=timers.target

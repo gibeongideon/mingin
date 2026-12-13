@@ -1,3 +1,4 @@
+import unittest
 """The live scalp bot's features must be IDENTICAL to the research features it was validated on."""
 import numpy as np
 import pandas as pd
@@ -28,3 +29,15 @@ def test_kill_rules():
     assert X.kill_status(rows) is not None
     assert X.kill_status([dict(event="fill", slip_bp="0.5")] * 40) is None
     assert X.kill_status([dict(event="closed", R="-1.0")] * 30) is not None
+
+
+class TestPSI(unittest.TestCase):
+    def test_psi_same_and_shifted(self):
+        from scripts.v5_scalp_executor import psi, drift_table
+        rng = np.random.default_rng(1)
+        a, b = rng.normal(size=50_000), rng.normal(size=20_000)
+        self.assertLess(psi(a, b), 0.01)
+        self.assertGreater(psi(a, b + 1.0), 0.20)
+        ref = rng.normal(size=(5000, 10)); cur = ref.copy(); cur[:, :3] += 2
+        _, bad = drift_table(ref, cur)
+        self.assertEqual(bad, 3)

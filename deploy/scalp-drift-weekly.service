@@ -1,0 +1,7 @@
+[Unit]
+Description=Weekly PSI drift report for the ML scalper -> Telegram
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/trader/MT5
+ExecStart=/home/trader/MT5/deploy/scalp-drift-weekly.sh

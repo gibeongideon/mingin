@@ -68,6 +68,61 @@ def ml_features(d: pd.DataFrame, bm: int, a: np.ndarray) -> np.ndarray:
     return F.replace([np.inf, -np.inf], np.nan).to_numpy()
 
 
+FEAT_NAMES = ["r1", "r5", "r15", "r60", "pos60", "d_pdh", "d_pdl", "tsin", "tcos", "vratio"]
+PSI_WARN, PSI_DRIFT = 0.10, 0.20
+
+
+# --------------------------------------------------------------------------- drift (PSI, ml4t/skills)
+def psi(ref: np.ndarray, cur: np.ndarray, n_bins: int = 10) -> float:
+    """Population Stability Index of `cur` against `ref` (reference-decile bins, open outer edges)."""
+    ref, cur = ref[np.isfinite(ref)], cur[np.isfinite(cur)]
+    if len(ref) < 100 or len(cur) < 100:
+        return float("nan")
+    edges = np.unique(np.percentile(ref, np.linspace(0, 100, n_bins + 1)))
+    edges[0], edges[-1] = -np.inf, np.inf
+    rp = np.clip(np.histogram(ref, edges)[0] / len(ref), 1e-4, None)
+    cp = np.clip(np.histogram(cur, edges)[0] / len(cur), 1e-4, None)
+    return float(np.sum((cp - rp) * np.log(cp / rp)))
+
+
+def drift_table(ref: np.ndarray, cur: np.ndarray, names=FEAT_NAMES) -> tuple[str, int]:
+    """Per-feature PSI lines and the number of features at or above PSI_DRIFT."""
+    out, bad = [], 0
+    for j, n in enumerate(names):
+        v = psi(ref[:, j], cur[:, j])
+        flag = "DRIFT" if v >= PSI_DRIFT else ("watch" if v >= PSI_WARN else "ok")
+        bad += v >= PSI_DRIFT
+        out.append(f"  {n:<7} PSI {v:6.3f}  {flag}")
+    return "\n".join(out), int(bad)
+
+
+def drift(a) -> int:
+    """Read-only: live feature + prediction distribution of the last N closed M1 bars vs the training set."""
+    import joblib  # noqa: PLC0415
+    z = np.load(BOT / "train_xy.npz")
+    rng = np.random.default_rng(0)
+    ref = z["X"].astype(float)
+    ref = ref[rng.choice(len(ref), min(200_000, len(ref)), replace=False)]
+    m = connect(a.port)
+    r = m.copy_rates_from_pos(a.symbol, m.TIMEFRAME_M1, 1, a.drift_bars)
+    if r is None or len(r) < 3000:
+        print(f"only {0 if r is None else len(r)} M1 bars"); return 1
+    d = pd.DataFrame(r)
+    d.index = pd.to_datetime(d["time"], unit="s") - pd.Timedelta(hours=7)
+    d = d[["open", "high", "low", "close"]].astype(float)
+    d = d[~d.index.duplicated(keep="last")].sort_index()
+    cur = ml_features(d, 1, atr15(d))
+    cur = cur[np.isfinite(cur).all(axis=1)]
+    tab, bad = drift_table(ref, cur)
+    clf = joblib.load(MODEL)["clf"]
+    pr, pc = clf.predict_proba(ref[np.isfinite(ref).all(axis=1)])[:, 1], clf.predict_proba(cur)[:, 1]
+    print(f"scalp drift: {len(cur):,} live M1 bars {d.index[0]:%Y-%m-%d}..{d.index[-1]:%Y-%m-%d} (NY) vs {len(ref):,} training rows")
+    print(tab)
+    print(f"  p(model) PSI {psi(pr, pc):6.3f} | share p>={P_ON}: live {100 * (pc >= P_ON).mean():.2f}% vs train {100 * (pr >= P_ON).mean():.2f}%")
+    print(f"VERDICT: {bad} feature(s) PSI>={PSI_DRIFT} -> " + ("RETRAIN / REVIEW" if bad >= 3 else "watch" if bad else "stable"))
+    return 0
+
+
 # --------------------------------------------------------------------------- model
 def train() -> None:
     import joblib  # noqa: PLC0415
@@ -338,12 +393,16 @@ def main() -> int:
                     help="§3fk forward-test arm: no TP, SL trails at peak - K x ATR(entry) (0 = live fixed TP2A/SL4A)")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--train", action="store_true")
+    ap.add_argument("--drift", action="store_true", help="read-only PSI drift report: live features vs training set")
+    ap.add_argument("--drift-bars", type=int, default=30000)
     a = ap.parse_args()
     BOT.mkdir(parents=True, exist_ok=True)
     if a.train:
         train(); return 0
     if a.report:
         print(report(Files(a.tag).rows())); return 0
+    if a.drift:
+        return drift(a)
     return run(a)
 
 
