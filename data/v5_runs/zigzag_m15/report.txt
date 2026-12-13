@@ -1,0 +1,8 @@
+§3fo ZigZag cadence, OANDA gold, 2015-01-01..2026-11-13, Goat spread $0.34
+fires: hourly 5174  every-15min 19989
+A hourly : trades 2259 (3.65/wk) exp -0.024R  Sharpe -0.25  halves -0.66/+0.08
+B 15-min : trades 3057 (4.94/wk) exp -0.015R  Sharpe -0.21  halves -0.30/-0.12
+B vs A matched-vol paired t +0.26 (halves +1.33/-0.88)
+shared episodes 2081/2259: B entered 54 min earlier on average, at a price -5.7bp better (positive = B cheaper)
+B random-timing null: median -0.07 95th +0.24 p 0.85
+per year Sharpe A/B: 2015:-1.92/-1.55 2016:-0.59/+0.62 2017:-0.16/-1.06 2018:-2.56/-2.07 2019:+0.22/+0.82 2020:+0.43/+0.78 2021:-0.97/-1.49 2022:+0.24/-0.74 2023:-1.01/-0.24 2024:+0.04/-0.10 2025:+1.90/+2.64 2026:-0.01/-0.89

@@ -10013,3 +10013,11 @@ BTC ±2σ shock reversal, BTC turn-of-month, ETH/BTC weekly reversal. Discovery 
 "CME gaps fill" is backwards (gross −0.58: the weekend move continues). BUG CAUGHT before reporting: daily bars are
 labelled at day START but hold the day's CLOSE — mapping them to hourly bars of the same day is a 1-day lookahead
 (it made shock-reversal −4.06 / mirror +4.03). Shift by one calendar day (`sig.shift(1, freq="D")`).
+
+## §3fo ZigZag scored every 15 min vs hourly — NOT adopted (2026-12-13)
+
+`scripts/v5_zigzag_m15_cadence.py`, prereg `data/v5_runs/zigzag_m15/PREREG.md`. OANDA gold M1 → M15 path, H1 bars at
+4 phases, live features/model (gold-only, monthly WF, trained on the :00 grid), same exits, Goat $0.34, 2015-26.
+Hourly: 2,259 trades, −0.024R, Sharpe −0.25. Every-15-min: 3,057 trades, −0.015R, Sharpe −0.21. Paired t **+0.26**
+(halves +1.33/−0.88), random-timing p 0.85. On shared episodes the 15-min arm entered **54 min earlier but 5.7bp
+WORSE** — earlier = still falling (the waiting-for-a-dip / knife logic in reverse). Not a miss problem; keep hourly.
