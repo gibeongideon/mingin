@@ -9994,3 +9994,22 @@ At live fires, P(bottom) terciles earn +0.91 / +1.02 / +1.69bp. The direction is
 PREREG `data/v5_runs/nonxau/PREREG.md` (written before results). 9 fixed cells on Databento CME H1 sampled at one 20:00 UTC snapshot (synchronous), discovery 2010-08..2024, Switch-census costs + 3%/yr financing.
 Family best C1 index RSI(2) dip-buy net t +1.09, **p 0.678** (null95 2.41); gross max t +1.59 p 0.329. Net SR: C1 +0.28 (halves +0.85/−0.09; LOSES to matched-vol index hold, t −0.98), index TS reversal −0.37, index XS reversal −1.52, FX XS −1.29, FX TS −0.86, metals XS −2.29, CL–BZ z-spread −1.40, ES–NQ z-spread −1.01, all-market TS reversal −1.94. Gross Sharpes are ~0 (−0.61..+0.41): there is no gross mean-reversion edge for cost to eat. All correlations to BOOK/NAS are |ρ| ≤ 0.14, so diversification is available — but with negative sleeves every one SUBTRACTS (book lift t −2.3..−7.6). Holdout not opened (no passers).
 **Closed:** short-horizon reversal (TS and XS), within-group relative value, and z-spread pairs on CME indices/FX/metals/energy. Don't re-run with other lookbacks: the gross is zero, so this is not a parameter problem.
+
+## §3fm Event / calendar sleeves — 0/9 (2026-12-13)
+
+`scripts/calendar_hunt.py`, prereg `data/v5_runs/calendar/PREREG.md`, FOMC dates scraped from federalreserve.gov.
+Nine long-only event cells on CME daily (ES+NQ, GC, ZN): turn-of-month, pre-holiday, FOMC day, pre-FOMC (t-1 + t),
+OPEX week. Discovery 2011-22: family best C4 pre-FOMC net t +1.47, **p 0.404** (null95 2.46), placebo 92nd pctile.
+No passers; every cell SUBTRACTS from BOOK+NAS at equal risk (t −0.48..−2.44). Holdout 2023-26 (opened once):
+pre-FOMC **reversed** (net −0.07, placebo 33%); gold TOM/FOMC +0.47 net but placebo 66/80% = gold drift, not the
+event. Calendar effects on indices/gold/bonds are closed; the published pre-FOMC drift decayed after publication.
+
+## §3fn Crypto-specific structure — 0/6 (2026-12-13)
+
+`scripts/crypto_hunt.py`, prereg `data/v5_runs/crypto/PREREG.md`. Binance H1 BTC/ETH at Goat costs (BTC 5.3bp/side,
+ETH 10bp/side assumed, 15%/yr financing). Cells: CME weekend-gap fade, US-session-only BTC, ETH/BTC ratio trend,
+BTC ±2σ shock reversal, BTC turn-of-month, ETH/BTC weekly reversal. Discovery 2018-23: best BTC TOM net t +1.04,
+**p 0.662**; no passers, all subtract from BOOK+NAS. Holdout 2024-26 (opened once): **all six negative net**.
+"CME gaps fill" is backwards (gross −0.58: the weekend move continues). BUG CAUGHT before reporting: daily bars are
+labelled at day START but hold the day's CLOSE — mapping them to hourly bars of the same day is a 1-day lookahead
+(it made shock-reversal −4.06 / mirror +4.03). Shift by one calendar day (`sig.shift(1, freq="D")`).

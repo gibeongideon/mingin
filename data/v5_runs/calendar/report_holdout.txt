@@ -1,0 +1,36 @@
+§3fm CALENDAR HUNT 2026-12-13T15:16Z
+DISCOVERY 2011-01-01..2022-12-31: best C4_PREFOMC_IDX net t +1.47 p 0.404 null95 2.46
+cell              days grossSR  netSR     h1     h2  net t placebo%
+C1_TOM_IDX         576   +0.17  +0.03  -0.15  +0.18  +0.09     27.4
+C2_PREHOL_IDX       41   +0.09  -0.04  +0.15  -0.24  -0.13     41.8
+C3_FOMC_IDX        100   +0.31  +0.19  +0.39  -0.03  +0.65     75.0
+C4_PREFOMC_IDX     200   +0.53  +0.42  +0.40  +0.45  +1.47     92.2
+C5_OPEX_IDX        716   +0.25  +0.09  +0.31  -0.13  +0.32     29.2
+C6_TOM_GC          576   +0.31  +0.15  +0.00  +0.31  +0.53     86.2
+C7_FOMC_GC         100   +0.39  +0.26  +0.17  +0.34  +0.90     95.8
+C8_TOM_ZN          576   +0.05  -0.38  -0.54  -0.23  -1.32     46.0
+C9_FOMC_ZN         100   +0.32  +0.03  -0.25  +0.37  +0.10     93.8
+
+BOOK LIFT vs BOOK+NAS 2016..2022:
+  C1_TOM_IDX                 SR +0.04  corr BOOK +0.01 NAS +0.15  BOOK+NAS +1.97 -> +1.55  t -1.96 (halves -1.59/-1.17)  n 1807
+  C2_PREHOL_IDX              SR -0.33  corr BOOK -0.01 NAS +0.02  BOOK+NAS +1.97 -> +1.42  t -2.44 (halves -2.76/-0.13)  n 1807
+  C3_FOMC_IDX                SR -0.08  corr BOOK +0.08 NAS +0.03  BOOK+NAS +1.97 -> +1.51  t -2.12 (halves -2.79/-0.56)  n 1807
+  C4_PREFOMC_IDX             SR +0.35  corr BOOK +0.05 NAS +0.05  BOOK+NAS +1.97 -> +1.76  t -0.97 (halves -1.45/+0.01)  n 1807
+  C5_OPEX_IDX                SR +0.00  corr BOOK -0.01 NAS +0.12  BOOK+NAS +1.97 -> +1.55  t -1.93 (halves -0.35/-2.42)  n 1807
+  C6_TOM_GC                  SR +0.56  corr BOOK +0.23 NAS +0.00  BOOK+NAS +1.97 -> +1.80  t -0.83 (halves -0.60/-0.47)  n 1807
+  C7_FOMC_GC                 SR +0.48  corr BOOK +0.12 NAS +0.01  BOOK+NAS +1.97 -> +1.81  t -0.74 (halves -0.43/-0.53)  n 1807
+  C8_TOM_ZN                  SR -0.05  corr BOOK +0.09 NAS -0.04  BOOK+NAS +1.97 -> +1.56  t -1.86 (halves -1.40/-1.16)  n 1807
+  C9_FOMC_ZN                 SR +0.48  corr BOOK +0.04 NAS -0.00  BOOK+NAS +1.97 -> +1.86  t -0.48 (halves +0.24/-0.93)  n 1807
+
+PASSERS: none
+
+HOLDOUT 2023-01-01..2026-11-06:
+  C1_TOM_IDX       net SR +0.27 gross +0.41 placebo 58% days 188
+  C2_PREHOL_IDX    net SR -0.20 gross -0.09 placebo 37% days 8
+  C3_FOMC_IDX      net SR -0.13 gross -0.05 placebo 30% days 32
+  C4_PREFOMC_IDX   net SR -0.07 gross +0.02 placebo 33% days 64
+  C5_OPEX_IDX      net SR -0.05 gross +0.10 placebo 26% days 229
+  C6_TOM_GC        net SR +0.47 gross +0.60 placebo 66% days 188
+  C7_FOMC_GC       net SR +0.47 gross +0.59 placebo 80% days 32
+  C8_TOM_ZN        net SR -0.12 gross +0.25 placebo 82% days 188
+  C9_FOMC_ZN       net SR +0.09 gross +0.32 placebo 87% days 32
