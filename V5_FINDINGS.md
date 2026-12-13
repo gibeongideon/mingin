@@ -10021,3 +10021,13 @@ labelled at day START but hold the day's CLOSE — mapping them to hourly bars o
 Hourly: 2,259 trades, −0.024R, Sharpe −0.25. Every-15-min: 3,057 trades, −0.015R, Sharpe −0.21. Paired t **+0.26**
 (halves +1.33/−0.88), random-timing p 0.85. On shared episodes the 15-min arm entered **54 min earlier but 5.7bp
 WORSE** — earlier = still falling (the waiting-for-a-dip / knife logic in reverse). Not a miss problem; keep hourly.
+
+## §3fp ZigZag overlay STACK vs random timing — near miss (2026-12-13)
+
+`scripts/v5_zigzag_edge_stack.py`, prereg `data/v5_runs/zigzag_edge/PREREG.md`. Null = 300 circular shifts of the fire+prob
+series with every overlay recomputed at the shifted times. Circuit breaker (veto) + downside-vol taper (x0.5) + LIN
+prob sizing, read on the SIGNAL bar.
+CME 2012-26: V0 0.21 (p 0.31) → CB 0.56 (p 0.027) → +taper 0.63 (p 0.017) → +LIN **0.69 (p 0.007)**; hold gold 0.29.
+Switch 2018-26 ($0.34): V0 0.33 (p 0.53) → 0.44 (0.39) → 0.64 (0.23) → **0.78 (p 0.067)**; hold gold 0.40.
+Prereg bar (p<=0.05 BOTH) NOT met: Switch misses by 0.017. Each overlay adds in both sources, monotone; the stacked
+system beats holding gold by ~2x in both. Best candidate so far for a ZigZag "edge"; forward-test arm, not a claim.

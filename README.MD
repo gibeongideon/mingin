@@ -8,17 +8,17 @@ partitioned in `RESEARCH-REGIMES.md`).
 
 **Read first:**
 
-- `V5_FINDINGS.md` — the settled ledger (§1 … §3dk). Read its **MANDATORY CONTROLS** before trusting any number.
+- `V5_FINDINGS.md` — the settled ledger (§1 … §3fp). Read its **MANDATORY CONTROLS** before trusting any number.
 - `RESEARCH-REGIMES.md` — which conclusions hold under a drawdown wall (P) vs pure Sharpe (U).
 - `researchpepers/*-FINDINGS.md` — external papers we replicated, one file per paper.
 - `BlogPOST.md` — the plain-English story.
 
-*Last updated 2026-11-06.*
+*Last updated 2026-12-13.*
 
 ---
 
 > **New here, start with these two:**
-> - [`RANK.MD`](RANK.MD) — what survived ~130 pre-registered structures, ranked, in one table.
+> - [`RANK.MD`](RANK.MD) — what survived ~150 pre-registered structures, ranked, in one table.
 > - [`RULES.MD`](RULES.MD) — how research is run here: the anti-repetition protocol, the
 >   controls, the trap checklist and what every study must document.
 >
@@ -28,14 +28,14 @@ partitioned in `RESEARCH-REGIMES.md`).
 
 | # | Finding | Number | Where |
 |---|---|---|---|
-| 1 | **Kill the shorts.** On drift assets the short side loses in every family tested (10/10 signal families, 5 more times since) | long-only roughly doubles long/short Sharpe | §3, `xau-longonly-champion` |
-| 2 | **The champion** — long-only EWMAC ∪ breakout, `conc^1.5`, fast vol-target, XAU H4 | Sharpe **≈1.02–1.10** on 2015+ broker data (in-sample era); **0.69 on clean CME gold 2011–26** incl. financing, DD −19% vs gold −45%; survives its out-of-sample 2011–14 (+4% while gold −21%) (§3dp) | `src/v5/xau_dual_signals.py::champion_signal` |
-| 3 | **Diversification is the only thing that lifts it.** Same recipe, verbatim, on uncorrelated drift assets | XAU+BTC book **1.26** (2018–26, DD −13.4%); 4-sleeve XAU+BTC+NDX+BRENT **1.48** | `scripts/v5_book_overlays.py` |
-| 4 | **The recipe is a template, not a gold fact.** Frozen params across 8 drift classes | portfolio **1.60** (DSR 0.9998; realistic live 1.2–1.4) | `data/v5_runs/SHARPE16_QUEST.md` |
-| 5 | **Financing is the largest live lever.** Swap costs −3.79%/yr | −0.29 Sharpe; swap-free gold lifts the XAU sleeve **0.886 → 1.090** | §3q, §3ag |
-| 6 | **Carry beats spread on slow sleeves.** BTC turns ~5.8×/yr, so its swap matters more than a 37× worse spread | venue choice moves BTC Sharpe by 0.2–0.5 | §3bq–§3br |
-| 7 | **`risk_frac` is a pure dial.** Sharpe is invariant at ≈1.02 from 0.25% to 4% risk; tail risk is not | 1%→2% doubles CAGR, multiplies P(−10% DD) ~24× | `xau-riskfrac-sizing-table` |
-| 8 | **BTC trend beats holding bitcoin** in both halves and at 10× spread | WF Sharpe 1.40; converts −83% DD into −13% | §3bp (DSR 0.743 — a *lead*) |
+| 1 | **The book = XAU+BTC champion + NAS100 ORB60.** Two near-uncorrelated engines (corr 0.037) | Sharpe **1.89** (2016–26, maxDD −9.8%), 2× cost 1.67; **honest forward estimate ~1.2–1.5** (unseen pre-2016 0.93, walk-forward 1.46; the NAS cell is best-of-16) | §3fd, §3fg |
+| 2 | **About half the book is beta.** Timing skill adds +0.37 Sharpe (t 2.07), and it lives in crypto (weakly gold H4), not in a broad set of markets | 0/32 D1 and 0/36 CME markets show skill | §3fh, §3fi |
+| 3 | **Kill the shorts.** On drift assets the short side loses in every family tested | long-only roughly doubles long/short Sharpe | §3, `xau-longonly-champion` |
+| 4 | **The champion** — long-only EWMAC ∪ breakout, `conc^1.5`, fast vol-target, XAU H4 | ≈1.02–1.10 on 2015+ broker data; **0.69 on clean CME gold 2011–26** incl. financing, DD −19% vs gold −45% | `src/v5/xau_dual_signals.py::champion_signal`, §3dp |
+| 5 | **Gold M1 ML scalper** clears Goat/raw cost on held-out years | +4.50bp/trade 2023–26 (t 3.31) but only +0.45bp 2012–22 — a recent-regime edge | §3fc, §3fj |
+| 6 | **ZigZag overlay stack** (circuit breaker + downside-vol taper + prob sizing) beats random timing | CME p 0.007, Switch p 0.067 — near miss on the pre-registered bar; forward-testing as arm S | §3dz, §3eu, §3eh, §3fp |
+| 7 | **Financing is the largest live lever.** Swap costs −3.79%/yr; BTC carry −40%/yr | −0.29 Sharpe; swap-free gold lifts the XAU sleeve 0.886 → 1.090 | §3q, §3ag, §3cr |
+| 8 | **`risk_frac` is a pure dial.** Sharpe invariant ≈1.02 from 0.25% to 4% risk; tail risk is not | 1%→2% doubles CAGR, P(−10% DD) ×24 | `xau-riskfrac-sizing-table` |
 
 **The single-asset ceiling is real:** XAU alone tops out at ~1.05–1.10. Every attempt to push one
 asset further — 40+ overlay configs, regime gates, ML detectors, intraday timing, new data types —
@@ -59,35 +59,30 @@ position = forecast × 10% vol-target / EWM vol (half-life 42 H4 bars), buffer 0
 
 ---
 
-## 3. What is live (Switch Markets demo + FundingPips trial, VPS `68.183.91.240`)
+## 3. What is live (all DEMO, VPS `68.183.91.240`, as of 2026-12-13)
 
-**Switch demo order-placers (since 2026-11-06): exactly three — Book 360595, ZigZag 360601, Trail-runner 360600.**
+Since 2026-12-03 only **Switch Markets** and **Darwinex** demo accounts run; FTMO, FundingPips and
+Goat terminals are stopped. No Switch demo has an account-level drawdown limit (ZigZag keeps its
+validated ATR circuit breaker). Hand trades (magic 0) belong to the user and are never touched.
 
-**Since 2026-11-16 also the PDH day-trade executor, magic 360614 (§3ex, deployment §3ey)** — the one intraday rule that passed its pre-registered bars: a resting buy stop at the prior server-day high, 1-ATR server-side stop, flat by 16:40 New York (no swap), 0.5% of balance per trade. `scripts/v5_pdh_executor.py --report` reads its log. (Status of the other Switch magics: Book and Trail-runner timers have been disabled since 2026-11-11, "Only zigzag to run"; 360614 was added at the user's explicit request.)
+| Account (bridge) | Role | Magic → strategy |
+|---|---|---|
+| Switch **40080430** (18815, `s` symbols) | strategy-monitoring account: all best strategies side by side | 360595 XAU+BTC book · 360614 PDH gold buy stop · 360626 ML scalper · 360635 scalper TRAIL arm · 360601 ZigZag A · 360633 NAS100 ORB60 |
+| Switch **40082926** (18821, raw, no suffix) | ZigZag A/B/S test + scalper | 360627 ZigZag B · 360628 ZigZag V (+ vol taper) · **360636 ZigZag S (V + LIN prob sizing, live 2026-12-13)** · 360634 scalper |
+| Switch **40082928** (18822, `s`) | the production book, no hand trades | 360629 XAU+BTC book · 360632 NAS100 ORB60 |
+| Switch **40082929** (18823, raw) | scalper + ZigZag | 360631 scalper · 360630 ZigZag B |
+| Darwinex 3000112593 (18817) | ZigZag | 360606 ZigZag · 360610 ZigZag C |
 
-**Darwinex demo (3000112593, bridge 18817), concurrently since 2026-11-06: the same three — Book 360605 (gold only: Darwinex lists no BTC), ZigZag 360606, Trail-runner 360607.** Telegram reports TRADABLE / TRADED / CLOSED and a Saturday weekly P/L for both accounts.
+**Support jobs:** `zigzag-trail-watch` (every minute), `trade-events-*` Telegram alerts + weekly P/L
+per account, `desk-brief` (daily), `scalp-drift-weekly` (PSI feature drift, Saturdays), `xau-advisor`
+and digests (information only), FF-calendar / FRED / futures-roll fetchers.
 
-**FTMO demo (1515233856, $100k, bridge 18814), since 2026-11-09: ZigZag best variant — magic 360608, no profit lock, 3 ATR trail, take-profit 4.3R (§3dr).** Same rule as Darwinex 360606; Switch 360601 runs the user's lock ladder + trend gate (live A/B).
+**Stopped (do not re-enable unasked):** Trail-runner, Advisor executors, FundingPips/FTMO/Goat bots,
+ZigZag C on Switch (360613, killed by the forward audit 2026-12-09).
 
-**Also on FTMO since 2026-11-10: the advisor's BUY/SELL bias, as two arms at 0.25% risk (§3ed).** On a switch each arm closes an opposite leg that is in profit, keeps a losing one and closes it at **+$50**, and trails at 1.0×H4 ATR. They differ in one thing — **360611 opens a short on a SELL call, 360612 opens nothing** — so the live record measures the short leg and nothing else. The advisor now notifies **only on a BUY/SELL switch, plus one heartbeat a day** (`ADVISOR_ALERTS=switch`). **§3de replayed this bias at −25.0R over 28 years and −15.1R out of sample (p 0.955); it runs on demo as a live test of that number, under a pre-registered kill rule.**
-
-
-| Magic | System | Venue / bridge | Status |
-|---|---|---|---|
-| **360595** | XAU+BTC 50/50 champion book (`configs/v5_xau_btc_switch.json`) | Switch demo, 18815 | **live**, every 4h at :50 |
-| **360598** | XAU+BTC book | FundingPips-Trial, 18816 | live, every 4h at :20 |
-| **360601** | ZigZag bottom detector + 3×ATR trail | Switch, 18815 | live hourly (:19) — **earns gold's drift, not timing** (§3dg/§3dk) |
-| **360613** | ZigZag arm **V** — identical to FTMO arm B (360608) except the §3eu downside-vol **SIZE DIAL**: half size when downside_vol(500) ≥ median(2000) | FTMO demo, 18814 | **live 2026-11-13**, hourly :02:20 — live A/B vs 360608; a dial, not a veto (§3et/§3eu) |
-| 360597 | ZigZag + trail | FundingPips-Trial | live hourly (:24) |
-| ~~360602~~ | Advisor executor | Switch | **stopped 2026-11-06** (in-sample edge only, §3de); stays disabled |
-| **360611** | Advisor BIAS executor, **long/short** — flip-and-hedge, +$50 rescue on a kept leg | FTMO demo, 18814 | **live 2026-11-10**, 5-min — a live test of §3de/§3bz, not an established edge |
-| **360612** | The same arm, **long-only** — a SELL call opens nothing. The control | FTMO demo, 18814 | **live 2026-11-10**, 5-min — isolates the short leg §3bz measured at −0.29..−0.52 Sharpe |
-| **360600** | Trail-runner: long-only buy-stop at the prior-day high + 3-ATR trail (`INTRADAY-TRAIL-SPEC.md`) | Switch | live, 5-min — the §3ch/§3dm lead |
-| **360614** | **PDH day-trade**: one resting buy stop per server day at the prior-day high, long-only, stop 1.0×ATR14 server-side, order expires and position closes by 23:40 server (16:40 NY), 0.5% of BALANCE (`scripts/v5_pdh_executor.py`, `deploy/pdh-switch.*`) | Switch demo, 18815 | **live 2026-11-16**, every 5 min at :04/5:05 + every minute 01-12 past UTC 22/23 (the 01:01 server open) — §3ex net +0.76 at a level fill, ~+0.6 honest; kill rules: entry slip > 2bp over 40 fills, or −25R |
-| ~~360599~~ | Fill probe | Switch | **stopped 2026-11-06** — trail-runner's live fills now supply the slippage data |
-| — | `xau-advisor` (5-min) + `advisor-notify` / `zigzag-notify` | Telegram + email | notifications |
-
-**Broken, needs a decision:** `zigzag-obs` and `trend-signal` fail every run. `zigzag-obs` is on the dead FTMO bridge 18814; `trend-signal` fails the same way, and its logs haven't been checked yet.
+**Judging live arms:** `/forward-audit` turns each arm into KEEP / KILL / UNDECIDED with trades still
+needed. Live record so far is small: the scalpers are −3.7R over 18 trades (backtest expectation is
+positive but noisy); ZigZag S vs V isolates the prob-sizing dial and needs ~100 trades.
 
 ---
 
@@ -156,12 +151,17 @@ failures come down to five recurring reasons:
 
 | Lead | Evidence | What's missing |
 |---|---|---|
-| **BTC trend sleeve** | WF 1.40, beats holding BTC in both halves | DSR 0.743 < 0.90; kept at 1/6 speed |
-| **Long-only prior-high break** (stop order at yesterday's high) | net +10.2bp/trade, t +4.71, both halves, blend t ≥2 | entry slippage — fill probe 360599 is measuring it live |
-| **Swap-free gold instruments** | +0.20 Sharpe on the XAU sleeve | availability per venue; rollable futures cost more (§3cr) |
-| **BTC opening-range breakout** (9:30 ET, both stop orders, 10%-ATR stop, flat by 16:00) | pays in both directions; ETH replicates; book 1.26 → 1.32 | dies at 2× cost (0.10%/side); ETH spread at Switch 0.20% (§3di) |
-| **Book + BTC breakout + XAU prior-high break** (10% + 10% risk) | Sharpe 1.286 → **1.391**, t +2.37, 7/9 years, DD −13.4% → −10.7% | falls below the book at 2× cost; stop-order slippage decides it (§3dm) |
-| **Drift-class portfolio** (finding #4) | 1.60 historical | re-cost D1 legs with real CFD spreads; rates are not tradeable on retail CFDs |
+| **NAS100 ORB60** (live) | discovery net +0.85, family p 0.005; book 1.47 → 1.89 | holdout year only +0.35; forward test with −60R kill |
+| **ML gold scalper** (live, 4 arms) | +4.50bp 2023–26, +3.30bp in 2026 | edge absent 2012–22; PSI drift watched weekly |
+| **ZigZag S overlay stack** (live) | random-timing p 0.007 CME / 0.067 Switch | the Switch p misses 0.05; live S-vs-V A/B |
+| **PDH gold buy stop** (live) | §3ex net +0.76 at level fill | entry slippage kill rule (> 2bp over 40 fills) |
+| **BTC trend sleeve** | §3fa pooled t +2.74, 5/5 coins beat holding | carry cost at retail venues |
+| **Swap-free gold** | +0.20 Sharpe on the XAU sleeve | availability per venue |
+
+**Path to Sharpe 3:** combined Sharpe → s/√ρ for many sleeves; at ρ ≈ 0.11 the ceiling is ~2.4.
+A new sleeve must have correlation to the book < (s/3)² ≈ 0.07 and pass `/sleeve-test`. Recent hunts
+found none: sleeve hunt 0/40 (§3fe), 13 external sources 0 (§3ff), non-XAU mean reversion 0/9 (§3fl),
+calendar/event 0/9 (§3fm), crypto structure 0/6 (§3fn), ZigZag 15-min cadence no gain (§3fo).
 
 ---
 
@@ -249,7 +249,8 @@ the full MANDATORY CONTROLS. The laws that changed answers:
 | `scripts/v5_basket_challenge.py`, `scripts/v5_basket_challenge_exec.py` | book engine + guard-first executor (`--config`) |
 | `scripts/v5_xau_champion_lifts.py` | `engine_v`, `vol_match`, `report()` — the matched-vol overlay gate |
 | `scripts/v5_book_overlays.py` | `sleeve_returns()` — per-sleeve champion streams for book tests |
-| `scripts/v5_zigzag_signal.py`, `scripts/v5_zigzag_live_wf.py` | live ZigZag + its walk-forward replay |
+| `scripts/v5_zigzag_ftmo.py`, `scripts/v5_zigzag_live_wf.py` | live ZigZag executor (all arms, `--config`) + its walk-forward replay |
+| `src/evaluation/controls.py` | shared controls: `family_p`, `paired_t`, `vol_match`, `verdict_card` |
 | `scripts/v5_xau_advisor*.py`, `src/v5/xau_advisor_model.py` | adverse-move advisor, notifier, executor |
 | `configs/` | one JSON per deployed book / venue |
 | `deploy/` | systemd units, wrappers, VPS provisioning (`vps_provision.sh`) |
@@ -269,6 +270,16 @@ Recent research scripts:
 | `v5_combo_survivors.py` | §3dm |
 | `v5_dgt_grid.py` | §3df |
 | `v5_advisor_pnl.py` | §3de |
+| `dts_engine.py`, `v5_nas_orb_executor.py` | §3fd (NAS ORB) |
+| `v5_scalp_detector.py`, `v5_scalp_executor.py`, `v5_scalp_v2.py`, `v5_scalp_combo.py` | §3fc, §3fj, §3fk |
+| `dts_sleeve_hunt.py`, `sleeve_test.py`, `ext13_tests.py` | §3fe, §3ff |
+| `validate_book.py`, `validate_book_benchmarks.py`, `skill_vs_beta.py` | §3fg–§3fi |
+| `nonxau_hunt.py`, `calendar_hunt.py`, `crypto_hunt.py` | §3fl–§3fn |
+| `v5_zigzag_m15_cadence.py`, `v5_zigzag_edge_stack.py` | §3fo, §3fp |
+
+**Claude skills** (`.claude/skills/`): `/idea-intake` (first step for any idea), `/quant-validate`,
+`/sleeve-test`, `/skill-vs-beta`, `/prop-sim`, `/intraday-backtest`, `/forward-audit`, `/book-desk`,
+`/xau-desk`, `/mt5-deploy`, plus the `/trader-*` day-trader pack.
 
 ---
 

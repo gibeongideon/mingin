@@ -1,0 +1,13 @@
+§3fp ZigZag overlay stack vs random timing (circular shifts, overlays recomputed)
+
+CME 2012-01-01..2026-11-06 spread $0.25  hold gold Sharpe +0.29
+  V0 base                  Sharpe +0.21 | random timing median +0.12 95th +0.42 p 0.310
+  V1 +circuit breaker      Sharpe +0.56 | random timing median +0.19 95th +0.48 p 0.027
+  V2 +downside-vol taper   Sharpe +0.63 | random timing median +0.22 95th +0.54 p 0.017
+  V3 +LIN prob sizing      Sharpe +0.69 | random timing median +0.22 95th +0.53 p 0.007
+
+SWITCH 2018-01-01..2026-12-11 spread $0.34  hold gold Sharpe +0.40
+  V0 base                  Sharpe +0.33 | random timing median +0.34 95th +0.70 p 0.527
+  V1 +circuit breaker      Sharpe +0.44 | random timing median +0.37 95th +0.74 p 0.390
+  V2 +downside-vol taper   Sharpe +0.64 | random timing median +0.47 95th +0.81 p 0.233
+  V3 +LIN prob sizing      Sharpe +0.78 | random timing median +0.45 95th +0.80 p 0.067

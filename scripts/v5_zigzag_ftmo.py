@@ -386,6 +386,20 @@ def main() -> None:
                 dial_notes.append(f"y2up: DGS2 {now_v:.2f} vs {then_v:.2f} {lb}bd ago ({'x' + str(c.get('mult', 0.5)) if up else 'x1.0'})")
         except Exception as exc:                                        # noqa: BLE001
             dial_notes.append(f"y2up: error {exc!r} -> FAIL-OPEN")
+    # ---- §3fp PROB SIZING (config `prob_sizing`, absent = off): LIN 0.5 at p=.60 -> 1.5 at p>=.80, divided by
+    # `norm` (mean LIN over historical fires, 0.803 on Switch 2018-26) so the AVERAGE risk stays risk_frac.
+    ps = cfg.get("prob_sizing")
+    if ps:
+        try:
+            pv = float(st.prob)
+            m_ = (0.5 + min(max((pv - 0.60) / 0.20, 0.0), 1.0)) / float(ps.get("norm", 1.0))
+            if np.isfinite(m_) and m_ > 0:
+                taper *= m_
+                dial_notes.append(f"prob LIN p={pv:.3f} x{m_:.2f}")
+            else:
+                dial_notes.append("prob LIN: non-finite -> FAIL-OPEN")
+        except Exception as exc:                                        # noqa: BLE001
+            dial_notes.append(f"prob LIN: error {exc!r} -> FAIL-OPEN")
     if dial_notes:
         taper_note = f"{taper_note}; dials: " + "; ".join(dial_notes) + f" -> size x{taper}"
         print(f"  size dials: {'; '.join(dial_notes)} -> combined size x{taper}")
