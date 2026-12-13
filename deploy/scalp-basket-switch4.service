@@ -1,0 +1,5 @@
+[Unit]
+Description=scalp basket (6 symbols, M5) on Switch 40082929
+[Service]
+Type=oneshot
+ExecStart=/home/trader/MT5/deploy/scalp-basket-switch4.sh

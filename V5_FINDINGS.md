@@ -10059,3 +10059,7 @@ Live model frozen (HistGB, 10 features, LONG, p crosses 0.60, TP2A/SL4A/240m), O
   - The sleeves are vol-scaled on full-sample std.
   - The edge per trade is 0.2–2bp on FX, about half the spread, so it is cost-fragile.
   - Next step: a forward test on a raw account (cheaper spread) before any money.
+- **Deployed 2026-12-13 as a demo forward test.**
+  - Switch RAW 40082929, magic 360637, `deploy/scalp-basket-switch4.*`, `v5_scalp_executor.py --tf M5`.
+  - Models are trained on data before the holdout only. Risk is 0.5% per trade.
+  - Review at 300 trades (`data/v5_runs/scalp_panel/FORWARD.md`).

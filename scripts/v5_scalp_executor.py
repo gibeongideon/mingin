@@ -114,7 +114,7 @@ def drift(a) -> int:
     cur = ml_features(d, 1, atr15(d))
     cur = cur[np.isfinite(cur).all(axis=1)]
     tab, bad = drift_table(ref, cur)
-    clf = joblib.load(MODEL)["clf"]
+    clf = joblib.load(model_path(a))["clf"]
     pr, pc = clf.predict_proba(ref[np.isfinite(ref).all(axis=1)])[:, 1], clf.predict_proba(cur)[:, 1]
     print(f"scalp drift: {len(cur):,} live M1 bars {d.index[0]:%Y-%m-%d}..{d.index[-1]:%Y-%m-%d} (NY) vs {len(ref):,} training rows")
     print(tab)
@@ -124,15 +124,23 @@ def drift(a) -> int:
 
 
 # --------------------------------------------------------------------------- model
-def train() -> None:
+def model_path(a) -> Path:
+    """Gold M1 = the original model; basket (--tf M5) = one model per symbol (§3fq)."""
+    return MODEL if getattr(a, "tf", "M1") == "M1" else BOT / f"model_m5_{a.symbol}.joblib"
+
+
+def train(a=None) -> None:
     import joblib  # noqa: PLC0415
     from sklearn.ensemble import HistGradientBoostingClassifier  # noqa: PLC0415
-    z = np.load(BOT / "train_xy.npz")
+    basket = a is not None and a.tf == "M5"
+    z = np.load(BOT / (f"train_xy_m5_{a.symbol}.npz" if basket else "train_xy.npz"))
     clf = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_depth=4, random_state=0)
     clf.fit(z["X"].astype(float), z["y"])
     joblib.dump(dict(clf=clf, meta=dict(rows=int(len(z["y"])), trained_utc=datetime.now(timezone.utc).isoformat(),
-                                         source="OANDA XAUUSD M1 2009-2025 every 5th row, label long TP1A<SL1A")), MODEL)
-    print(f"trained on {len(z['y']):,} rows -> {MODEL}")
+                                         source=(f"OANDA {a.symbol} M5 2005-2025-11-13 every 5th row" if basket else
+                                                 "OANDA XAUUSD M1 2009-2025 every 5th row") + ", label long TP1A<SL1A")),
+                out := (model_path(a) if basket else MODEL))
+    print(f"trained on {len(z['y']):,} rows -> {out}")
 
 
 # --------------------------------------------------------------------------- files / state
@@ -230,19 +238,20 @@ def run(a) -> int:
             if not (a.ignore_closed and not a.execute):
                 print(f"{sym} static quote at server {srv_now} -> market closed"); return 0
             print(f"{sym} static quote (market closed) -- continuing because --ignore-closed (dry run only)")
-    r = m.copy_rates_from_pos(sym, m.TIMEFRAME_M1, 1, 5000)                  # closed bars only
+    bm = 5 if a.tf == "M5" else 1
+    r = m.copy_rates_from_pos(sym, m.TIMEFRAME_M5 if bm == 5 else m.TIMEFRAME_M1, 1, 5000)   # closed bars only
     if r is None or len(r) < 3000:
-        print(f"only {0 if r is None else len(r)} M1 bars"); return 1
+        print(f"only {0 if r is None else len(r)} {a.tf} bars"); return 1
     d = pd.DataFrame(r)
     d.index = pd.to_datetime(d["time"], unit="s") - pd.Timedelta(hours=7)      # server NY+7 -> New York
     d = d[["open", "high", "low", "close"]].astype(float)
     d = d[~d.index.duplicated(keep="last")].sort_index()
     A = atr15(d)
-    X = ml_features(d, 1, A)
+    X = ml_features(d, bm, A)
     bar = str(d.index[-1])
     pos = [p for p in (m.positions_get(symbol=sym) or []) if int(p.magic) == a.magic]
     print(f"account {ai.login} @ {ai.server}  server {srv_now}  equity ${ai.equity:,.2f}  {sym} bid {tk2.bid} ask {tk2.ask} "
-          f"spread {tk2.ask - tk2.bid:.2f} | last closed M1 {bar} (NY) | A {A[-1]:.2f} | open positions {len(pos)}")
+          f"spread {tk2.ask - tk2.bid:.{int(si.digits)}f} | last closed {a.tf} {bar} (NY) | A {A[-1]:.{int(si.digits)}f} | open positions {len(pos)}")
 
     def record(**kw):
         kw.setdefault("utc", datetime.now(timezone.utc).isoformat(timespec="seconds"))
@@ -257,7 +266,7 @@ def run(a) -> int:
         info = st.setdefault("tickets", {}).setdefault(tkt, {})
         if not info.get("fill_logged"):
             sc = float(info.get("signal_close", p.price_open))
-            record(event="fill", ticket=tkt, price=round(p.price_open, 2), signal_close=round(sc, 2),
+            record(event="fill", ticket=tkt, price=round(p.price_open, int(si.digits)), signal_close=round(sc, int(si.digits)),
                    slip_bp=round((p.price_open / sc - 1) * 1e4, 2), lots=p.volume, sl=p.sl, tp=p.tp)
             info["fill_logged"] = True
         age = (srv_now - pd.to_datetime(int(p.time), unit="s")).total_seconds() / 60
@@ -306,14 +315,14 @@ def run(a) -> int:
         why = "tp" if "tp" in str(ex.comment).lower() else ("sl" if "sl" in str(ex.comment).lower() else str(ex.comment))
         fillp = float(info.get("fill_price") or deals[0].price)
         bp = (float(ex.price) / fillp - 1) * 1e4
-        record(event="closed", ticket=tkt, price=round(float(ex.price), 2), pnl=round(pnl, 2),
+        record(event="closed", ticket=tkt, price=round(float(ex.price), int(si.digits)), pnl=round(pnl, 2),
                R=round(pnl / risk, 3) if np.isfinite(risk) else "", note=f"{why} bp={bp:.2f}")
         info["closed_logged"] = True
 
     # ---- decide on the last closed bar (once per bar)
     if st.get("last_bar") == bar:
         print("  bar already decided"); _save(files, st, a); return 0
-    clf = joblib.load(MODEL)["clf"]
+    clf = joblib.load(model_path(a))["clf"]
     xs = X[-2:]
     if not np.isfinite(xs).all() or not np.isfinite(A[-1]) or A[-1] <= 0:
         print("  features not finite on the last two bars -> no decision")
@@ -334,8 +343,13 @@ def run(a) -> int:
         Aa = float(A[-1])
         contract = float(si.trade_contract_size)
         risk_usd = float(ai.equity) * a.risk / 100.0
-        lots = risk_usd / (TB * Aa * contract)
-        lots = min(lots, a.max_lots, 5.0 * float(ai.equity) / (float(tk2.ask) * contract))
+        if bm == 5:   # basket: cross-currency quotes -> value a price move via tick value (account currency)
+            lots = risk_usd / (TB * Aa / float(si.trade_tick_size) * float(si.trade_tick_value))
+        else:
+            lots = risk_usd / (TB * Aa * contract)
+        per_lot_ccy = (float(tk2.ask) * float(si.trade_tick_value) / float(si.trade_tick_size) if bm == 5
+                       else float(tk2.ask) * contract)          # one lot's notional in ACCOUNT currency
+        lots = min(lots, a.max_lots, 5.0 * float(ai.equity) / per_lot_ccy)
         step = float(si.volume_step or 0.01)
         lots = round(np.floor(lots / step) * step, 2)
         if lots < float(si.volume_min):
@@ -353,9 +367,9 @@ def run(a) -> int:
                 rc = int(getattr(res, "retcode", 0) or 0)
                 tkt = str(int(getattr(res, "order", 0) or 0))
                 ok = rc in (10008, 10009)
-                record(event="enter" if ok else "enter_failed", ticket=tkt, p=round(float(p_now), 3), a=round(Aa, 2),
-                       signal_close=round(float(d.close.iloc[-1]), 2),
-                       price=round(float(getattr(res, "price", ask) or ask), 2), sl=sl, tp=tpx, lots=lots,
+                record(event="enter" if ok else "enter_failed", ticket=tkt, p=round(float(p_now), 3), a=round(Aa, int(si.digits) + 1),
+                       signal_close=round(float(d.close.iloc[-1]), int(si.digits)),
+                       price=round(float(getattr(res, "price", ask) or ask), int(si.digits)), sl=sl, tp=tpx, lots=lots,
                        note=f"retcode {rc}; risk ${risk_usd:,.0f}")
                 if ok:
                     st.setdefault("tickets", {})[tkt] = dict(signal_close=float(d.close.iloc[-1]), risk_usd=risk_usd, a=Aa,
@@ -395,10 +409,12 @@ def main() -> int:
     ap.add_argument("--train", action="store_true")
     ap.add_argument("--drift", action="store_true", help="read-only PSI drift report: live features vs training set")
     ap.add_argument("--drift-bars", type=int, default=30000)
+    ap.add_argument("--tf", choices=["M1", "M5"], default="M1",
+                    help="M1 = live gold scalper; M5 = §3fq basket (per-symbol model, tick-value sizing)")
     a = ap.parse_args()
     BOT.mkdir(parents=True, exist_ok=True)
     if a.train:
-        train(); return 0
+        train(a); return 0
     if a.report:
         print(report(Files(a.tag).rows())); return 0
     if a.drift:
