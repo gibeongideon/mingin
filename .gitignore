@@ -70,3 +70,5 @@ data/daily_free/
 data/house_ptr/
 data/daily_free_bad_quarterly/
 data/ext13/
+data/v5_runs/scalp_panel/*.npy
+data/v5_runs/scalp_panel/*.parquet

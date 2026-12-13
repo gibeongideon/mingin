@@ -10031,3 +10031,31 @@ CME 2012-26: V0 0.21 (p 0.31) → CB 0.56 (p 0.027) → +taper 0.63 (p 0.017) �
 Switch 2018-26 ($0.34): V0 0.33 (p 0.53) → 0.44 (0.39) → 0.64 (0.23) → **0.78 (p 0.067)**; hold gold 0.40.
 Prereg bar (p<=0.05 BOTH) NOT met: Switch misses by 0.017. Each overlay adds in both sources, monotone; the stacked
 system beats holding gold by ~2x in both. Best candidate so far for a ZigZag "edge"; forward-test arm, not a claim.
+
+## §3fq The live gold ML scalper on 24 non-gold instruments — a 6-instrument basket EARNS A SLOT (2026-12-13)
+Prereg `data/v5_runs/scalp_panel/PREREG.md`, `scripts/v5_scalp_panel.py`, reports `report.txt` / `report_holdout.txt`, HOLDOUT_LOG.
+Live model frozen (HistGB, 10 features, LONG, p crosses 0.60, TP2A/SL4A/240m), OANDA M5, yearly walk-forward from 2012, Switch-s live spread per instrument.
+- Gold M5 reference: net +2.43bp (t 4.47); the M1→M5 transfer holds.
+- Family over 24 instruments (gross null, net stat): best XAUEUR t +3.93, **p 0.002**.
+- Pre-registered survivors (net > 0, excess vs random longs t ≥ 2, both halves > 0, holdout > 0): **XAUEUR, BRENT, EURUSD, USDCAD, EURJPY, GBPJPY**.
+  - Holdout net bp: +3.93 / +6.26 (n 16) / +0.95 / +0.02 / +1.31 / +1.90. Individually weak (t ≤ 1.4).
+- Dead: indices (NAS excess t 0.33, SPX/US30/US2000/UK100/JP225/AU200 net ≤ 0), BTC, WTI, silver (gross +5.3bp but a 5bp spread), GBPUSD, USDJPY, AUD/NZD pairs, USDCHF, EURGBP.
+  - Several FX pairs show timing skill (excess t 5–11) that the spread consumes.
+- Daily P&L correlations between survivors: ~0 (max 0.16 EURJPY–GBPJPY). XAUEUR vs the gold scalper: 0.38.
+- Equal-risk basket SR: SIX +1.09 (2012–26), FX4 +0.72, XAUEUR alone +0.96. SIX is negative only in 2017, 2019 and 2024.
+- `/sleeve-test` vs BOOK+NAS:
+
+| Candidate | Book SR | Matched-vol t | HAC alpha t | Verdict |
+|---|---|---|---|---|
+| SIX | 1.89 → 2.23 | +1.90 | +3.66 | EARNS A SLOT |
+| XAUEUR | → 2.16 | +1.55 | | LEAD |
+| FX4 | → 1.96 | +0.41 | | NO SLOT |
+
+  - SIX: Goat pass 98.2% → 99.3%.
+- Caveats:
+  - The spread is a single census snapshot, so news-time widening is not modelled.
+  - M5 bar order with a 2A/4A bracket.
+  - Swap on rare overnight holds is ignored.
+  - The sleeves are vol-scaled on full-sample std.
+  - The edge per trade is 0.2–2bp on FX, about half the spread, so it is cost-fragile.
+  - Next step: a forward test on a raw account (cheaper spread) before any money.
