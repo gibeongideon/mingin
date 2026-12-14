@@ -1,9 +1,9 @@
 {
   "created_on": "2026-10-19",
-  "purpose": "XAU + BTC, 50/50 equal class risk, on SWITCH MARKETS — the venue V5_FINDINGS 3bs measured as the cheapest for this book",
+  "purpose": "XAU + BTC, 50/50 equal class risk, on SWITCH MARKETS \u2014 the venue V5_FINDINGS 3bs measured as the cheapest for this book",
   "firm": "Switch Markets",
   "model": "ftmo",
-  "_model_note": "`model` is kept at \"ftmo\" ON PURPOSE and it does NOT mean this is a prop account. In v5_basket_challenge.target_leverage the model name only selects the SIZING dial; the firm rules all come from `guards` below, which this config overrides wholesale. Keeping the same dial is what makes the Switch run directly comparable to the FTMO run of the same book that is still live on magic 360594 — venue is the only variable. Do not 'fix' this to a different model without re-reading the guards block.",
+  "_model_note": "`model` is kept at \"ftmo\" ON PURPOSE and it does NOT mean this is a prop account. In v5_basket_challenge.target_leverage the model name only selects the SIZING dial; the firm rules all come from `guards` below, which this config overrides wholesale. Keeping the same dial is what makes the Switch run directly comparable to the FTMO run of the same book that is still live on magic 360594 \u2014 venue is the only variable. Do not 'fix' this to a different model without re-reading the guards block.",
   "vol": 0.09,
   "_vol_note": "IDENTICAL to configs/v5_xau_btc_ftmo.json. The point of this deployment is to vary the BROKER and nothing else, so the dial is held fixed even though a broker account has no rule forcing 0.09. Changing the dial and the venue in the same step would confound the only comparison this account can make.",
   "magic": 360595,
@@ -22,28 +22,29 @@
   },
   "_buffer_note": "no-trade band: skip a symbol whose target vs held leverage differs by < buffer x its own target (cuts churn).",
   "symbols": {
-    "_note": "engine symbol -> Switch Markets broker name. EVERY Switch symbol carries an `s` suffix. VERIFIED LIVE on 40080430 2026-10-19: both resolve, both trade_mode 4 (FULL), both filling_mode 2 (IOC ONLY — MT5Connector._fill_type reads this bitmask per symbol at send time, so no hardcoded FOK can reach this broker). contract_size/price read live at execute time.",
+    "_note": "engine symbol -> Switch Markets broker name. EVERY Switch symbol carries an `s` suffix. VERIFIED LIVE on 40080430 2026-10-19: both resolve, both trade_mode 4 (FULL), both filling_mode 2 (IOC ONLY \u2014 MT5Connector._fill_type reads this bitmask per symbol at send time, so no hardcoded FOK can reach this broker). contract_size/price read live at execute time.",
     "XAUCHAMP": {
       "fp_symbol": "XAUUSDs",
       "class": "xau",
       "tf": "H4",
-      "_broker": "Switch contract 100oz, vmin 0.01, vmax 35.0, vstep 0.01, digits 2, min-lot notional ~$4,165 — contract size IDENTICAL to FTMO's XAUUSD, so the book sizes the same here"
+      "_broker": "Switch contract 100oz, vmin 0.01, vmax 35.0, vstep 0.01, digits 2, min-lot notional ~$4,165 \u2014 contract size IDENTICAL to FTMO's XAUUSD, so the book sizes the same here"
     },
     "BTC": {
       "fp_symbol": "BTCUSDs",
       "class": "crypto",
       "tf": "D1",
-      "_broker": "Switch contract 1.0 BTC/lot, vmin 0.01, vmax 10.0, vstep 0.01, min-lot notional ~$825 — contract size IDENTICAL to FTMO's BTCUSD"
+      "_broker": "Switch contract 1.0 BTC/lot, vmin 0.01, vmax 10.0, vstep 0.01, min-lot notional ~$825 \u2014 contract size IDENTICAL to FTMO's BTCUSD"
     }
   },
   "guards": {
-    "daily_guard_frac": 0.10,
-    "overall_halt_frac": 0.20,
+    "daily_guard_frac": 0.99,
+    "overall_halt_frac": 0.99,
     "phase_targets": {
       "1": 99.0,
       "2": 99.0
     },
-    "_note": "*** THESE ARE DELIBERATELY NOT FTMO'S NUMBERS, AND THE REASON MATTERS. ***\nSwitch Markets is a BROKER, not a prop firm: there is no daily loss limit, no max overall loss and no phase to pass. Carrying the FTMO guards across unchanged would have been actively harmful on all three axes, so each was re-derived for an account with no external rule:\n\n  phase_targets 0.10/0.05 -> 99.0/99.0 (EFFECTIVELY OFF). This is the dangerous one. On FTMO, reaching +10% MEANS you passed phase 1 and SHOULD stop. challenge_guards.decide returns `realize_target` at +10% equity and then latches `phase_complete` on realised balance -- and `complete` is STICKY: ensure FLAT, no entries, FOREVER. On a broker account that would have silently retired the book after its first good run and never restarted it. 99.0 needs a 9,900% gain, so it can never fire.\n\n  overall_halt_frac 0.08 -> 0.20. On FTMO the 8% halt exists to stay inside FTMO's OWN 10% max-loss line, so halting is correct there. Here it would be strictly destructive: this book's measured path drawdown is -12.5% (3bs), so an 8% halt sits INSIDE the strategy's ordinary operating range and would permanently kill it mid-drawdown, locking in the loss and forfeiting the recovery that the backtest says follows. 0.20 clears the measured -12.5% with margin while still acting as a genuine circuit breaker against something structurally wrong (runaway sizing, bad contract size, broker glitch). `halted` is STICKY -- hitting it needs a manual state-file reset, which is the intent.\n\n  daily_guard_frac 0.035 -> 0.10. FTMO's 3.5% daily flatten is an artifact of FTMO's 5% daily rule. Flattening this book on any 3.5% day would be an UNMEASURED overlay on a freshly measured book, and 3d/overnight-ban already measured what forced flattening costs: 0.27 Sharpe and 13pp MORE drawdown, via turnover rather than missed gaps. 0.10 keeps a backstop without turning one into a strategy change.\n\nTo restore prop-firm behaviour, copy the guards block from configs/v5_xau_btc_ftmo.json verbatim."
+    "_note": "*** THESE ARE DELIBERATELY NOT FTMO'S NUMBERS, AND THE REASON MATTERS. ***\nSwitch Markets is a BROKER, not a prop firm: there is no daily loss limit, no max overall loss and no phase to pass. Carrying the FTMO guards across unchanged would have been actively harmful on all three axes, so each was re-derived for an account with no external rule:\n\n  phase_targets 0.10/0.05 -> 99.0/99.0 (EFFECTIVELY OFF). This is the dangerous one. On FTMO, reaching +10% MEANS you passed phase 1 and SHOULD stop. challenge_guards.decide returns `realize_target` at +10% equity and then latches `phase_complete` on realised balance -- and `complete` is STICKY: ensure FLAT, no entries, FOREVER. On a broker account that would have silently retired the book after its first good run and never restarted it. 99.0 needs a 9,900% gain, so it can never fire.\n\n  overall_halt_frac 0.08 -> 0.20. On FTMO the 8% halt exists to stay inside FTMO's OWN 10% max-loss line, so halting is correct there. Here it would be strictly destructive: this book's measured path drawdown is -12.5% (3bs), so an 8% halt sits INSIDE the strategy's ordinary operating range and would permanently kill it mid-drawdown, locking in the loss and forfeiting the recovery that the backtest says follows. 0.20 clears the measured -12.5% with margin while still acting as a genuine circuit breaker against something structurally wrong (runaway sizing, bad contract size, broker glitch). `halted` is STICKY -- hitting it needs a manual state-file reset, which is the intent.\n\n  daily_guard_frac 0.035 -> 0.10. FTMO's 3.5% daily flatten is an artifact of FTMO's 5% daily rule. Flattening this book on any 3.5% day would be an UNMEASURED overlay on a freshly measured book, and 3d/overnight-ban already measured what forced flattening costs: 0.27 Sharpe and 13pp MORE drawdown, via turnover rather than missed gaps. 0.10 keeps a backstop without turning one into a strategy change.\n\nTo restore prop-firm behaviour, copy the guards block from configs/v5_xau_btc_ftmo.json verbatim.",
+    "_note_20261209": "2026-12-09 user: 40080430 is the STRATEGY-MONITORING account (Book + NAS ORB 360633 + PDH + scalper + ZigZag A/C share it); no overall drawdown limit, whole 100K usable. Both guards set to 0.99 = effectively off, so another strategy (or a manual trade) cannot flatten the book. Previous values 0.10/0.20 in .bak-20261209."
   },
   "min_trading_days": 0,
   "_min_trading_days_note": "0 because there is no challenge to satisfy. FTMO's 4 is one of its trading objectives.",

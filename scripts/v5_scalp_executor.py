@@ -246,6 +246,11 @@ def run(a) -> int:
     d.index = pd.to_datetime(d["time"], unit="s") - pd.Timedelta(hours=7)      # server NY+7 -> New York
     d = d[["open", "high", "low", "close"]].astype(float)
     d = d[~d.index.duplicated(keep="last")].sort_index()
+    lag_min = (srv_now - (d.index[-1] + pd.Timedelta(hours=7))).total_seconds() / 60 - bm
+    if bm == 5 and lag_min > 30 and not (a.ignore_closed and not a.execute):
+        # 2026-12-14: BRENTs on 40080430 first returned M5 history ending 2026-11-09 (terminal cache not yet synced)
+        print(f"{sym} STALE {a.tf} history: last closed bar {d.index[-1]} (NY) is {lag_min:.0f} min behind the server -> skip")
+        return 0
     A = atr15(d)
     X = ml_features(d, bm, A)
     bar = str(d.index[-1])
