@@ -1,0 +1,18 @@
+§3fs-b PYRAMID entry filters vs random veto (same count, 10 resamples); 30-day contests from $10k
+
+== SWITCH 463 contests | ZigZag fires 2656
+filter        kept  >=+50%   rand  pctl  >=+100%  <=-50%  median    rand    mean    rand
+NONE (live)   100%   16.2%                  7.8%    0.2%   -3.6%          +14.2%
+TREND          66%   12.5%  13.6%   30%     5.6%    0.0%   +0.0%   -5.0%  +12.9%  +10.2%
+R120           51%   12.7%  11.9%   80%     5.2%    0.0%   -5.6%   -6.4%  +12.6%   +8.3%
+DVOL           43%    8.4%  11.7%   10%     1.5%    0.0%   -4.2%   -5.9%   +3.3%   +7.4%
+TREND+DVOL     24%    6.0%   8.3%   10%     1.5%    0.0%   +0.0%   -4.6%   +3.3%   +6.0%
+
+== CME 771 contests | ZigZag fires 4038
+filter        kept  >=+50%   rand  pctl  >=+100%  <=-50%  median    rand    mean    rand
+NONE (live)   100%   11.7%                  4.0%    0.1%   -7.2%           +7.0%
+TREND          51%    8.2%   8.4%   40%     3.0%    0.0%   +0.0%   -7.8%   +6.6%   +4.0%
+R120           41%    8.2%   7.4%   70%     3.4%    0.0%   -4.9%   -7.5%   +7.3%   +2.9%
+DVOL           46%    7.0%   7.6%   20%     2.3%    0.0%   -2.2%   -7.3%   +4.4%   +3.0%
+TREND+DVOL     20%    4.0%   4.7%   25%     1.2%    0.0%   +0.0%   -4.9%   +3.7%   +1.7%
+

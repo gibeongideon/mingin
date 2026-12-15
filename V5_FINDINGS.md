@@ -10104,3 +10104,10 @@ Goal: a 30-day contest from $10k. The aim is a big upside with survival, not Sha
   - P(< −50%) 0.2% / 0.1%; median −4/−7% (most months lose a little).
   - It is leverage on gold's drift: random entries give similar numbers (§3dd, lot progressions = leverage).
 - FIX 5% (no adds): P(≥ +50%) 3.2%. The pyramid is the upside lever.
+- **§3fs-b entry filters on the pyramid: none beat a random skip** (`scripts/v5_pyramid_filters.py`, `data/v5_runs/competition_gamble/filters.txt`).
+  - Filters tested: TREND (EWMA 16d > 64d), R120, DVOL and TREND+DVOL.
+  - P(≥ +50% month) percentile vs a random veto of the same count: 10–80% on Switch, 20–70% on CME; none ≥ 95%.
+  - Every filter LOWERS P(≥ +50%) vs unfiltered (16.2% → 6–13% Switch; 11.7% → 4–8% CME): fewer pyramids, fewer jackpots.
+  - TREND and R120 lift the mean vs random by ~+2.5pp, but stay below the unfiltered mean.
+  - The advisor's direction output was not re-tested (no skill, §3az).
+  - Live bot stays unfiltered.
