@@ -1,0 +1,10 @@
+[Unit]
+Description=Bot leaderboard, Saturdays 07:30 UTC (after the weekly P/L)
+
+[Timer]
+OnCalendar=Sat *-*-* 07:30:00
+Persistent=true
+Unit=leaderboard.service
+
+[Install]
+WantedBy=timers.target

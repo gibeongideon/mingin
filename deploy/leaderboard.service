@@ -1,0 +1,7 @@
+[Unit]
+Description=Weekly bot leaderboard + CSV history (Telegram)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/trader/MT5
+ExecStart=/home/trader/MT5/deploy/leaderboard.sh --send
