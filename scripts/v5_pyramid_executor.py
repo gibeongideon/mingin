@@ -47,9 +47,12 @@ def main() -> int:
     ap.add_argument("--zz-state", default="data/v5_runs/zigzag_trail_switch_state.json")
     ap.add_argument("--state", default="data/v5_runs/pyramid_switch_state.json")
     ap.add_argument("--execute", action="store_true")
+    ap.add_argument("--signal-from-other-account", action="store_true",
+                    help="follow a ZigZag state file written on ANOTHER account (same gold signal, H1 bars)")
+    ap.add_argument("--lock", default="/tmp/pyramid-switch.lock")
     a = ap.parse_args()
 
-    lock = open("/tmp/pyramid-switch.lock", "w")
+    lock = open(a.lock, "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
@@ -67,7 +70,7 @@ def main() -> int:
     ai, si, tk = m.account_info(), m.symbol_info(a.symbol), m.symbol_info_tick(a.symbol)
     if ai is None or si is None or tk is None or float(tk.bid) <= 0:
         print("no account/symbol/tick (market closed?)"); return 0
-    if int(ai.login) != int(zz.get("login", ai.login)):
+    if not a.signal_from_other_account and int(ai.login) != int(zz.get("login", ai.login)):
         print(f"ZigZag state is for {zz.get('login')}, bridge is {ai.login} -> refuse"); return 1
     r = m.copy_rates_from_pos(a.symbol, m.TIMEFRAME_H1, 0, 300)
     g = pd.DataFrame(r)

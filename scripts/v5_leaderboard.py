@@ -44,6 +44,7 @@ ACCOUNTS = {
     18822: "Switch Book 40082928",
     18823: "Switch Scalp 40082929",
     18817: "Darwinex demo",
+    18824: "Pepperstone Razor 61654487",
 }
 NAMES = {
     360595: "Book XAU+BTC", 360600: "Trail-runner", 360601: "ZigZag (no lock)",
@@ -53,7 +54,7 @@ NAMES = {
     360631: "Scalp gold", 360632: "NAS100 ORB", 360634: "Scalper", 360636: "ZigZag S",
     360637: "Scalp BASKET", 360638: "Scalp BASKET",
     360596: "Swap observe (futures probe)", 360602: "XAU advisor executor", 360610: "ZigZag C",
-    360633: "NAS100 ORB", 360635: "Scalp + trail", 360639: "PYRAMID contest (experimental)",
+    360633: "NAS100 ORB", 360635: "Scalp + trail", 360639: "PYRAMID contest (experimental)", 360640: "PYRAMID contest Pepperstone",
 }
 
 
