@@ -1,0 +1,11 @@
+S1 gold scalper M1: 4,483 trades, base net +2.05bp/trade | family p 0.988
+  BE at 50% of TP: net +1.63bp/trade, diff -0.416bp (t -1.90) H1 -0.236 H2 -1.215 | trades stopped at breakeven 30.4%, TP hits 31.5% vs base 40.7%
+  BE at 75% of TP: net +1.83bp/trade, diff -0.217bp (t -1.66) H1 -0.043 H2 -0.993 | trades stopped at breakeven 10.9%, TP hits 37.1% vs base 40.7%
+  BE at 90% of TP: net +1.98bp/trade, diff -0.065bp (t -1.20) H1 -0.032 H2 -0.207 | trades stopped at breakeven 3.2%, TP hits 39.7% vs base 40.7%
+S2 six-instrument basket M5: 12,600 trades, base net +1.29bp/trade | family p 0.936
+  BE at 50% of TP: net +0.77bp/trade, diff -0.518bp (t -4.53) H1 -0.399 H2 -0.663 | trades stopped at breakeven 31.6%, TP hits 30.8% vs base 40.5%
+  BE at 75% of TP: net +1.08bp/trade, diff -0.208bp (t -2.96) H1 -0.124 H2 -0.311 | trades stopped at breakeven 11.7%, TP hits 36.7% vs base 40.5%
+  BE at 90% of TP: net +1.25bp/trade, diff -0.038bp (t -0.86) H1 -0.043 H2 -0.032 | trades stopped at breakeven 4.2%, TP hits 39.0% vs base 40.5%
+Traceback (most recent call last):
+  File "/home/rock/Desktop/2026_Projects/Trader36/MT5/scripts/v5_tp_breakeven.py", line 122, in <module>
+S3 ZigZag: every BE cell is IDENTICAL to base (all diffs 0). The 3-ATR trail is already above entry by the time price is 50% of the way to a 4.3R (12.9-ATR) TP, so a breakeven stop can never bind.

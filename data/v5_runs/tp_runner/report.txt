@@ -1,0 +1,65 @@
+§3fr NEAR-TP RUNNER vs fixed TP (daily net P&L; one trade at a time; pessimistic bar order)
+
+S1 gold ML scalper M1 (bp per unit notional, Goat $0.34): base Sharpe +1.98, total +11,632bp  | family (gross max-stat on daily diff) best f0.95_k0.5_H3x t +0.83 p 0.401
+  cell                Sharpe  total bp  diff t  H1 diff  H2 diff  runner stats
+  f0.90_k0.5_H1x       +1.89   +11,966   +0.51     +402      -68  runners 2,058 | ended below TP 74% | ran ≥2×TP 3.7% (base TP hits 1,823)
+  f0.90_k0.5_H3x       +1.89   +11,998   +0.55     +346      +20  runners 2,058 | ended below TP 74% | ran ≥2×TP 3.9% (base TP hits 1,823)
+  f0.90_k1.0_H1x       +1.79   +11,836   +0.26     +225      -20  runners 2,058 | ended below TP 79% | ran ≥2×TP 7.8% (base TP hits 1,823)
+  f0.90_k1.0_H3x       +1.78   +11,779   +0.18      -31     +177  runners 2,056 | ended below TP 80% | ran ≥2×TP 8.4% (base TP hits 1,823)
+  f0.90_k2.0_H1x       +1.77   +11,962   +0.36     -124     +453  runners 2,051 | ended below TP 85% | ran ≥2×TP 10.7% (base TP hits 1,823)
+  f0.90_k2.0_H3x       +1.81   +11,905   +0.26     -226     +500  runners 2,045 | ended below TP 87% | ran ≥2×TP 12.6% (base TP hits 1,823)
+  f0.95_k0.5_H1x       +1.89   +12,089   +0.77     +518      -61  runners 1,931 | ended below TP 70% | ran ≥2×TP 4.4% (base TP hits 1,823)
+  f0.95_k0.5_H3x       +1.89   +12,125   +0.83     +491       +2  runners 1,931 | ended below TP 70% | ran ≥2×TP 4.5% (base TP hits 1,823)
+  f0.95_k1.0_H1x       +1.83   +12,053   +0.58     +403      +18  runners 1,932 | ended below TP 77% | ran ≥2×TP 9.0% (base TP hits 1,823)
+  f0.95_k1.0_H3x       +1.82   +11,955   +0.43     +175     +148  runners 1,930 | ended below TP 78% | ran ≥2×TP 9.4% (base TP hits 1,823)
+  f0.95_k2.0_H1x       +1.79   +11,815   +0.22     -210     +392  runners 1,927 | ended below TP 84% | ran ≥2×TP 12.0% (base TP hits 1,823)
+  f0.95_k2.0_H3x       +1.78   +11,681   +0.05     -379     +428  runners 1,923 | ended below TP 86% | ran ≥2×TP 13.7% (base TP hits 1,823)
+  PASS: none
+
+S2 six-instrument basket M5 (bp per unit notional per instrument, summed): base Sharpe +1.19, total +16,211bp  | family (gross max-stat on daily diff) best f0.95_k2.0_H1x t +0.51 p 0.591
+  cell                Sharpe  total bp  diff t  H1 diff  H2 diff  runner stats
+  f0.90_k0.5_H1x       +1.11   +16,631   +0.36     -534     +954  runners 5,817 | ended below TP 76% | ran ≥2×TP 5.0% (base TP hits 5,099)
+  f0.90_k0.5_H3x       +1.11   +16,675   +0.40     -583   +1,047  runners 5,816 | ended below TP 76% | ran ≥2×TP 5.1% (base TP hits 5,099)
+  f0.90_k1.0_H1x       +1.01   +15,580   -0.51   -1,174     +543  runners 5,801 | ended below TP 81% | ran ≥2×TP 7.8% (base TP hits 5,099)
+  f0.90_k1.0_H3x       +0.99   +15,508   -0.54   -1,261     +558  runners 5,798 | ended below TP 82% | ran ≥2×TP 8.6% (base TP hits 5,099)
+  f0.90_k2.0_H1x       +1.03   +16,332   +0.08   -1,083   +1,203  runners 5,794 | ended below TP 85% | ran ≥2×TP 10.1% (base TP hits 5,099)
+  f0.90_k2.0_H3x       +1.13   +15,395   -0.45   -1,421     +604  runners 5,780 | ended below TP 88% | ran ≥2×TP 12.2% (base TP hits 5,099)
+  f0.95_k0.5_H1x       +1.08   +16,453   +0.24     -390     +632  runners 5,454 | ended below TP 73% | ran ≥2×TP 5.6% (base TP hits 5,099)
+  f0.95_k0.5_H3x       +1.08   +16,458   +0.24     -440     +687  runners 5,453 | ended below TP 73% | ran ≥2×TP 5.8% (base TP hits 5,099)
+  f0.95_k1.0_H1x       +1.06   +16,028   -0.17     -825     +642  runners 5,440 | ended below TP 78% | ran ≥2×TP 9.0% (base TP hits 5,099)
+  f0.95_k1.0_H3x       +1.05   +16,007   -0.16     -908     +703  runners 5,438 | ended below TP 79% | ran ≥2×TP 9.7% (base TP hits 5,099)
+  f0.95_k2.0_H1x       +1.10   +16,874   +0.51     -721   +1,383  runners 5,435 | ended below TP 83% | ran ≥2×TP 11.3% (base TP hits 5,099)
+  f0.95_k2.0_H3x       +1.20   +15,935   -0.15   -1,019     +743  runners 5,425 | ended below TP 87% | ran ≥2×TP 13.3% (base TP hits 5,099)
+  PASS: none
+
+S3 ZigZag B+CB CME (daily P&L in bp of equity at 0.25% risk): base Sharpe +0.81, total +2,159bp  | family (gross max-stat on daily diff) best f0.90_k0.5_H1x t +0.16 p 0.584
+  cell                Sharpe  total bp  diff t  H1 diff  H2 diff  runner stats
+  f0.90_k0.5_H1x       +0.77    +2,244   +0.16      +31      +54  runners 49 | ended below TP 88% | ran ≥2×TP 0.0%
+  f0.90_k0.5_H3x       +0.77    +2,244   +0.16      +31      +54  runners 49 | ended below TP 88% | ran ≥2×TP 0.0%
+  f0.90_k1.0_H1x       +0.77    +2,240   +0.15      +38      +43  runners 49 | ended below TP 86% | ran ≥2×TP 0.0%
+  f0.90_k1.0_H3x       +0.77    +2,240   +0.15      +38      +43  runners 49 | ended below TP 86% | ran ≥2×TP 0.0%
+  f0.90_k2.0_H1x       +0.76    +2,205   +0.08      +26      +20  runners 49 | ended below TP 86% | ran ≥2×TP 0.0%
+  f0.90_k2.0_H3x       +0.76    +2,205   +0.08      +26      +20  runners 49 | ended below TP 86% | ran ≥2×TP 0.0%
+  f0.95_k0.5_H1x       +0.77    +2,136   -0.06      -21       -2  runners 36 | ended below TP 81% | ran ≥2×TP 0.0%
+  f0.95_k0.5_H3x       +0.77    +2,136   -0.06      -21       -2  runners 36 | ended below TP 81% | ran ≥2×TP 0.0%
+  f0.95_k1.0_H1x       +0.77    +2,145   -0.04       -7       -8  runners 36 | ended below TP 75% | ran ≥2×TP 0.0%
+  f0.95_k1.0_H3x       +0.77    +2,145   -0.04       -7       -8  runners 36 | ended below TP 75% | ran ≥2×TP 0.0%
+  f0.95_k2.0_H1x       +0.76    +2,116   -0.10      -22      -21  runners 36 | ended below TP 83% | ran ≥2×TP 0.0%
+  f0.95_k2.0_H3x       +0.76    +2,116   -0.10      -22      -21  runners 36 | ended below TP 83% | ran ≥2×TP 0.0%
+  PASS: none
+
+S3 ZigZag B+CB SWITCH (daily P&L in bp of equity at 0.25% risk): base Sharpe +0.62, total +1,250bp  | family (gross max-stat on daily diff) best f0.90_k0.5_H1x t +0.27 p 0.431
+  cell                Sharpe  total bp  diff t  H1 diff  H2 diff  runner stats
+  f0.90_k0.5_H1x       +0.67    +1,367   +0.27      -33     +150  runners 37 | ended below TP 86% | ran ≥2×TP 0.0%
+  f0.90_k0.5_H3x       +0.67    +1,367   +0.27      -33     +150  runners 37 | ended below TP 86% | ran ≥2×TP 0.0%
+  f0.90_k1.0_H1x       +0.65    +1,337   +0.20      -38     +124  runners 37 | ended below TP 89% | ran ≥2×TP 0.0%
+  f0.90_k1.0_H3x       +0.65    +1,337   +0.20      -38     +124  runners 37 | ended below TP 89% | ran ≥2×TP 0.0%
+  f0.90_k2.0_H1x       +0.64    +1,313   +0.15      -45     +108  runners 37 | ended below TP 92% | ran ≥2×TP 0.0%
+  f0.90_k2.0_H3x       +0.64    +1,313   +0.15      -45     +108  runners 37 | ended below TP 92% | ran ≥2×TP 0.0%
+  f0.95_k0.5_H1x       +0.63    +1,272   +0.05      -41      +62  runners 27 | ended below TP 78% | ran ≥2×TP 0.0%
+  f0.95_k0.5_H3x       +0.63    +1,272   +0.05      -41      +62  runners 27 | ended below TP 78% | ran ≥2×TP 0.0%
+  f0.95_k1.0_H1x       +0.63    +1,272   +0.05      -33      +54  runners 27 | ended below TP 81% | ran ≥2×TP 0.0%
+  f0.95_k1.0_H3x       +0.63    +1,272   +0.05      -33      +54  runners 27 | ended below TP 81% | ran ≥2×TP 0.0%
+  f0.95_k2.0_H1x       +0.62    +1,260   +0.02      -27      +37  runners 27 | ended below TP 89% | ran ≥2×TP 0.0%
+  f0.95_k2.0_H3x       +0.62    +1,260   +0.02      -27      +37  runners 27 | ended below TP 89% | ran ≥2×TP 0.0%
+  PASS: none

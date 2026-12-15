@@ -10063,3 +10063,30 @@ Live model frozen (HistGB, 10 features, LONG, p crosses 0.60, TP2A/SL4A/240m), O
   - Switch RAW 40082929, magic 360637, `deploy/scalp-basket-switch4.*`, `v5_scalp_executor.py --tf M5`.
   - Models are trained on data before the holdout only. Risk is 0.5% per trade.
   - Review at 300 trades (`data/v5_runs/scalp_panel/FORWARD.md`).
+
+## §3fr Near-TP runner (remove TP near the target, lock just below, trail aggressively) — 0/48, closed (2026-12-15)
+Prereg `data/v5_runs/tp_runner/PREREG.md`, `scripts/v5_tp_runner.py`, report `data/v5_runs/tp_runner/report.txt`.
+- **Rule tested:** when price reaches 90% or 95% of the TP distance:
+  - the TP is removed and the SL is locked 0.25A below that trigger;
+  - the stop then trails at peak − k·A, with k 0.5, 1 or 2;
+  - the time cap is either the base cap or 3×.
+- It ran on every live bot that has a TP, with 12 cells per system and one trade at a time.
+
+| System | Base Sharpe | Best runner Sharpe | Best diff t | Family p |
+|---|---|---|---|---|
+| Gold ML scalper M1 (2012–26, Goat) | 1.98 | 1.89 | +0.83 | 0.401 |
+| Six-instrument basket M5 | 1.19 | 1.20 | +0.51 | 0.591 |
+| ZigZag B+CB CME | 0.81 | 0.77 | +0.16 | 0.584 |
+| ZigZag B+CB Switch | 0.62 | 0.67 | +0.27 | 0.431 |
+
+- **Why it fails:**
+  - **Most runners give part of the TP back.** Of the trades that reach the trigger, 70–92% end BELOW where the fixed TP would have paid. The user's premise "it still captures the original move" is false for most trades.
+  - **Big runs are rare.** Only 4–14% (scalpers) carry past 2× the TP distance, and none on ZigZag.
+  - **ZigZag barely reaches its TP.** About 2–3 trades a year hit 4.3R, so the runner changes almost nothing.
+- **Verdict:** the gain from the rare big runs roughly cancels the giveback, and it lowers Sharpe on 3 of 4 systems. It joins the giveback family (§3fk trails, profit locks, breakeven stop). Keep the fixed TP.
+- **§3fr-b: breakeven stop when approaching TP (TP kept), fixed event set: 0/9, WORSE.**
+  - Gold scalper: BE at 50/75/90% of TP gives −0.42/−0.22/−0.07bp per trade (t −1.90/−1.66/−1.20).
+  - Basket: −0.52/−0.21/−0.04bp (t −4.53/−2.96/−0.86).
+  - TP hits fall from 40.7% to 31.5% at the 50% trigger, because 30% of trades get stopped flat and many of those would have gone on to the TP.
+  - ZigZag: identical to base. Its 3-ATR trail is already above entry before 50% of a 12.9-ATR TP, so the breakeven stop never binds.
+  - Same result as §3co.
