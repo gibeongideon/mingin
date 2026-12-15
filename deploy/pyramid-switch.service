@@ -1,0 +1,7 @@
+[Unit]
+Description=Competition pyramid bot (40080430)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/trader/MT5
+ExecStart=/home/trader/MT5/deploy/pyramid-switch.sh --execute

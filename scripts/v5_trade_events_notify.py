@@ -34,7 +34,8 @@ BOTS = {360595: "Book (XAU+BTC champion)", 360601: "ZigZag (no lock)", 360600: "
         360613: "ZigZag-C (limit + lock)", 360614: "PDH day-trade (prior-day-high stop, flat 16:40 NY)",
         360615: "PDH day-trade FTMO (prior-day-high stop, flat 16:40 NY)",
         360626: "Scalp (ML direction detector, long, TP 2A / SL 4A)",
-        360638: "Scalp BASKET (XAUEUR BRENT EURUSD USDCAD EURJPY GBPJPY, M5)"}
+        360638: "Scalp BASKET (XAUEUR BRENT EURUSD USDCAD EURJPY GBPJPY, M5)",
+        360639: "PYRAMID contest (experimental, 5% risk + adds)"}
 ORDER_TYPES = {2: "BUY LIMIT", 3: "SELL LIMIT", 4: "BUY STOP", 5: "SELL STOP",
                6: "BUY STOP LIMIT", 7: "SELL STOP LIMIT"}
 PEERS_BY_PORT = {

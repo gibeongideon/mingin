@@ -10090,3 +10090,17 @@ Prereg `data/v5_runs/tp_runner/PREREG.md`, `scripts/v5_tp_runner.py`, report `da
   - TP hits fall from 40.7% to 31.5% at the 50% trigger, because 30% of trades get stopped flat and many of those would have gone on to the TP.
   - ZigZag: identical to base. Its 3-ATR trail is already above entry before 50% of a 12.9-ATR TP, so the breakeven stop never binds.
   - Same result as §3co.
+
+## §3fs Competition gamble: martingale vs pyramid on the ZigZag entry (2026-12-15, branch competition-gamble)
+
+Goal: a 30-day contest from $10k. The aim is a big upside with survival, not Sharpe. Script `scripts/v5_competition_gamble.py`; reports in `data/v5_runs/competition_gamble/{report,controls}.txt`. Contests start every 7 days: Switch 463 (2018-26), CME 771 (2012-26).
+
+- **Martingale averaging-down: no.** The first run showed a median of +15%/month. That came from an optimistic fill order inside the bar (a level filled at the low, then TP at the high of the same bar). With the pessimistic order:
+  - x2/1-ATR/6 levels with a stop: mean −2.6% (CME), P(< −50%) 7.3% per month.
+  - The no-stop version: P(< −50%) 28–31% per month.
+  - Its median is positive and its mean negative: the classic shape of many small wins paying for a rare wipe-out. ZigZag entries ≈ random entries.
+- **Pyramid (anti-martingale), 5% risk, equal-size adds every +1.5 ATR, 3-ATR basket trail: the best contest shape.**
+  - P(≥ +50%) 16.2% Switch / 11.7% CME; P(≥ +100%) 7.8% / 4.0%.
+  - P(< −50%) 0.2% / 0.1%; median −4/−7% (most months lose a little).
+  - It is leverage on gold's drift: random entries give similar numbers (§3dd, lot progressions = leverage).
+- FIX 5% (no adds): P(≥ +50%) 3.2%. The pyramid is the upside lever.

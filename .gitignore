@@ -73,3 +73,4 @@ data/ext13/
 data/v5_runs/scalp_panel/*.npy
 data/v5_runs/scalp_panel/*.parquet
 data/v5_runs/leaderboard/
+data/v5_runs/competition_gamble/*.csv

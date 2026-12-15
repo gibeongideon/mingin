@@ -1,0 +1,28 @@
+cme    ALL          MART x2 step1 N6 stop      n 771 | ZZ median  +3.4% mean  -2.6% >=50%  3.6% <-50%  7.3% | RANDOM median  -5.3% mean  -3.9% >=50%  6.3% <-50% 10.1%
+cme    ALL          MART x2 step1 N6 NOSTOP    n 771 | ZZ median +11.2% mean  -7.2% >=50%  7.5% <-50% 30.5% | RANDOM median +13.7% mean -10.7% >=50% 11.9% <-50% 38.7%
+cme    ALL          MART x1.5 step1 N8 stop    n 771 | ZZ median  +6.2% mean  -3.3% >=50%  0.9% <-50%  8.7% | RANDOM median  +7.9% mean  -0.5% >=50%  2.4% <-50%  5.2%
+cme    ALL          MART x2 step2 N6 stop      n 771 | ZZ median  +5.6% mean  -2.0% >=50%  0.4% <-50%  9.3% | RANDOM median  +8.0% mean  -3.1% >=50%  0.8% <-50% 12.6%
+cme    BEAR 2012-15 MART x2 step1 N6 stop      n 209 | ZZ median  +2.1% mean  -2.3% >=50%  5.3% <-50%  9.6% | RANDOM median  -7.1% mean  -5.9% >=50%  4.8% <-50%  9.2%
+cme    BEAR 2012-15 MART x2 step1 N6 NOSTOP    n 209 | ZZ median +18.2% mean  -4.4% >=50% 13.4% <-50% 35.4% | RANDOM median +12.1% mean -15.7% >=50% 12.2% <-50% 43.1%
+cme    BEAR 2012-15 MART x1.5 step1 N8 stop    n 209 | ZZ median  +8.3% mean  -5.5% >=50%  1.9% <-50% 14.4% | RANDOM median  +6.3% mean  -1.3% >=50%  1.8% <-50%  6.1%
+cme    BEAR 2012-15 MART x2 step2 N6 stop      n 209 | ZZ median  +6.4% mean  -8.0% >=50%  0.0% <-50% 16.3% | RANDOM median  +7.9% mean  -6.6% >=50%  0.8% <-50% 15.8%
+cme    2016-22      MART x2 step1 N6 stop      n 365 | ZZ median  +3.1% mean  -4.0% >=50%  1.4% <-50%  5.5% | RANDOM median  -6.5% mean  -5.6% >=50%  4.9% <-50%  9.5%
+cme    2016-22      MART x2 step1 N6 NOSTOP    n 365 | ZZ median  +8.6% mean -10.5% >=50%  3.3% <-50% 29.0% | RANDOM median +13.3% mean -10.8% >=50%  9.3% <-50% 37.4%
+cme    2016-22      MART x1.5 step1 N8 stop    n 365 | ZZ median  +4.5% mean  -2.1% >=50%  0.0% <-50%  3.6% | RANDOM median  +5.6% mean  -2.5% >=50%  1.6% <-50%  3.5%
+cme    2016-22      MART x2 step2 N6 stop      n 365 | ZZ median  +5.0% mean  -2.0% >=50%  0.0% <-50%  7.4% | RANDOM median  +7.4% mean  -2.3% >=50%  0.3% <-50%  9.9%
+cme    2023-26      MART x2 step1 N6 stop      n 197 | ZZ median  +6.8% mean  -0.5% >=50%  6.1% <-50%  8.1% | RANDOM median  +5.4% mean  +1.2% >=50% 10.5% <-50% 12.4%
+cme    2023-26      MART x2 step1 N6 NOSTOP    n 197 | ZZ median +13.9% mean  -3.8% >=50%  9.1% <-50% 27.9% | RANDOM median +15.5% mean  -5.3% >=50% 16.1% <-50% 36.4%
+cme    2023-26      MART x1.5 step1 N8 stop    n 197 | ZZ median  +8.5% mean  -3.4% >=50%  1.5% <-50% 12.2% | RANDOM median +12.0% mean  +4.0% >=50%  4.7% <-50%  7.3%
+cme    2023-26      MART x2 step2 N6 stop      n 197 | ZZ median  +7.2% mean  +4.4% >=50%  1.5% <-50%  5.6% | RANDOM median  +9.3% mean  -0.9% >=50%  1.7% <-50% 14.1%
+switch ALL          MART x2 step1 N6 stop      n 463 | ZZ median  +4.3% mean  +1.4% >=50%  6.9% <-50%  7.6% | RANDOM median  -7.0% mean  -4.7% >=50%  6.4% <-50% 10.8%
+switch ALL          MART x2 step1 N6 NOSTOP    n 463 | ZZ median +17.0% mean  +0.6% >=50% 11.0% <-50% 27.9% | RANDOM median +13.9% mean -10.2% >=50% 12.7% <-50% 38.8%
+switch ALL          MART x1.5 step1 N8 stop    n 463 | ZZ median  +8.0% mean  -2.1% >=50%  0.9% <-50%  8.0% | RANDOM median  +6.1% mean  -3.5% >=50%  2.3% <-50%  8.3%
+switch ALL          MART x2 step2 N6 stop      n 463 | ZZ median  +6.3% mean  -5.6% >=50%  0.4% <-50% 12.7% | RANDOM median  +8.2% mean  -2.4% >=50%  1.5% <-50% 13.3%
+switch 2016-22      MART x2 step1 N6 stop      n 261 | ZZ median  -9.7% mean  -5.7% >=50%  5.0% <-50%  8.0% | RANDOM median  -6.6% mean  -3.9% >=50%  4.9% <-50%  8.0%
+switch 2016-22      MART x2 step1 N6 NOSTOP    n 261 | ZZ median +14.2% mean  -6.1% >=50% 10.7% <-50% 33.7% | RANDOM median +15.3% mean  -7.9% >=50% 11.5% <-50% 36.6%
+switch 2016-22      MART x1.5 step1 N8 stop    n 261 | ZZ median  +6.7% mean  -3.0% >=50%  0.0% <-50%  5.4% | RANDOM median  +4.1% mean  -3.3% >=50%  1.1% <-50%  4.9%
+switch 2016-22      MART x2 step2 N6 stop      n 261 | ZZ median  +6.3% mean  -7.9% >=50%  0.0% <-50% 13.8% | RANDOM median  +7.5% mean  -3.3% >=50%  0.6% <-50% 11.6%
+switch 2023-26      MART x2 step1 N6 stop      n 202 | ZZ median +14.3% mean +10.6% >=50%  9.4% <-50%  6.9% | RANDOM median  -7.5% mean  -5.6% >=50%  8.4% <-50% 14.5%
+switch 2023-26      MART x2 step1 N6 NOSTOP    n 202 | ZZ median +20.3% mean  +9.2% >=50% 11.4% <-50% 20.3% | RANDOM median +13.0% mean -13.2% >=50% 14.4% <-50% 41.7%
+switch 2023-26      MART x1.5 step1 N8 stop    n 202 | ZZ median +10.0% mean  -0.8% >=50%  2.0% <-50% 11.4% | RANDOM median  +8.6% mean  -3.7% >=50%  3.9% <-50% 12.6%
+switch 2023-26      MART x2 step2 N6 stop      n 202 | ZZ median  +6.3% mean  -2.6% >=50%  1.0% <-50% 11.4% | RANDOM median  +9.8% mean  -1.3% >=50%  2.6% <-50% 15.5%
