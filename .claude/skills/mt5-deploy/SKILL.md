@@ -40,7 +40,9 @@ Every account has one Wine prefix, one Xvfb display and one rpyc port.
 - **ExecStop `pkill -f "rpyc.*PORT"`** kills any command line containing that text, including your own ssh command. Run stop/kill steps from a script file started with `setsid nohup`. Kill Wine by `/proc/<pid>/environ` WINEPREFIX, never with a bare `pkill terminal64`.
 - **The old mt5-terminal.service ExecStop killed ALL terminals.** It is now prefix-scoped (`.bak-20261130`).
 - **The VPS has 4 GB of RAM.** Each terminal is about 150–250 MB. An OOM killed the Switch terminal on 2026-11-30, so stop idle terminals.
-- **The server clock is NY+7, not host UTC** (memory: mt5-server-clock-vs-host-clock).
+- **The server clock is NY+7, not host UTC** (memory: mt5-server-clock-vs-host-clock). Stamps match the NTP host to about 0.5 s, but a busy terminal can serve **stale ticks** (135 s on 2026-12-16).
+  - Minute-precise bots refuse entries when the tick age is over 10 s (`--max-stale-s`: reversal/oil, NAS ORB, PDH).
+  - `feed-lag-probe.timer` logs tick age per bridge (`python scripts/feed_lag_probe.py --report`).
 - **The `--bots "magic=Name,..."` parser splits on commas.** Keep commas out of bot names.
 - **Never close or modify magic-0 (manual) positions.** Report only (memory: manual-positions-user-managed). Hand trades also trip the book's guard. To re-anchor: back up the state JSON, set `initial_balance`/`phase_start`/`day_anchor` to equity and `halted=false`, between runs.
 - **Before scp, diff the VPS copy against HEAD.** VPS-only edits exist.

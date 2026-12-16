@@ -1,0 +1,7 @@
+[Unit]
+Description=Oil open fade every minute
+[Timer]
+OnCalendar=Mon..Fri *-*-* *:*:20
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

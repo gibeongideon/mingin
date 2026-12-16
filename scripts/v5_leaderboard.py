@@ -55,7 +55,7 @@ NAMES = {
     360631: "Scalp gold", 360632: "NAS100 ORB", 360634: "Scalper", 360636: "ZigZag S",
     360637: "Scalp BASKET", 360638: "Scalp BASKET",
     360596: "Swap observe (futures probe)", 360602: "XAU advisor executor", 360610: "ZigZag C",
-    360633: "NAS100 ORB", 360635: "Scalp + trail", 360639: "PYRAMID contest (experimental)", 360640: "PYRAMID contest Pepperstone", 360641: "PYRAMID enter-now FP trial", 360642: "NY-15h reversal A (exit 16:50)", 360643: "NY-15h reversal B (exit 16:30)",
+    360633: "NAS100 ORB", 360635: "Scalp + trail", 360639: "PYRAMID contest (experimental)", 360640: "PYRAMID contest Pepperstone", 360641: "PYRAMID enter-now FP trial", 360642: "NY-15h reversal A (exit 16:50)", 360643: "NY-15h reversal B (exit 16:30)", 360644: "OIL 09:00 open fade (fwd test)",
 }
 
 

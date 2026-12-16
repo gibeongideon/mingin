@@ -226,6 +226,7 @@ Script: `scripts/rev15_open_fades.py`. Outputs: `round4_report.txt`, `round4_cel
 | Arm | Account | Magic | Rule | Since |
 |---|---|---|---|---|
 | A: base | Switch raw 40082929 (bridge 18823, XAUUSD) | 360642 | fade the 15:00 bar at 16:00, exit 16:50; 2-ATR safety stop = 0.5% risk; skip if spread > 1bp | 2026-12-16 |
+| **C: OIL open fade** | same account, WTI | 360644 | fade 08:00–09:00 NY at **exactly 09:00:00** (pre-wait to the second), exit 09:30; 2-ATR safety stop = 0.5% risk; skip if spread > 4bp; timer `oil-open-switch4`, log `trades_oil4.csv` | 2026-12-17 (first session) |
 | **B: exit 16:30** | same account | 360643 | identical to A except the exit is NY 16:30 (`--exit-hm 16:30`, timer `reversal15-switch4b`, log `trades_switch4b.csv`) | 2026-12-16 |
 
 - **Trade log:** `data/v5_runs/reversal15/trades_switch4.csv` (entry/exit price, net bp, spread at entry and exit).
@@ -234,6 +235,7 @@ Script: `scripts/rev15_open_fades.py`. Outputs: `round4_report.txt`, `round4_cel
 - **Kill/keep:** after 60 trades (about 3 months), compare mean net bp with the 2024+ expectation (+0.15bp at 16:50, raw cost). The per-trade sd is about 11bp, so 60 trades only separate +1.4bp from 0 at t ≈ 1. Expect to need 150+ trades for a verdict on the base arm.
 - **A vs B:** both arms take the same entry on the same fills, so their paired difference isolates the exit. The 2024+ expectation is B − A ≈ +0.7bp per trade.
 - **Latency:** a run takes 20–45 s on the shared bridge, so fills land around 16:00:30–16:01. E2 shows a 16:05 entry loses most of the edge; watch entry slippage.
+- **Exact-second entries (2026-12-16):** a run that starts up to 90 s before the entry time fetches its data, sleeps to the exact second, re-reads the tick and enters. A timed dry run decided 0.42 s after the target. Each trade logs `entry_delay_s` and `entry_slip_bp`, so live timing quality is measured, not assumed.
 - **Clock and feed (2026-12-16):** broker stamps are NY+7 within 0.5 s of the NTP host. The one 135–153 s lag was a STALE TERMINAL. The executor uses the host clock for its windows, builds the 15:00 signal from M1 bars up to the live bid, and refuses an entry while the newest tick is > 10 s old (`--max-stale-s`). The feed probe (`feed-lag-probe.timer`, `data/v5_runs/feed_lag.csv`) measures how often terminals go stale.
 - **EAT timetable (UTC+3, no DST):** the 15:00 NY signal hour is 23:00–00:00 EAT in winter (Nov–Mar) and 22:00–23:00 in summer. Entry 16:00 NY = **00:00 EAT** (winter) / 23:00 (summer). Exit B 16:30 = 00:30 / 23:30. Exit A 16:50 = 00:50 / 23:50.
 - **Disarm:** `systemctl --user disable --now reversal15-switch4.timer` (A), `... reversal15-switch4b.timer` (B).

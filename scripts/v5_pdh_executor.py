@@ -481,7 +481,8 @@ class Runner:
         self.reconcile({int(o.ticket) for o in orders} | {int(p.ticket) for p in positions})
         for p in positions:
             self.manage_position(p, atr)
-        if age > float(getattr(self.a, "max_stale_s", 10.0)):
+        thr = getattr(self.a, "max_stale_s", None)          # None in replays (historical ticks): guard off
+        if thr is not None and age > float(thr):
             print(f"  STALE FEED: newest tick is {age:.0f}s old -> pending orders and new entries untouched this run")
             return 0
         for o in orders:

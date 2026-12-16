@@ -1,0 +1,5 @@
+[Unit]
+Description=Oil 09:00 NYMEX-open fade forward test on Switch 40082929
+[Service]
+Type=oneshot
+ExecStart=/home/trader/MT5/deploy/oil-open-switch4.sh

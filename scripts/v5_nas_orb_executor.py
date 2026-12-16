@@ -233,7 +233,8 @@ class Runner:
         for p in positions:
             self.manage_position(p)
         if not positions and self.st.get("day") != day:
-            if self.age > float(getattr(self.a, "max_stale_s", 10.0)):
+            thr = getattr(self.a, "max_stale_s", None)      # None in replays (historical ticks): guard off
+            if thr is not None and self.age > float(thr):
                 print(f"  STALE FEED: newest tick is {self.age:.0f}s old -> no entry decision this run (retry next run)")
                 return 0
             self.decide(day, ai)

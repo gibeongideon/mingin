@@ -1,4 +1,5 @@
-"""§3ft NY-15:00 REVERSAL forward test (2026-12-16). Research programme: docs/REVERSAL15.md.
+"""§3ft NY-15:00 REVERSAL forward test (2026-12-16), generalised for any NY time slot (oil at the 09:00 NYMEX open:
+--sig-hm 08:00 --entry-hm 09:00 --exit-hm 09:30). Research programme: docs/REVERSAL15.md.
 
 RULE (the base cell of scripts/candle_clock.py, unchanged; no new parameter was fitted):
   At NY 16:00 (server 23:00, Switch server = NY+7) read the CLOSED NY 15:00 H1 bar.
@@ -45,6 +46,11 @@ def main() -> int:
     ap.add_argument("--max-spread-bp", type=float, default=1.0)
     ap.add_argument("--entry-min", type=int, default=10, help="entry allowed NY 16:00..16:00+N min")
     ap.add_argument("--exit-hm", default="16:50")
+    ap.add_argument("--sig-hm", default="15:00", help="signal window start (NY); it ends at --entry-hm")
+    ap.add_argument("--entry-hm", default="16:00", help="entry time (NY, host clock)")
+    ap.add_argument("--pre-wait-s", type=float, default=90.0,
+                    help="a run starting up to this many seconds before the entry prepares, then sleeps to the exact second")
+    ap.add_argument("--comment", default="rev15")
     ap.add_argument("--tag", default="switch4")
     ap.add_argument("--max-stale-s", type=float, default=10.0, help="refuse an ENTRY while the newest tick is older than this")
     ap.add_argument("--execute", action="store_true")
@@ -109,45 +115,63 @@ def main() -> int:
                 w.writeheader()
             w.writerow(row)
 
-    eh, em = map(int, a.exit_hm.split(":"))
+    hm_ = lambda x: tuple(map(int, x.split(":")))  # noqa: E731
+    (eh, em), (nh, nm), (sh, sm) = hm_(a.exit_hm), hm_(a.entry_hm), hm_(a.sig_hm)
     exit_time = ny.replace(hour=eh, minute=em, second=0, microsecond=0)
+    entry_time = ny.replace(hour=nh, minute=nm, second=0, microsecond=0)
 
-    # ---- EXIT: at/after NY 16:50, or any leftover position from an earlier day
+    # ---- EXIT: at/after the exit time, or any leftover position from an earlier day
     if pos:
         for p in pos:
             opened_ny = datetime.utcfromtimestamp(int(p.time)) - timedelta(hours=SERVER_MINUS_NY)
-            if ny >= exit_time or opened_ny.date() < ny.date() or ny.hour >= 17:
+            if ny >= exit_time or opened_ny.date() < ny.date():
                 side = "sell" if int(p.type) == 0 else "buy"
-                px = deal(side, float(p.volume), position=p.ticket, comment="rev15-exit")
+                px = deal(side, float(p.volume), position=p.ticket, comment=f"{a.comment}-exit")
                 if px is not None:
                     sgn = 1 if int(p.type) == 0 else -1
                     bp = sgn * (px / float(p.price_open) - 1) * 1e4
                     log_trade(dict(day=st.get("last_day"), side="long" if sgn > 0 else "short", lots=p.volume,
                                    entry=p.price_open, exit=px, net_bp=round(bp, 3), spread_entry_bp=st.get("spread_entry_bp"),
-                                   spread_exit_bp=round(spr_bp, 3), profit=round(float(p.profit), 2), exit_ny=f"{ny:%F %T}"))
+                                   spread_exit_bp=round(spr_bp, 3), profit=round(float(p.profit), 2), exit_ny=f"{ny:%F %T}",
+                                   entry_utc=st.get("entry_utc"), entry_delay_s=st.get("entry_delay_s"),
+                                   entry_slip_bp=st.get("entry_slip_bp")))
                     print(f"  EXIT {bp:+.2f}bp net of spread, profit {p.profit:+.2f}")
             else:
                 print(f"  holding until NY {a.exit_hm} (floating {p.profit:+.2f})")
         return 0
 
-    # ---- ENTRY window: NY 16:00 .. 16:00+entry-min, once per NY day, Mon-Fri
-    if not (ny.hour == 16 and ny.minute < a.entry_min) or ny.weekday() >= 5:
+    # ---- ENTRY: exactly at the entry time (a run that starts <= --pre-wait-s early prepares, then sleeps)
+    to_entry = (entry_time - ny).total_seconds()
+    waiting = (0 < to_entry <= a.pre_wait_s) and not a.as_of_ny
+    in_window = 0 <= -to_entry < a.entry_min * 60
+    if not (waiting or in_window) or ny.weekday() >= 5:
         print("  outside entry window"); return 0
     if st.get("last_day") == today:
         print("  already traded/decided today"); return 0
-    if stale_s > a.max_stale_s and not a.as_of_ny:
-        print(f"  STALE FEED: newest tick is {stale_s:.0f}s old -> no entry this run (retry next minute)"); return 0
     h = pd.DataFrame(m.copy_rates_from_pos(a.symbol, m.TIMEFRAME_H1, 0, 60))
     atr = float((h.high - h.low).iloc[-21:-1].mean())
-    # SIGNAL: the 15:00-16:00 NY move from M1 bars (server-labelled) up to the price NOW, so the server's lag
-    # does not delay the entry. Live: open of the 15:00 M1 bar -> current bid. Replay: the bars of that day.
     m1 = pd.DataFrame(m.copy_rates_from_pos(a.symbol, m.TIMEFRAME_M1, 0, 6000))
     m1["ny"] = pd.to_datetime(m1.time, unit="s") - pd.Timedelta(hours=SERVER_MINUS_NY)
+    if waiting:
+        import time as _t  # noqa: PLC0415
+        left = (entry_time - datetime.now(ZoneInfo("America/New_York")).replace(tzinfo=None)).total_seconds()
+        print(f"  prepared; sleeping {left:.1f}s to NY {a.entry_hm}:00")
+        if left > 0:
+            _t.sleep(left + 0.05)
+        tk = m.symbol_info_tick(a.symbol)
+        bid, ask = float(tk.bid), float(tk.ask)
+        spr_bp = (ask - bid) / bid * 1e4
+        raw = int(tk.time_msc) / 1000 - datetime.now(timezone.utc).timestamp()
+        stale_s = -(raw - round(raw / 3600) * 3600)
+    if stale_s > a.max_stale_s and not a.as_of_ny:
+        print(f"  STALE FEED: newest tick is {stale_s:.0f}s old -> no entry this run (retry next minute)"); return 0
+    # SIGNAL: the --sig-hm .. --entry-hm move from M1 bars (server-labelled NY+7) up to the price NOW.
     d0 = pd.Timestamp(ny.date())
-    w = m1[(m1.ny >= d0 + pd.Timedelta(hours=15)) & (m1.ny < d0 + pd.Timedelta(hours=16))]
+    w = m1[(m1.ny >= d0 + pd.Timedelta(hours=sh, minutes=sm)) & (m1.ny < d0 + pd.Timedelta(hours=nh, minutes=nm))]
     st["last_day"] = today
-    if len(w) < 30:
-        print(f"  only {len(w)} M1 bars in the 15:00 window -> skip")
+    need = int(0.5 * ((nh * 60 + nm) - (sh * 60 + sm)))
+    if len(w) < need:
+        print(f"  only {len(w)} M1 bars in the {a.sig_hm}-{a.entry_hm} window (need {need}) -> skip")
         if a.execute:
             sp.write_text(json.dumps(st))
         return 0
@@ -158,7 +182,8 @@ def main() -> int:
     rng = float(b.high - b.low)
     body = abs(float(b.close - b.open)) / rng if rng > 0 else 0
     decision = "doji" if body < 0.10 else ("sell" if b.close > b.open else "buy")
-    print(f"  15:00 window ({len(w)} M1 bars, last {w.ny.iloc[-1]:%H:%M} server-NY) O {b.open} H {b.high} L {b.low} C {b.close} body {body:.2f} ATR {atr:.2f} -> {decision}")
+    print(f"  {a.sig_hm}-{a.entry_hm} window ({len(w)} M1 bars, last {w.ny.iloc[-1]:%H:%M} server-NY) O {b.open} H {b.high} "
+          f"L {b.low} C {b.close} body {body:.2f} ATR {atr:.4g} -> {decision}")
     if decision == "doji" or spr_bp > a.max_spread_bp:
         print(f"  no trade ({'doji' if decision == 'doji' else f'spread {spr_bp:.2f}bp > {a.max_spread_bp}'})")
         if a.execute:
@@ -170,16 +195,21 @@ def main() -> int:
     step = float(si.volume_step)
     lots = max(float(si.volume_min), min(float(si.volume_max), np.floor(lots / step) * step))
     lots = round(lots, 2)
+    quote = ask if decision == "buy" else bid
     sl = (ask - stop_dist) if decision == "buy" else (bid + stop_dist)
     sl = round(sl, int(si.digits))
-    px = deal(decision, lots, sl=sl, comment="rev15")
+    px = deal(decision, lots, sl=sl, comment=a.comment)
+    now_utc = datetime.now(timezone.utc)
     st["spread_entry_bp"] = round(spr_bp, 3)
+    st["entry_utc"] = f"{now_utc:%F %T.%f}"[:-3]
+    st["entry_delay_s"] = round((datetime.now(ZoneInfo("America/New_York")).replace(tzinfo=None) - entry_time).total_seconds(), 2)
+    if px is not None:
+        st["entry_slip_bp"] = round((px / quote - 1) * 1e4 * (1 if decision == "buy" else -1), 3)
     st["bar15"] = dict(o=float(b.open), h=float(b.high), l=float(b.low), c=float(b.close))
     if a.execute:
         sp.write_text(json.dumps(st, indent=1))
-    print(f"  ENTRY {decision} {lots} @ {px} sl {sl}")
+    print(f"  ENTRY {decision} {lots} @ {px} sl {sl} | {st['entry_delay_s']:+.2f}s after NY {a.entry_hm}:00")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
