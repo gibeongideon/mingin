@@ -10111,3 +10111,45 @@ Goal: a 30-day contest from $10k. The aim is a big upside with survival, not Sha
   - TREND and R120 lift the mean vs random by ~+2.5pp, but stay below the unfiltered mean.
   - The advisor's direction output was not re-tested (no skill, §3az).
   - Live bot stays unfiltered.
+
+## §3ft Candle clock: XAUUSD candle structure by NY hour, no ML (2026-12-16, skill `/candle-clock`)
+
+User: "Claude skills based on XAUUSD candle structures rather than trained ML, study candle behaviour in different
+hours, capture repeated behaviour." Built `scripts/candle_clock.py` + `.claude/skills/candle-clock/`.
+
+**Design (pre-registered in the script docstring before the first scan).**
+- 28 codes × 24 NY hours = 672 cells per target. The codes: DIR, BODY, WICK, SIZE vs the same hour's 60-day median, REL to the prior bar, CLZ, and DIR×WICK.
+- 5 targets: R1, R3 and R6 in ATR units; VOL (next range vs that hour's norm); FIRST (which side of the bar breaks first, read off the M5 path).
+- Each z is measured against all bars of the same hour.
+- Max-|z| null: 200 circular shifts within each hour.
+- Pass bar: discovery (2006-18) above the null's 95th percentile; validation (2019-23) same sign with |z| ≥ 2; Switch H1 feed same sign with |z| ≥ 1; at least 20 fires a year.
+- Holdout 2024+ opened once (logged).
+- Clock calibration asserted: peak volatility at NY 08:00 (OANDA) and 09:00 (Switch).
+
+**Results.**
+
+| Target | Family p | Survivors | Holdout |
+|---|---|---|---|
+| FIRST, raw | 0.000 | 217 | — (pure geometry: CLZ=high → high broken first 85%) |
+| FIRST, distance-matched | 0.000 in discovery | **0** | — |
+| VOL | 0.000 | 57 | **54 held** (volatility clustering: large → ×1.3 next range) |
+| R1 | 0.000 | 10 (one behaviour) | 1/10 at z ≥ 1.65; sign right 8/10 |
+| R3 / R6 | 0.000 / 0.005 | 0 | — |
+
+- **Distance control for FIRST:** a driftless gambler's-ruin ratio is not enough on its own, because conditioning on "a level broke within the hour" favours the nearer side. The expectation is therefore empirical, per (hour × ruin-probability decile), computed separately within each period.
+
+**The one directional behaviour: the NY 15:00 candle reverses in the 16:00 hour.**
+- Rule: if the 15:00 bar is bull, short the next hour; if bear, long it.
+- Pre-2024 evidence:
+  - +2.0bp per trade, t +11.2.
+  - Positive in all 18 years (2006-23).
+  - Switch feed t +5.5 in ATR units.
+  - Hour-specific: the CLZ low-minus-high spread is t +11.9 at 15:00, and no other hour exceeds t 3.2.
+  - 80% of the move arrives by 16:30.
+- Holdout 2024-26:
+  - Halved in ATR units: OANDA 0.068 → 0.031 (t +1.90), Switch 0.051 → 0.027 (t +1.68).
+  - In bp: +0.76 gross (OANDA) and +0.62 (Switch), below Goat's 0.9bp. Net by year −0.03 / −0.50 / +0.16.
+- Live M1 median spread at 16:00-16:50 NY (Oct–Dec 2026): Switch classic 0.72bp, FundingPips 0.62bp, Switch raw 0.36bp (before commission).
+- **Verdict: REAL, DECAYED, SUB-COST at Goat.** It is a lead only on a raw-spread account. Not deployed.
+
+**Lesson.** The order-of-events target needs a distance-matched baseline, or the alphabet "discovers" its own geometry 217 times.

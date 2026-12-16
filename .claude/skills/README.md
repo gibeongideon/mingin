@@ -16,3 +16,4 @@ book at equal risk, and an idea earns research time only if it is not already cl
 
 The day-trader-skill pack (`trader-*`) is installed verbatim for reference. §3fd closed all of it except the NAS100 ORB.
 - `/skill-vs-beta`: splits any always-in sleeve into beta / vol-targeting / timing (`scripts/skill_vs_beta.py`, §3fh/§3fi). Run it before adding any trend sleeve.
+- `/candle-clock`: XAUUSD candle structure by NY hour, no ML (`scripts/candle_clock.py`, §3ft). Atlas, a scan with the controls built in, and a live read of the last candle.
