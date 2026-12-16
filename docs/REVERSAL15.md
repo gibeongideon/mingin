@@ -131,19 +131,73 @@ Comparators: simple variants vs **exit-16:30 base**; ML variants vs **ridge FULL
 3. **The cross-pair information is real but redundant.** Silver and XAUEUR predict gold's reversal (E8) because they share the same metals flow. Once gold's own bars are in the model they add nothing (E11 FULL+X), and the USD decomposition does not help (E10).
 4. **No other anchor works.** The "liquidity reversal" is specific to the US end of day.
 
+## 5c. Round 3 (2026-12-16): the same behaviour on other assets and hours, combining with the book, the 100K account
+Scripts: `scripts/rev15_panel.py`. Outputs: `round3_report.txt`, `round3_account.txt`, `round3_cells.csv`, `round3_daily.csv`.
+
+**E14, the panel scan.** 25 instruments × every NY half hour = 1,093 cells, two-sided, stationary-bootstrap max-t null 4.23.
+- 46 cells are significant pre-2024, **all REVERSAL and none continuation**. The behaviour clusters at the US end of day (15:00–18:30 NY) in FX (EURGBP 12 anchors, USDCHF 5, USDCAD 4, GBPUSD 4, EURUSD 4) and in the metals.
+- After cost, almost all FX cells are sub-cost (0.3–0.8bp gross vs 0.6–0.85bp cost), and most decayed in 2024+.
+- **Two "other hour" cells stand out:**
+  - **WTI at 09:00 NY** (fade the 08:00–09:00 oil move): +3.6bp pre-2024, **+5.1bp in 2024+ (t +2.57)**, net +2.7bp.
+  - **SPX500 at 09:30** (fade the pre-open hour at the cash open).
+
+**E15, baskets.**
+- **E15a**, chosen on pre-2024 only (6 near-uncorrelated legs, corr ≈ 0): net SR +0.94 pre-2024 → **−1.33 in 2024+**. **FAIL**: the FX end-of-day reversals died net of cost.
+- **E15b**, confirmed legs WTI@09:00 + SPX@09:30 (biased): 2024+ SR +0.57.
+- **"Uncorrelated assets with the same behaviour" exist** (corr ≈ 0 across legs) **but none except gold survives costs after 2023.**
+
+**E16, combination with the live book** (2016–2026; correlation of REV_B to BOOK −0.005 and to NAS +0.009):
+
+| Portfolio | Sharpe 2016–26 | Last 3y | vs BOOK+NAS paired t |
+|---|---|---|---|
+| BOOK+NAS (live) | 1.89 | 1.29 | — |
+| **BOOK+NAS+REV_B** (gold, exit 16:30, raw cost) | **2.39** | **1.61** | **+2.83** |
+| + PANEL_A | 1.54 | 0.70 | −1.40 |
+| + PANEL_B (biased) | 2.16 | 1.68 | +1.21 |
+
+**E17, a 100K account with a 10K max DD and a 5K daily DD.**
+- **How the dial is set:** the vol dial is chosen so that 95% of 12-month bootstrap paths stay under an 8K drawdown and fewer than 0.5% of paths ever lose 5K in a day.
+- **Caveat on the history row:** REV_B's 2016–23 history is in-sample, because the rule was found on it.
+
+| Portfolio | Dial (ann. vol) | Expected 12-mo $ | Median | 5th pct | P(DD > 10K) | Worst hist day | Hist max DD | Win months | FP 2-step pass |
+|---|---|---|---|---|---|---|---|---|---|
+| BOOK+NAS (live today) | 8.0% | +16,420 | +15,890 | +2,343 | 1.2% | −2,493 | 7,889 | 68% | 99% in 9.7 mo |
+| **BOOK+NAS+REV_B** | 7.5% | **+19,744** | +19,381 | **+5,647** | 0.8% | −3,728 | 8,519 | 72% | 89% in 7.9 mo |
+| REV_B alone, raw cost | 5.5% | +8,486 | +8,291 | −876 | 1.1% | **−4,626** | 9,171 | 67% | 80% in 17 mo |
+| REV_B alone, Goat cost | 5.0% | +4,739 | +4,570 | −3,546 | 1.2% | −4,221 | 8,461 | 55% | 52% in 21 mo |
+| BOOK+NAS+REV_B+PANEL_A | 6.0% | +9,814 | +9,588 | −445 | 0.7% | −3,432 | 9,865 | 64% | 85% in 14 mo |
+
+**Since 2024 only** (closer to the live regime):
+- BOOK+NAS+REV_B: **+$48.8K**, max DD **$8.5K**.
+- BOOK+NAS alone: +$34.6K, max DD $4.5K.
+- So the reversal added profit **and** drawdown in its decayed period.
+
+**Sizing:** in the combined book, the REV_B leg is about **3.2× equity notional, about 0.86 lot of gold on 100K**. Alone at 5.5% vol it is 1.1 lots.
+- The live arms (0.16 lot, 0.5% at a 2-ATR stop) are therefore ~5× smaller than the account-sim size. That is right for a forward test, not for a funded account.
+- **Win rates:** REV_B trades 55%; the combined book has 52% winning days and 72% winning months.
+- **Verdict:**
+  - **REV_B is not a stand-alone "high win chance" strategy** (55% trades, its worst day is close to the 5K daily limit).
+  - **Its value is as an uncorrelated third sleeve.** It lifts the live book's Sharpe from 1.89 to 2.39 (t +2.83) and the expected 100K gain from ~$16.4K to ~$19.7K a year, with a better 5th percentile (+$5.6K vs +$2.3K).
+  - Deploying it at that size waits for the forward test.
+
 ## 6. Live forward test
 | Arm | Account | Magic | Rule | Since |
 |---|---|---|---|---|
 | A: base | Switch raw 40082929 (bridge 18823, XAUUSD) | 360642 | fade the 15:00 bar at 16:00, exit 16:50; 2-ATR safety stop = 0.5% risk; skip if spread > 1bp | 2026-12-16 |
+| **B: exit 16:30** | same account | 360643 | identical to A except the exit is NY 16:30 (`--exit-hm 16:30`, timer `reversal15-switch4b`, log `trades_switch4b.csv`) | 2026-12-16 |
 
 - **Trade log:** `data/v5_runs/reversal15/trades_switch4.csv` (entry/exit price, net bp, spread at entry and exit).
 - **Run log:** `data/v5_runs/reversal15-switch4.log`.
 - **Telegram:** trade events for 40082929. **Leaderboard:** "NY-15h reversal (fwd test)".
 - **Kill/keep:** after 60 trades (about 3 months), compare mean net bp with the 2024+ expectation (+0.15bp at 16:50, raw cost). The per-trade sd is about 11bp, so 60 trades only separate +1.4bp from 0 at t ≈ 1. Expect to need 150+ trades for a verdict on the base arm.
-- **Disarm:** `systemctl --user disable --now reversal15-switch4.timer`.
+- **A vs B:** both arms take the same entry on the same fills, so their paired difference isolates the exit. The 2024+ expectation is B − A ≈ +0.7bp per trade.
+- **Latency:** a run takes 20–45 s on the shared bridge, so fills land around 16:00:30–16:01. E2 shows a 16:05 entry loses most of the edge; watch entry slippage.
+- **Server clock lag (found 2026-12-16):** the Switch server clock runs about **135–155 s behind real time** (the VPS is NTP-synced). The executor therefore uses the HOST clock (America/New_York) for its windows and builds the 15:00 signal from M1 bars up to the live price. Before this fix, entries would have fired at about 16:02:15 real time.
+- **EAT timetable (UTC+3, no DST):** the 15:00 NY signal hour is 23:00–00:00 EAT in winter (Nov–Mar) and 22:00–23:00 in summer. Entry 16:00 NY = **00:00 EAT** (winter) / 23:00 (summer). Exit B 16:30 = 00:30 / 23:30. Exit A 16:50 = 00:50 / 23:50.
+- **Disarm:** `systemctl --user disable --now reversal15-switch4.timer` (A), `... reversal15-switch4b.timer` (B).
 
 ## 7. Roadmap (updated after round 2)
-**Recommended forward-test change (needs the user's yes):**
+**Forward-test change: arm B (exit 16:30) is LIVE since 2026-12-16 (the user said yes).**
 - **Arm B:** exit 16:30 instead of 16:50. Pre-2024 paired t +3.06, 2024+ +2.50, 2024+ net SR raw 0.94.
 - **Optional arm C:** ridge CORE5 + exit 16:30. Its gain over B is t +2.39 pre-2024 and only +0.61 in 2024+.
 

@@ -21,6 +21,7 @@ import json
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -66,8 +67,12 @@ def main() -> int:
         print("initialize failed", m.last_error()); return 1
     m.symbol_select(a.symbol, True)
     si, tk, ai = m.symbol_info(a.symbol), m.symbol_info_tick(a.symbol), m.account_info()
-    server = datetime.fromtimestamp(int(tk.time), tz=timezone.utc).replace(tzinfo=None)   # server clock, not host
-    ny = server - timedelta(hours=SERVER_MINUS_NY)
+    server = datetime.fromtimestamp(int(tk.time), tz=timezone.utc).replace(tzinfo=None)
+    # CLOCK (2026-12-16): the Switch server clock runs ~135 s BEHIND real time (the VPS host is NTP-synced),
+    # and the research timestamps are real time. So windows use the HOST clock in America/New_York; the
+    # server clock is only used to label bars.
+    ny = datetime.now(ZoneInfo("America/New_York")).replace(tzinfo=None)
+    lag_s = (ny - (server - timedelta(hours=SERVER_MINUS_NY))).total_seconds()
     if a.as_of_ny:
         ny = datetime.strptime(a.as_of_ny, "%Y-%m-%d %H:%M")
     bid, ask = float(tk.bid), float(tk.ask)
@@ -75,7 +80,7 @@ def main() -> int:
     today = ny.date().isoformat()
     pos = [p for p in (m.positions_get(symbol=a.symbol) or []) if int(p.magic) == a.magic]
     print(f"{datetime.now(timezone.utc):%FT%TZ} NY {ny:%Y-%m-%d %H:%M:%S} acct {ai.login} eq {ai.equity:,.2f} "
-          f"spread {spr_bp:.2f}bp open {len(pos)} last_day {st.get('last_day')}")
+          f"spread {spr_bp:.2f}bp open {len(pos)} last_day {st.get('last_day')} server-lag {lag_s:+.0f}s")
 
     def deal(kind, lots, sl=0.0, position=None, comment="rev15"):
         req = dict(action=m.TRADE_ACTION_DEAL, symbol=a.symbol, volume=float(lots),
@@ -126,20 +131,28 @@ def main() -> int:
         print("  outside entry window"); return 0
     if st.get("last_day") == today:
         print("  already traded/decided today"); return 0
-    r = m.copy_rates_from_pos(a.symbol, m.TIMEFRAME_H1, 0, 60)
-    h = pd.DataFrame(r)
-    h["t"] = pd.to_datetime(h.time, unit="s")
-    want = (ny.replace(hour=15, minute=0, second=0, microsecond=0) + timedelta(hours=SERVER_MINUS_NY))
-    row = h[h.t == pd.Timestamp(want)]
+    h = pd.DataFrame(m.copy_rates_from_pos(a.symbol, m.TIMEFRAME_H1, 0, 60))
+    atr = float((h.high - h.low).iloc[-21:-1].mean())
+    # SIGNAL: the 15:00-16:00 NY move from M1 bars (server-labelled) up to the price NOW, so the server's lag
+    # does not delay the entry. Live: open of the 15:00 M1 bar -> current bid. Replay: the bars of that day.
+    m1 = pd.DataFrame(m.copy_rates_from_pos(a.symbol, m.TIMEFRAME_M1, 0, 6000))
+    m1["ny"] = pd.to_datetime(m1.time, unit="s") - pd.Timedelta(hours=SERVER_MINUS_NY)
+    d0 = pd.Timestamp(ny.date())
+    w = m1[(m1.ny >= d0 + pd.Timedelta(hours=15)) & (m1.ny < d0 + pd.Timedelta(hours=16))]
     st["last_day"] = today
-    if row.empty:
-        print(f"  NY 15:00 bar (server {want}) missing -> skip"); sp.write_text(json.dumps(st)) if a.execute else None; return 0
-    b = row.iloc[0]
+    if len(w) < 30:
+        print(f"  only {len(w)} M1 bars in the 15:00 window -> skip")
+        if a.execute:
+            sp.write_text(json.dumps(st))
+        return 0
+    o15 = float(w.open.iloc[0])
+    c15 = float(w.close.iloc[-1]) if a.as_of_ny else bid
+    h15, l15 = max(float(w.high.max()), c15), min(float(w.low.min()), c15)
+    b = pd.Series(dict(open=o15, high=h15, low=l15, close=c15))
     rng = float(b.high - b.low)
     body = abs(float(b.close - b.open)) / rng if rng > 0 else 0
-    atr = float((h.high - h.low).iloc[-21:-1].mean())
     decision = "doji" if body < 0.10 else ("sell" if b.close > b.open else "buy")
-    print(f"  15:00 bar O {b.open} H {b.high} L {b.low} C {b.close} body {body:.2f} ATR {atr:.2f} -> {decision}")
+    print(f"  15:00 window ({len(w)} M1 bars, last {w.ny.iloc[-1]:%H:%M} server-NY) O {b.open} H {b.high} L {b.low} C {b.close} body {body:.2f} ATR {atr:.2f} -> {decision}")
     if decision == "doji" or spr_bp > a.max_spread_bp:
         print(f"  no trade ({'doji' if decision == 'doji' else f'spread {spr_bp:.2f}bp > {a.max_spread_bp}'})")
         if a.execute:

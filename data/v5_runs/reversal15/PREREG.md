@@ -55,3 +55,15 @@ All trades exit at 16:30 unless stated.
 | E12 | Ridge magnitude as size | position = pred / sd(past preds), clipped ±2, vs sign(pred); matched-vol paired t |
 | E13 | Is "fade the hour before an anchor" general on gold? | Fade the 60 minutes before each anchor, hold the anchor → +30 min. Anchors NY: 03:00, 08:30, 09:30, 10:00, 11:00, 13:30, 15:00, plus 16:00 (the known one, reference only). Family p over the 7 new anchors on pre-2024 gross; 2024+ printed for all |
 - 2026-12-16 round 2 run. E10 FAIL; E11 CORE5 = FULL, FULL+X no gain, ridge vs exit-16:30 is t +2.39 / +0.61 (fails the 2024+ significance in spirit but has the same sign); E12 FAIL; E13: 16:00 unique (13:30 weak, net 0 in 2024+).
+- 2026-12-16: the user approved arm B (exit 16:30): LIVE as magic 360643 on 40082929. Arm C (ridge) not deployed.
+
+# ROUND 3 PREREG (written 2026-12-16, BEFORE any round-3 result): the "same behaviour, uncorrelated assets" panel + book + 100K account
+User: find uncorrelated assets with the same (or any) repeated time-of-day behaviour, combine with our best techniques, and give the approximate gain on a 100K account with 10K max DD and 5K daily DD.
+
+| Id | What | Specification |
+|---|---|---|
+| E14 | Panel time-of-day scan | 25 OANDA instruments × NY anchors every 30 min (01:00..23:30). Signal = the 60 min before the anchor; trade = anchor → +30 min; position = −sign(signal) (REVERSAL). The cell can also come out as CONTINUATION (two-sided). Doji filter (body < 10%) as in the base. Null: stationary-bootstrap max-t over all cells and both signs, pre-2024 gross, 300 draws. Cost = the live 16:00 raw-account cost per instrument (approximation, flagged) |
+| E15a | Basket chosen on pre-2024 ONLY | Cells above the null's 95th percentile with pre-2024 net > 0; best cell per instrument; at most one cell per correlated cluster (pre-2024 daily-pnl corr > 0.3 → keep the higher t). Equal risk. **Its 2024+ net Sharpe is the fair test** |
+| E15b | Confirmed set (biased) | E15a cells whose 2024+ sign matches and 2024+ net > 0. Forward-test candidates only; its 2024+ Sharpe is biased by construction and is labelled so |
+| E16 | Combine with the live book | `scripts/sleeve_test.py` with REV_B (gold, exit 16:30, raw net and Goat net) and the E15a basket vs BOOK+NAS (`sleeves_daily.csv`, 2016–2026). Report correlation, combined Sharpe and matched-vol paired t |
+| E17 | 100K account, 10K max DD, 5K daily DD | For each portfolio (BOOK+NAS; +REV_B; +E15a; REV_B alone), choose the vol dial so the 95th percentile of 12-month max drawdown (block bootstrap, mean block 5, 5,000 paths) is ≤ 8% (2% buffer to the 10K limit). Report: expected yearly $ gain, median, 5th percentile of 12-month $, P(max DD > 10K in 12 months), P(any day < −5K), worst historical day and drawdown in $, win rate by trade/day/month, and the FP 2-step pass rate (fp2step5 = 10% max, 5% daily). Gold REV_B returns include the live 2-ATR safety stop simulated on M5 |

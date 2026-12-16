@@ -10194,3 +10194,18 @@ hours, capture repeated behaviour." Built `scripts/candle_clock.py` + `.claude/s
 - **Magnitude sizing:** worse (t −2.32).
 - **Other anchors** (03:00, 08:30, 09:30, 10:00, 11:00, 13:30, 15:00): only 13:30 (COMEX settle) is positive pre-2024 (t +4.19), and it is net ~0 in 2024+. **16:00 is unique.**
 - **Recommendation:** arm B (exit 16:30); arm C (CORE5 ridge) optional.
+
+**§3fu round 3 (panel, book, 100K; `scripts/rev15_panel.py`):**
+- **Panel scan:** 1,093 instrument × half-hour cells; null max-t 4.23. 46 significant, ALL reversal and none continuation, clustered at the US end of day (FX 15:00–18:30 NY, metals 16:00).
+- **Basket chosen pre-2024:** 6 uncorrelated legs, net SR +0.94 → −1.33 in 2024+. FX end-of-day reversals are sub-cost and decayed. Other-hour standouts: WTI@09:00 (2024+ +5.1bp, t +2.57) and SPX@09:30.
+- **Book combo:** BOOK+NAS+REV_B Sharpe 1.89 → 2.39 (paired t +2.83; last 3y 1.29 → 1.61). REV_B correlation to BOOK is −0.005.
+- **100K / 10K maxDD / 5K daily** (dial so that the 95th-pct 12-month DD ≤ 8K):
+
+| Portfolio | Expected 12-mo $ | 5th pct | FP2step pass |
+|---|---|---|---|
+| BOOK+NAS | +16.4K | +2.3K | 99% |
+| BOOK+NAS+REV_B | **+19.7K** | **+5.6K** | 89% |
+| REV_B alone | +8.5K | — | — (worst day −4.6K) |
+
+- Since 2024 the combo made +48.8K with an 8.5K max DD (vs +34.6K / 4.5K for BOOK+NAS).
+- **Switch server clock lags real time by ~135–155 s:** the executor now uses the host clock.
