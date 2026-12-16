@@ -1,0 +1,24 @@
+====================================================================================================
+E10 GOLD-SPECIFIC MOVE: fade z15 - beta*USD (beta expanding, no intercept), exit 16:30, vs EXIT-16:30 base
+  beta range -0.64..-0.43
+  fade gold-specific (resid) 16:30             2010-23: +1.46bp SR +3.04 netSR raw +1.89 goat +1.16 vs EXIT1630 t +0.65 || 2024+: +0.93bp SR +1.17 netSR raw +0.48 goat +0.04 vs EXIT1630 t -1.36
+====================================================================================================
+E11 RIDGE ABLATION / EXTENSION (target 16:00-16:30), vs RIDGE-FULL 16:30
+  FULL (reference) vs EXIT1630 base            2010-23: +1.68bp SR +3.53 netSR raw +2.38 goat +1.64 vs EXIT1630 t +2.39 || 2024+: +1.52bp SR +1.93 netSR raw +1.23 goat +0.79 vs EXIT1630 t +0.61
+  ridge CORE5                                  2010-23: +1.70bp SR +3.57 netSR raw +2.41 goat +1.68 vs RIDGE-FULL t +0.22 || 2024+: +1.57bp SR +1.99 netSR raw +1.29 goat +0.85 vs RIDGE-FULL t +0.22
+  ridge FULL+X (usd, xaueur, xag)              2010-23: +1.79bp SR +3.63 netSR raw +2.51 goat +1.80 vs RIDGE-FULL t +0.85 || 2024+: +1.45bp SR +1.83 netSR raw +1.13 goat +0.69 vs RIDGE-FULL t -0.36
+====================================================================================================
+E12 RIDGE MAGNITUDE SIZING: pred / sd(past preds), clip +-2, vs sign (same FULL ridge)
+  FULL: magnitude-sized                        2010-23: +1.70bp SR +2.95 netSR raw +1.99 goat +1.39 vs SIGN t -2.32 || 2024+: +1.73bp SR +1.89 netSR raw +1.29 goat +0.91 vs SIGN t -0.09
+  FULL+X (usd, xaueur, xag): magnitude-sized   2010-23: +1.69bp SR +2.84 netSR raw +1.91 goat +1.32 vs SIGN t -3.33 || 2024+: +1.72bp SR +1.98 netSR raw +1.35 goat +0.94 vs SIGN t +0.39
+====================================================================================================
+E13 OTHER ANCHORS on gold: fade the 60 min before the anchor, hold anchor -> +30 min (raw cost)
+          03:00: PRE n  4052 gross  +0.45bp net  -0.10 t  +1.72 hit 0.522 SR +0.41 netSR -0.09 || 2024+ n   670 gross  -0.62bp net  -1.17 t  -0.88 hit 0.493 SR -0.51 netSR -0.96
+          08:30: PRE n  4054 gross  +0.19bp net  -0.36 t  +0.42 hit 0.512 SR +0.10 netSR -0.18 || 2024+ n   651 gross  -1.70bp net  -2.25 t  -1.46 hit 0.485 SR -0.85 netSR -1.13
+          09:30: PRE n  4055 gross  +0.00bp net  -0.55 t  +0.00 hit 0.517 SR +0.00 netSR -0.29 || 2024+ n   649 gross  +0.07bp net  -0.48 t  +0.06 hit 0.505 SR +0.03 netSR -0.23
+          10:00: PRE n  4043 gross  -0.59bp net  -1.14 t  -1.35 hit 0.516 SR -0.32 netSR -0.61 || 2024+ n   668 gross  -2.20bp net  -2.75 t  -1.61 hit 0.460 SR -0.94 netSR -1.17
+          11:00: PRE n  4055 gross  -0.66bp net  -1.21 t  -1.92 hit 0.517 SR -0.45 netSR -0.83 || 2024+ n   665 gross  +1.41bp net  +0.86 t  +1.38 hit 0.519 SR +0.80 netSR +0.49
+          13:30: PRE n  3954 gross  +0.98bp net  +0.43 t  +4.19 hit 0.558 SR +1.00 netSR +0.44 || 2024+ n   651 gross  +0.56bp net  +0.01 t  +0.78 hit 0.542 SR +0.46 netSR +0.00
+          15:00: PRE n  3877 gross  -0.16bp net  -0.71 t  -0.70 hit 0.522 SR -0.17 netSR -0.74 || 2024+ n   641 gross  -0.85bp net  -1.40 t  -1.22 hit 0.466 SR -0.73 netSR -1.20
+  16:00 (known): PRE n  3867 gross  +1.68bp net  +1.13 t +11.75 hit 0.601 SR +2.81 netSR +1.89 || 2024+ n   640 gross  +1.37bp net  +0.82 t  +2.66 hit 0.552 SR +1.58 netSR +0.94
+  family over the 7 new anchors (pre-2024 gross, one-sided reversal): best t 4.19, null95 2.37, p 0.000

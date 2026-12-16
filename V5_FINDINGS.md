@@ -10153,3 +10153,44 @@ hours, capture repeated behaviour." Built `scripts/candle_clock.py` + `.claude/s
 - **Verdict: REAL, DECAYED, SUB-COST at Goat.** It is a lead only on a raw-spread account. Not deployed.
 
 **Lesson.** The order-of-events target needs a distance-matched baseline, or the alphabet "discovers" its own geometry 217 times.
+
+## §3fu NY-15:00 reversal, research round 1: variants, cross-asset, ML, cross-pair (2026-12-16; full doc `docs/REVERSAL15.md`)
+
+- **Setup:** pre-registered in `data/v5_runs/reversal15/PREREG.md`. Lab: `scripts/rev15_lab.py`. Report: `data/v5_runs/reversal15/lab_report_all.txt`.
+- **Data rules:** selection on 2006-23 only; 2024+ printed for every cell (burned once by §3ft).
+- **Forward test:** arm A (base, exit 16:50) is LIVE on Switch raw 40082929, magic 360642.
+
+**Mechanism**
+- **Anchored to the NY clock:** a UTC-anchored placebo in winter gives +0.35bp, t 0.7.
+- **Scales with the 15:00 move:** quintiles Q1 +0.98 → Q5 +3.77bp.
+- **Front-loaded:** 2024+ t is +3.14 at a 16:15 exit, +2.66 at 16:30, +1.14 at 16:50. A 16:05 entry loses most of it.
+
+**Scope and costs**
+- **Metals only:** XAUEUR, XAUUSD and XAGUSD have pre-2024 t of 10.7 / 10.3 / 7.8. FX shows it weakly (~0.4bp); equity indices are slightly continuation.
+- **A breadth basket dies to costs:** 11 legs, net SR −2.9 pre-2024 / −4.4 in 2024+.
+
+**Cross-pair (E8)**
+- Lead-lag survivors are metals → metals: XAUEUR 15h → XAUUSD 16h, 2024+ z −5.0. METALS factor → gold, 2024+ z −4.9.
+- Gold moves NOT confirmed by the USD reverse +2.04bp in 2024+, vs −0.11 when confirmed. The tradeable part is the gold-specific flow.
+
+**ML (E7)**
+- Gold-only ridge walk-forward beats the base: paired t +2.69 pre-2024, +1.23 in 2024+.
+- HistGB is a 2024+ tie. Pooled-panel models are worse.
+
+**Decision-rule qualifiers (E9, vs base)**
+
+| Variant | Paired t pre-2024 / 2024+ | 2024+ net SR raw / Goat |
+|---|---|---|
+| Exit 16:30 | +3.06 / +2.50 | 0.94 / 0.54 |
+| Ridge WF + 16:30 | +4.39 / +2.09 | 1.39 / 0.94 |
+
+- Near misses: USD-unconfirmed (2024+ net SR 1.35) and big-bar |z| > 1 (+5.7bp per trade in 2024+). Both fail the pre-2024 paired bar.
+- Proposed arms B and C await the user's yes. Round-2 roadmap in the doc.
+
+**§3fu round 2 (E10–E13, same day, pre-registered):**
+- **Gold-specific residual fade:** fails (2024+ t −1.36 vs exit-16:30).
+- **Ridge vs the exit-16:30 base:** only t +2.39 pre-2024 / +0.61 in 2024+. The round-1 ridge gain was mostly the exit. A CORE5 ridge (z15, z1545, z13, z14, clz) equals the full 12-feature model.
+- **Adding USD/XAUEUR/silver inputs:** no gain (t +0.85 / −0.36). The cross-pair signal is redundant with gold's own bars.
+- **Magnitude sizing:** worse (t −2.32).
+- **Other anchors** (03:00, 08:30, 09:30, 10:00, 11:00, 13:30, 15:00): only 13:30 (COMEX settle) is positive pre-2024 (t +4.19), and it is net ~0 in 2024+. **16:00 is unique.**
+- **Recommendation:** arm B (exit 16:30); arm C (CORE5 ridge) optional.
