@@ -180,6 +180,48 @@ Scripts: `scripts/rev15_panel.py`. Outputs: `round3_report.txt`, `round3_account
   - **Its value is as an uncorrelated third sleeve.** It lifts the live book's Sharpe from 1.89 to 2.39 (t +2.83) and the expected 100K gain from ~$16.4K to ~$19.7K a year, with a better 5th percentile (+$5.6K vs +$2.3K).
   - Deploying it at that size waits for the forward test.
 
+## 5d. Round 4 (2026-12-16): oil at the 09:00 NYMEX open and the indices at the 09:30 cash open
+Script: `scripts/rev15_open_fades.py`. Outputs: `round4_report.txt`, `round4_cells.csv`, `round4_account.txt`. Pre-registered (PREREG round 4).
+
+**Timing checks before any test**
+- **OANDA M5 timestamps:** bar-start, NY clock. The 08:30 US release spikes in the 08:30 bar on every instrument; the cash open spikes at 09:30 (SPX 10.7bp, NAS 17.9bp mean |ret|). **WTI's most volatile 5 minutes of the day is 09:00** (25bp, the NYMEX regular open).
+- **Broker stamps:** NY+7 within 0.5 s of the NTP host on all 6 bridges.
+- **Live prices:** Switch BTC matches Binance at zero lag (correlation 0.82 at lag 0 vs ≤ 0.43 at any other lag).
+- **The 135–153 s "lag" seen once (15:16 UTC) was a STALE TERMINAL, not a clock offset.** `scripts/feed_lag_probe.py` now logs tick age per bridge every minute, and the reversal executor refuses entries while the newest tick is > 10 s old.
+- **Real Switch raw spreads** (median, Apr–Dec 2026): WTI 2.25bp, Brent 2.8–3.1bp, US500 0.54bp, USTEC 0.25bp, US30 0.37bp. They are flat through the opens.
+
+**Results: 40 cells, family null 95% max-t 2.80, p 0.000**
+- **OIL PASSES all four bars** (pre-2024 above the null; 2019–23 same sign; 2024+ t ≥ 1.65 and net > 0; Switch 2026 net ≥ 0):
+
+| Cell | Pre-2024 t | 2024+ gross / t | Net 2024+ (real 2.25bp) | Switch 2026 net |
+|---|---|---|---|---|
+| **WTI: fade 08:00–09:00, hold 09:00–09:30** | +4.54 | +5.12bp / +2.57 | **+2.87bp** | **+6.78bp** |
+| WTI: fade 08:30–09:00, hold 09:00–09:30 | +4.12 | +6.02 / +3.02 | +3.77 | +7.36 |
+| WTI: fade 08:30–09:00, hold 09:00–10:25 | +3.04 | +7.10 / +2.03 | +4.85 | +10.17 |
+| Brent: fade 08:00–09:00, hold 09:00–09:30 (cross-check) | +3.82 | +4.18 / +2.34 | +1.09 | +6.25 |
+
+- **Oil mechanism:**
+  - Anchored to the NY clock: summer +3.5bp, winter +3.9bp. A UTC placebo still gives +2.1bp, so part of it is a general morning fade.
+  - Scales with the size of the move (Q1 +1.35 → Q5 +6.15bp).
+  - Strong Mon–Wed; Thu–Fri weak.
+  - Positive in 20 of 24 years.
+  - **The entry must be at 09:00:** entering at 09:05 cuts the 2024+ edge from +5.1 to +3.1bp.
+- **EQUITY OPEN FADE FAILS:** SPX/NAS/RUT were strong 2003–2018 (t 4–5) and dead since 2019 (2024+ t −0.5 to +0.6). Its correlation with the NAS ORB is +0.005, but it is irrelevant.
+
+**Oil in the book and on a 100K account (10K max DD, 5K daily)**
+
+| Portfolio | Sharpe 2016–26 | Since 2024 | Expected 12-mo $ | 5th pct | Hist max DD | Winning months |
+|---|---|---|---|---|---|---|
+| BOOK+NAS | 1.89 | 1.29 | +16,420 | +2,343 | 7,889 | 68% |
+| BOOK+NAS+REV_B | **2.39** | 1.61 | **+19,744** | **+5,647** | 8,519 | 72% |
+| BOOK+NAS+REV_B+OIL | 2.22 | **1.78** | +18,273 | +4,616 | **7,665** | **73%** |
+| OIL alone | 0.35 | 0.84 | +1,660 | −5,425 | 12,095 | 51% |
+
+**Verdict on oil:**
+- **Real and timing-anchored, but THIN after costs.** Over 2016–2026 it adds volatility without enough net return: the full-period Sharpe falls when it is added. Since 2024 it helps (1.61 → 1.78) and cuts the drawdown (8.5K → 7.2K).
+- Its tail is ugly: worst trade −310bp (2020), so it needs a stop.
+- **Status: a forward-test candidate at small size, not a book sleeve yet.** It needs the stop and the live 09:00 fill quality measured first.
+
 ## 6. Live forward test
 | Arm | Account | Magic | Rule | Since |
 |---|---|---|---|---|
@@ -192,7 +234,7 @@ Scripts: `scripts/rev15_panel.py`. Outputs: `round3_report.txt`, `round3_account
 - **Kill/keep:** after 60 trades (about 3 months), compare mean net bp with the 2024+ expectation (+0.15bp at 16:50, raw cost). The per-trade sd is about 11bp, so 60 trades only separate +1.4bp from 0 at t ≈ 1. Expect to need 150+ trades for a verdict on the base arm.
 - **A vs B:** both arms take the same entry on the same fills, so their paired difference isolates the exit. The 2024+ expectation is B − A ≈ +0.7bp per trade.
 - **Latency:** a run takes 20–45 s on the shared bridge, so fills land around 16:00:30–16:01. E2 shows a 16:05 entry loses most of the edge; watch entry slippage.
-- **Server clock lag (found 2026-12-16):** the Switch server clock runs about **135–155 s behind real time** (the VPS is NTP-synced). The executor therefore uses the HOST clock (America/New_York) for its windows and builds the 15:00 signal from M1 bars up to the live price. Before this fix, entries would have fired at about 16:02:15 real time.
+- **Clock and feed (2026-12-16):** broker stamps are NY+7 within 0.5 s of the NTP host. The one 135–153 s lag was a STALE TERMINAL. The executor uses the host clock for its windows, builds the 15:00 signal from M1 bars up to the live bid, and refuses an entry while the newest tick is > 10 s old (`--max-stale-s`). The feed probe (`feed-lag-probe.timer`, `data/v5_runs/feed_lag.csv`) measures how often terminals go stale.
 - **EAT timetable (UTC+3, no DST):** the 15:00 NY signal hour is 23:00–00:00 EAT in winter (Nov–Mar) and 22:00–23:00 in summer. Entry 16:00 NY = **00:00 EAT** (winter) / 23:00 (summer). Exit B 16:30 = 00:30 / 23:30. Exit A 16:50 = 00:50 / 23:50.
 - **Disarm:** `systemctl --user disable --now reversal15-switch4.timer` (A), `... reversal15-switch4b.timer` (B).
 

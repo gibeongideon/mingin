@@ -1,0 +1,6 @@
+[Unit]
+Description=feed freshness probe (tick age per bridge)
+[Service]
+Type=oneshot
+WorkingDirectory=/home/trader/MT5
+ExecStart=/home/trader/miniconda3/envs/envmt5/bin/python scripts/feed_lag_probe.py

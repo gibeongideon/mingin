@@ -1,0 +1,10 @@
+  BOOK+NAS (live)                    SR +1.89 | dial  8.0% vol | 12-month $: mean  +16,420 median  +15,890 5th pct   +2,343 | P(maxDD>10K)  1.2% P(day<-5K) 0.00% | hist worst day  -2,493 maxDD   7,889 | win days 46% months 68% | FP2step pass 99% in 9.7 mo
+     history $ by year: 2016:+12,405  2017:+34,772  2018:+18,264  2019:+12,027  2020:+23,803  2021:+23,431  2022:-1,669  2023:+29,929  2024:+21,375  2025:+9,852  2026:+956
+  BOOK+NAS+REV_B                     SR +2.39 | dial  7.5% vol | 12-month $: mean  +19,744 median  +19,381 5th pct   +5,647 | P(maxDD>10K)  0.8% P(day<-5K) 0.00% | hist worst day  -3,728 maxDD   8,519 | win days 52% months 72% | FP2step pass 89% in 7.9 mo
+     history $ by year: 2016:+18,732  2017:+22,977  2018:+19,734  2019:+13,450  2020:+42,919  2021:+29,002  2022:+2,201  2023:+30,994  2024:+18,097  2025:+10,472  2026:+14,090
+  OIL alone                          SR +0.35 | dial  4.5% vol | 12-month $: mean   +1,660 median   +1,612 5th pct   -5,425 | P(maxDD>10K)  1.1% P(day<-5K) 0.00% | hist worst day  -1,678 maxDD  12,095 | win days 50% months 51% | FP2step pass 20% in 24.9 mo
+     history $ by year: 2016:-2,959  2017:+281  2018:-777  2019:-2,622  2020:-19  2021:+4,150  2022:+5,983  2023:+3,141  2024:-624  2025:+1,292  2026:+9,728
+  BOOK+NAS+OIL                       SR +1.72 | dial  7.0% vol | 12-month $: mean  +12,962 median  +12,601 5th pct   +1,045 | P(maxDD>10K)  0.9% P(day<-5K) 0.00% | hist worst day  -1,841 maxDD   8,341 | win days 50% months 71% | FP2step pass 98% in 11.7 mo
+     history $ by year: 2016:+5,915  2017:+23,901  2018:+11,891  2019:+5,942  2020:+16,415  2021:+20,309  2022:+4,041  2023:+23,789  2024:+14,196  2025:+8,126  2026:+9,199
+  BOOK+NAS+REV_B+OIL                 SR +2.22 | dial  7.5% vol | 12-month $: mean  +18,273 median  +17,920 5th pct   +4,616 | P(maxDD>10K)  0.9% P(day<-5K) 0.00% | hist worst day  -3,524 maxDD   7,665 | win days 53% months 73% | FP2step pass 90% in 8.4 mo
+     history $ by year: 2016:+13,138  2017:+19,706  2018:+15,973  2019:+9,082  2020:+35,907  2021:+28,605  2022:+6,864  2023:+29,337  2024:+14,819  2025:+10,089  2026:+20,798

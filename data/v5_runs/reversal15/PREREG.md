@@ -67,3 +67,27 @@ User: find uncorrelated assets with the same (or any) repeated time-of-day behav
 | E15b | Confirmed set (biased) | E15a cells whose 2024+ sign matches and 2024+ net > 0. Forward-test candidates only; its 2024+ Sharpe is biased by construction and is labelled so |
 | E16 | Combine with the live book | `scripts/sleeve_test.py` with REV_B (gold, exit 16:30, raw net and Goat net) and the E15a basket vs BOOK+NAS (`sleeves_daily.csv`, 2016–2026). Report correlation, combined Sharpe and matched-vol paired t |
 | E17 | 100K account, 10K max DD, 5K daily DD | For each portfolio (BOOK+NAS; +REV_B; +E15a; REV_B alone), choose the vol dial so the 95th percentile of 12-month max drawdown (block bootstrap, mean block 5, 5,000 paths) is ≤ 8% (2% buffer to the 10K limit). Report: expected yearly $ gain, median, 5th percentile of 12-month $, P(max DD > 10K in 12 months), P(any day < −5K), worst historical day and drawdown in $, win rate by trade/day/month, and the FP 2-step pass rate (fp2step5 = 10% max, 5% daily). Gold REV_B returns include the live 2-ATR safety stop simulated on M5 |
+
+# ROUND 4 PREREG (written 2026-12-16 ~16:45 UTC, BEFORE any round-4 result): oil at the 09:00 NYMEX open, equity indices at the 09:30 cash open
+**Timing verified first:**
+- OANDA M5 bars are bar-start stamps on the NY clock: the 08:30 release spikes in the 08:30 bar on gold, SPX, NAS and WTI; the cash open spikes in the 09:30 bar; WTI's top M5 slot is 09:00 (NYMEX regular open).
+- Broker stamps = NY+7 within 0.5 s of the NTP host (when the terminal is fresh).
+
+| Id | Cells | Specification |
+|---|---|---|
+| O | WTI and Brent (cross-check) × signal {08:00-09:00, 08:30-09:00} × hold {09:00-09:15, 09:00-09:30, 09:00-10:00, 09:00-10:25} = 16 | fade the signal window from the 09:00 open; doji filter as base |
+| S | SPX500, NAS100, US30, US2000 × signal {08:30-09:30, 09:00-09:30} × hold {09:30-09:45, 09:30-10:00, 09:30-10:30} = 24 | fade from the 09:30 open |
+
+- **Family:** stationary-bootstrap max-t over all 40 cells, one-sided reversal, pre-2024 gross, 1,000 draws.
+- **Cost:** the REAL Switch raw-account spread, median of the entry and exit M5 slots (Apr–Dec 2026), cost = (s_in + s_out) / 2 on mid prices.
+- **Pass, all required:**
+  1. pre-2024 t above the family's 95th percentile;
+  2. 2019-23 same sign;
+  3. 2024+ same sign with t ≥ 1.65 and net > 0 at real cost;
+  4. Switch M5 2026 (second feed, real spread) net ≥ 0.
+- **Mechanism checks (descriptive, no selection):**
+  - NY-anchored vs UTC placebo (in winter, the same UTC hour = NY 08:00 for oil, 08:30 for equities);
+  - size quintiles of the signal move;
+  - for oil, Wednesdays (EIA day) vs other days;
+  - correlation with the live NAS ORB (equities).
+- **Survivors** go to the book combination and the 100K account sim (same method as E17).

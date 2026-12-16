@@ -46,6 +46,7 @@ def main() -> int:
     ap.add_argument("--entry-min", type=int, default=10, help="entry allowed NY 16:00..16:00+N min")
     ap.add_argument("--exit-hm", default="16:50")
     ap.add_argument("--tag", default="switch4")
+    ap.add_argument("--max-stale-s", type=float, default=10.0, help="refuse an ENTRY while the newest tick is older than this")
     ap.add_argument("--execute", action="store_true")
     ap.add_argument("--as-of-ny", help="DRY-RUN ONLY: pretend NY time is 'YYYY-MM-DD HH:MM' (tests the entry logic)")
     a = ap.parse_args()
@@ -67,12 +68,15 @@ def main() -> int:
         print("initialize failed", m.last_error()); return 1
     m.symbol_select(a.symbol, True)
     si, tk, ai = m.symbol_info(a.symbol), m.symbol_info_tick(a.symbol), m.account_info()
-    server = datetime.fromtimestamp(int(tk.time), tz=timezone.utc).replace(tzinfo=None)
-    # CLOCK (2026-12-16): the Switch server clock runs ~135 s BEHIND real time (the VPS host is NTP-synced),
-    # and the research timestamps are real time. So windows use the HOST clock in America/New_York; the
-    # server clock is only used to label bars.
+    # CLOCK + FRESHNESS (2026-12-16). Broker stamps are UTC+2 in winter / UTC+3 in summer (= NY+7) and were
+    # measured within 0.5 s of the NTP host on every bridge. But a busy terminal can show STALE quotes:
+    # on 2026-12-16 15:16 UTC the newest gold tick was 135-153 s old. Windows therefore use the HOST clock
+    # (America/New_York) and an entry is refused while the newest tick is older than --max-stale-s.
+    host_utc = datetime.now(timezone.utc).timestamp()
+    raw = int(tk.time_msc) / 1000 - host_utc
+    stale_s = -(raw - round(raw / 3600) * 3600)          # whole-hour broker offset removed; + = tick is old
     ny = datetime.now(ZoneInfo("America/New_York")).replace(tzinfo=None)
-    lag_s = (ny - (server - timedelta(hours=SERVER_MINUS_NY))).total_seconds()
+    lag_s = stale_s
     if a.as_of_ny:
         ny = datetime.strptime(a.as_of_ny, "%Y-%m-%d %H:%M")
     bid, ask = float(tk.bid), float(tk.ask)
@@ -80,7 +84,7 @@ def main() -> int:
     today = ny.date().isoformat()
     pos = [p for p in (m.positions_get(symbol=a.symbol) or []) if int(p.magic) == a.magic]
     print(f"{datetime.now(timezone.utc):%FT%TZ} NY {ny:%Y-%m-%d %H:%M:%S} acct {ai.login} eq {ai.equity:,.2f} "
-          f"spread {spr_bp:.2f}bp open {len(pos)} last_day {st.get('last_day')} server-lag {lag_s:+.0f}s")
+          f"spread {spr_bp:.2f}bp open {len(pos)} last_day {st.get('last_day')} tick-age {stale_s:+.1f}s")
 
     def deal(kind, lots, sl=0.0, position=None, comment="rev15"):
         req = dict(action=m.TRADE_ACTION_DEAL, symbol=a.symbol, volume=float(lots),
@@ -131,6 +135,8 @@ def main() -> int:
         print("  outside entry window"); return 0
     if st.get("last_day") == today:
         print("  already traded/decided today"); return 0
+    if stale_s > a.max_stale_s and not a.as_of_ny:
+        print(f"  STALE FEED: newest tick is {stale_s:.0f}s old -> no entry this run (retry next minute)"); return 0
     h = pd.DataFrame(m.copy_rates_from_pos(a.symbol, m.TIMEFRAME_H1, 0, 60))
     atr = float((h.high - h.low).iloc[-21:-1].mean())
     # SIGNAL: the 15:00-16:00 NY move from M1 bars (server-labelled) up to the price NOW, so the server's lag

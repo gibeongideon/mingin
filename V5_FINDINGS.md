@@ -10209,3 +10209,9 @@ hours, capture repeated behaviour." Built `scripts/candle_clock.py` + `.claude/s
 
 - Since 2024 the combo made +48.8K with an 8.5K max DD (vs +34.6K / 4.5K for BOOK+NAS).
 - **Switch server clock lags real time by ~135–155 s:** the executor now uses the host clock.
+
+**§3fu round 4 (opens; `scripts/rev15_open_fades.py`):**
+- **Timing:** OANDA M5 is verified bar-start on the NY clock. Broker stamps are NY+7 to 0.5 s; live prices match Binance at lag 0. The 135-153 s gap seen once was a stale terminal, so a feed probe and a stale-feed entry guard were added.
+- **WTI:** fading 08:00–09:00 from the 09:00 NYMEX open, held 30 min, PASSES (pre t +4.54 vs null 2.80; 2024+ +5.1bp t +2.57; net +2.9bp at the real 2.25bp spread; Switch 2026 +6.8bp net). Brent confirms.
+- **Index open fade:** dead since 2019.
+- **In the book:** oil lowers the 2016-26 Sharpe (2.39 → 2.22 with REV_B) but raises it since 2024 (1.61 → 1.78) and lowers the max DD. Worst trade −310bp, so it needs a stop. Status: forward-test candidate, not a sleeve.

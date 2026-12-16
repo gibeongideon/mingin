@@ -1,0 +1,7 @@
+[Unit]
+Description=feed freshness probe every minute
+[Timer]
+OnCalendar=*-*-* *:*:40
+AccuracySec=1s
+[Install]
+WantedBy=timers.target
