@@ -91,3 +91,51 @@ User: find uncorrelated assets with the same (or any) repeated time-of-day behav
   - for oil, Wednesdays (EIA day) vs other days;
   - correlation with the live NAS ORB (equities).
 - **Survivors** go to the book combination and the 100K account sim (same method as E17).
+
+# ROUND 5 PREREG (written 2026-12-16 ~19:40 UTC, BEFORE any round-5 result): big-move FX reversals (F) and session fades (S)
+**Goal (user, 2026-12-16):** the best survivors eventually run together on ONE account as a portfolio for external (prop) funding. So every survivor is also priced at the CLASSIC (prop-like, commission-free, wider spread) account and judged by what it adds to BOOK+NAS+REV_B.
+
+**Data:** OANDA M5 2006–2026 on the NY clock (as rounds 1–4). Second feed and costs: Switch M5 Apr–Dec 2026 from the RAW account (bridge 18823) and the CLASSIC account (bridge 18822), median spread per NY M5 slot.
+**Cost per cell** = (spread at the entry slot + spread at the exit slot) / 2 + round-trip commission (raw: measured from the account's own deal history per lot, converted to bp; classic: 0). Instruments without a Switch symbol fall back to the round-3 COST table and are flagged.
+**Run:** on the VPS as separate memory-capped jobs (user request), outputs in `data/v5_runs/reversal15/round5_*`.
+
+## F: big-move filter on the round-3 FX reversal cells
+- **Cells:** every round-3 E14 cell with `sig=True` on an FX pair (EURUSD GBPUSD USDJPY AUDUSD USDCAD USDCHF NZDUSD EURJPY GBPJPY EURGBP AUDJPY) × filter {all, |z| top 50%, top 25%, top 10%}. z = signal-window return / the prior 20-day mean signal-window range (as `rev15_lab.table`). Quantile thresholds fixed on pre-2024 data per cell.
+- **Hypothesis:** cost is fixed per trade, so trading only big signal moves raises gross bp per trade above cost.
+- **Family null:** stationary-bootstrap max-t over all F cells, pre-2024 gross, 1,000 draws.
+- **Pass, all required:**
+  1. pre-2024 gross t above the family's 95th percentile;
+  2. 2019–23 same sign;
+  3. **random-filter control:** pre-2024 gross bp per trade above the 95th percentile of same-count random subsets of the unfiltered cell's trades;
+  4. 2024+ net > 0 at RAW real cost with t ≥ 1.65;
+  5. Switch 2026 own-feed net ≥ 0 (raw).
+- **Prop-ready flag** (reported, not part of the pass): 2024+ net > 0 at CLASSIC cost.
+- **Basket F:** the best passing filter per cell, one cell per correlated cluster (pre-2024 daily corr > 0.3 → keep the higher pre-2024 t), equal risk.
+
+## S: session fades (fade the session's move at the next session's open)
+| Id | Signal (NY clock; −1 = previous calendar day) | Trade |
+|---|---|---|
+| S1 Asia→London | 19:00(−1)–03:00 | 03:00–03:30, 03:00–04:00 |
+| S2 London→NY | 03:00–08:00 | 08:00–08:30, 08:00–09:00 |
+| S3 London→cash open | 03:00–09:30 | 09:30–10:00 |
+| S4 Day→close | 09:30–15:00 | 15:00–15:30, 15:00–16:00 |
+| S5 Full day→after close | 08:00–16:00 | 16:00–16:30 |
+| S6 Month-end fix | 10:00–11:00, LAST business day of the month only | 11:00–11:30 |
+- **Instruments:** S1–S5 all 25 panel instruments (9 × 25 = 225 cells). S6 on the 11 FX pairs + XAUUSD + XAUEUR (13 cells), with the all-days version printed beside it for comparison (not a cell).
+- **Two-sided:** position = −sign(signal), doji filter as the base; a cell can also come out as CONTINUATION (negative t).
+- **Null:** stationary-bootstrap max-|t| over S1–S5 (225 cells, both signs), pre-2024 gross, 1,000 draws. S6 gets its own null over its 13 cells.
+- **Pass:** same as round 4:
+  1. pre-2024 |t| above the null's 95th percentile;
+  2. 2019–23 same sign;
+  3. 2024+ same sign with t ≥ 1.65 and net > 0 at raw real cost;
+  4. Switch 2026 net ≥ 0 where the symbol exists.
+  - Prop-ready flag at classic cost.
+- **Descriptive only:** Friday vs other days and month-end vs other days for the top-5 pre-2024 S cells; winter UTC placebo (shift 1 h) for every passing cell.
+
+## Portfolio step (F and S survivors)
+Daily net series (raw and classic) joined to `round3_daily.csv` (BOOK, NAS, REV_B):
+- correlation;
+- equal-risk combined Sharpe vs BOOK+NAS+REV_B, with matched-vol paired t (`paired_t`);
+- the E17 100K account simulation (10K max DD, 5K daily) for the best combination.
+
+A survivor that does not raise BOOK+NAS+REV_B (paired t ≥ 1.65) is a stand-alone curiosity, not a portfolio candidate.
