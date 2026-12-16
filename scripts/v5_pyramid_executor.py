@@ -50,6 +50,10 @@ def main() -> int:
     ap.add_argument("--signal-from-other-account", action="store_true",
                     help="follow a ZigZag state file written on ANOTHER account (same gold signal, H1 bars)")
     ap.add_argument("--lock", default="/tmp/pyramid-switch.lock")
+    ap.add_argument("--enter-now", action="store_true", help="no signal: open a new pyramid whenever flat")
+    ap.add_argument("--target-pct", type=float, default=0.0, help="flatten + halt at this %% over initial balance")
+    ap.add_argument("--daily-stop-pct", type=float, default=0.0, help="flatten + halt for the day at this %% loss vs day-start equity")
+    ap.add_argument("--initial-balance", type=float, default=0.0)
     a = ap.parse_args()
 
     lock = open(a.lock, "w")
@@ -60,13 +64,15 @@ def main() -> int:
 
     sp = ROOT / a.state
     st = json.loads(sp.read_text()) if sp.exists() else {}
-    zz = json.loads((ROOT / a.zz_state).read_text())
+    zz = ({"fires": True, "last_bar": None, "computed_utc": datetime.now(timezone.utc).isoformat(), "prob": float("nan")}
+          if a.enter_now else json.loads((ROOT / a.zz_state).read_text()))
     now = datetime.now(timezone.utc)
 
     from mt5linux import MetaTrader5  # noqa: PLC0415
     m = MetaTrader5(host="localhost", port=a.port)
     if not m.initialize():
         print("initialize failed", m.last_error()); return 1
+    m.symbol_select(a.symbol, True)
     ai, si, tk = m.account_info(), m.symbol_info(a.symbol), m.symbol_info_tick(a.symbol)
     if ai is None or si is None or tk is None or float(tk.bid) <= 0:
         print("no account/symbol/tick (market closed?)"); return 0
@@ -74,12 +80,31 @@ def main() -> int:
         print(f"ZigZag state is for {zz.get('login')}, bridge is {ai.login} -> refuse"); return 1
     r = m.copy_rates_from_pos(a.symbol, m.TIMEFRAME_H1, 0, 300)
     g = pd.DataFrame(r)
+    lag_h = (float(tk.time) - float(g.time.iloc[-1])) / 3600 if len(g) else 1e9
+    if lag_h > 3:
+        print(f"STALE H1 history: last bar {lag_h:.1f} h behind the tick -> skip"); return 0
     A_now = float(atr(g.rename(columns=str)).iloc[-2])          # last CLOSED H1 bar
     bid, ask, dg = float(tk.bid), float(tk.ask), int(si.digits)
     contract = float(si.trade_contract_size)
     pos = [p for p in (m.positions_get(symbol=a.symbol) or []) if int(p.magic) == a.magic]
     print(f"{now:%F %T}Z {a.symbol} bid {bid} ATR(H1) {A_now:.2f} | ZZ P {zz.get('prob', float('nan')):.2f} "
           f"fires {zz.get('fires')} bar {zz.get('last_bar')} | open legs {len(pos)}")
+
+    # ---- prop guards (target lock, daily stop). Server day = NY+7; day anchor kept in state.
+    eq_now = float(ai.equity)
+    day = (now - pd.Timedelta(hours=5) + pd.Timedelta(hours=7)).strftime("%F")
+    if st.get("day") != day:
+        st["day"], st["day_start_eq"], st["day_halt"] = day, eq_now, False
+    halt_reason = None
+    if st.get("target_hit"):
+        halt_reason = "TARGET already hit: halted"
+    elif a.target_pct and a.initial_balance and eq_now >= a.initial_balance * (1 + a.target_pct / 100):
+        st["target_hit"] = True; halt_reason = f"TARGET +{a.target_pct}% reached (equity {eq_now:,.2f})"
+    elif st.get("day_halt"):
+        halt_reason = "daily stop already hit today"
+    elif a.daily_stop_pct and eq_now <= float(st["day_start_eq"]) * (1 - a.daily_stop_pct / 100):
+        st["day_halt"] = True; halt_reason = f"DAILY STOP -{a.daily_stop_pct}% (equity {eq_now:,.2f} vs {st['day_start_eq']:,.2f})"
+    print(f"  equity {eq_now:,.2f} day-start {float(st['day_start_eq']):,.2f}" + (f" | {halt_reason}" if halt_reason else ""))
 
     def deal(kind, lots, sl=0.0, position=None, comment="pyr"):
         req = dict(action=m.TRADE_ACTION_DEAL, symbol=a.symbol, volume=float(lots),
@@ -99,13 +124,19 @@ def main() -> int:
         if a.execute:
             sp.write_text(json.dumps(st, indent=1, default=str))
 
+    if halt_reason:
+        for p in pos:
+            deal("sell", float(p.volume), position=p.ticket, comment="pyr-guard")
+        st["open"] = False
+        save(); return 0
+
     if not pos:
         if st.get("open"):
             print(f"  pyramid closed (stop/trail) after {st.get('adds', 0)} adds")
             st["open"] = False
         bar = str(zz.get("last_bar"))
         fresh = (now - datetime.fromisoformat(zz["computed_utc"])).total_seconds() < 3 * 3600
-        if zz.get("fires") and fresh and bar != st.get("last_fired_bar"):
+        if zz.get("fires") and fresh and (a.enter_now or bar != st.get("last_fired_bar")):
             st["last_fired_bar"] = bar
             risk = TRAIL * A_now
             lots = a.risk * float(ai.equity) / (risk * contract)
