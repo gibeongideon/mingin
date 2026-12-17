@@ -1,0 +1,11 @@
+BASELINE: A+NAS+REV_B with carry Sharpe +2.211 (§3fx 2.21), 2024+ +1.447 (1.45); nocarry book vs live BOOK corr 1.0000
+  BASELINE A+NAS+REV_B (carry)       SR +2.21 | dial  7.0% vol | 12-month $: mean  +16,770 median  +16,217 5th pct   +4,081 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,114 | win days 51% months 71% | FP2step pass 88% in 9.0 mo
+     history $ by year: 2016:+15,452  2017:+18,630  2018:+16,828  2019:+10,287  2020:+37,374  2021:+25,383  2022:+1,188  2023:+26,170  2024:+14,178  2025:+7,360  2026:+9,161
+==============================================================================================================
+T3b GLD HOLDINGS FLOW: XAU leg x1.25 when 20d change in GLD tonnes > 0 else x0.75 (lag 2 days)
+  signal on 54% of days
+  XAU leg x GLD flow                           Sharpe +2.228 (base +2.211) | 2024+ +1.448 (base +1.447) | paired t +0.75
+  XAU leg x GLD flow                 SR +2.23 | dial  7.0% vol | 12-month $: mean  +16,905 median  +16,388 5th pct   +4,281 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,640 maxDD   7,900 | win days 52% months 72% | FP2step pass 88% in 9.0 mo
+     history $ by year: 2016:+15,966  2017:+18,164  2018:+16,879  2019:+10,744  2020:+38,127  2021:+25,668  2022:+1,290  2023:+26,017  2024:+13,890  2025:+7,196  2026:+9,622
+  2016-2020: Sharpe +2.581 vs base +2.565, paired t +0.50
+  2021-2026: Sharpe +1.922 vs base +1.908, paired t +0.44

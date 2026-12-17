@@ -1,0 +1,18 @@
+BASELINE: A+NAS+REV_B with carry Sharpe +2.211 (§3fx 2.21), 2024+ +1.447 (1.45); nocarry book vs live BOOK corr 1.0000
+  BASELINE A+NAS+REV_B (carry)       SR +2.21 | dial  7.0% vol | 12-month $: mean  +16,770 median  +16,217 5th pct   +4,081 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,114 | win days 51% months 71% | FP2step pass 88% in 9.0 mo
+     history $ by year: 2016:+15,452  2017:+18,630  2018:+16,828  2019:+10,287  2020:+37,374  2021:+25,383  2022:+1,188  2023:+26,170  2024:+14,178  2025:+7,360  2026:+9,161
+==============================================================================================================
+T1a GOLD ROLLOVER DODGE: flat 16:55 NY -> re-enter after the 18:00 reopen on chosen nights
+  Wed only (re-enter 18:05 open)               Sharpe +2.229 (base +2.211) | 2024+ +1.452 (base +1.447) | paired t +3.70
+  Wed only (re-enter 18:05 open)     SR +2.23 | dial  7.0% vol | 12-month $: mean  +16,913 median  +16,367 5th pct   +4,197 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,545 maxDD   8,124 | win days 51% months 72% | FP2step pass 88% in 9.0 mo
+     history $ by year: 2016:+15,641  2017:+19,099  2018:+17,025  2019:+10,225  2020:+37,671  2021:+25,579  2022:+1,371  2023:+26,169  2024:+14,325  2025:+7,348  2026:+9,148
+  every night (re-enter 18:05 open)            Sharpe +2.189 (base +2.211) | 2024+ +1.421 (base +1.447) | paired t -2.46
+  every night (re-enter 18:05 open)  SR +2.19 | dial  7.0% vol | 12-month $: mean  +16,592 median  +16,093 5th pct   +3,920 | P(maxDD>10K)  0.8% P(day<-5K) 0.00% | hist worst day  -3,547 maxDD   8,123 | win days 51% months 72% | FP2step pass 87% in 9.1 mo
+     history $ by year: 2016:+15,410  2017:+18,528  2018:+16,754  2019:+9,504  2020:+36,987  2021:+25,350  2022:+1,324  2023:+26,030  2024:+14,407  2025:+7,182  2026:+8,583
+  Wed+Fri (re-enter 18:05 open)                Sharpe +2.203 (base +2.211) | 2024+ +1.410 (base +1.447) | paired t -0.40
+  Wed+Fri (re-enter 18:05 open)      SR +2.20 | dial  7.0% vol | 12-month $: mean  +16,688 median  +16,242 5th pct   +4,131 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,542 maxDD   8,091 | win days 51% months 72% | FP2step pass 87% in 9.0 mo
+     history $ by year: 2016:+16,488  2017:+19,429  2018:+16,662  2019:+10,171  2020:+35,447  2021:+25,453  2022:+1,123  2023:+26,495  2024:+14,392  2025:+6,794  2026:+8,687
+  Wed only (re-enter 18:10 open)               Sharpe +2.225 (base +2.211) | 2024+ +1.452 (base +1.447) | paired t +2.37
+  every night (re-enter 18:10 open)            Sharpe +2.178 (base +2.211) | 2024+ +1.408 (base +1.447) | paired t -3.13
+  Wed+Fri (re-enter 18:10 open)                Sharpe +2.187 (base +2.211) | 2024+ +1.396 (base +1.447) | paired t -1.10
+  reopen drift 16:55 close -> 18:05 open: mean +1.36bp (t +8.9), 2024+ +3.03bp; Wed +1.52bp

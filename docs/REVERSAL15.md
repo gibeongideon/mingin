@@ -228,6 +228,7 @@ Script: `scripts/rev15_open_fades.py`. Outputs: `round4_report.txt`, `round4_cel
 | A: base | Switch raw 40082929 (bridge 18823, XAUUSD) | 360642 | fade the 15:00 bar at 16:00, exit 16:50; 2-ATR safety stop = 0.5% risk; skip if spread > 1bp | 2026-12-16 |
 | **C: OIL open fade** | same account, WTI | 360644 | fade 08:00–09:00 NY at **exactly 09:00:00** (pre-wait to the second), exit 09:30; 2-ATR safety stop = 0.5% risk; skip if spread > 4bp; timer `oil-open-switch4`, log `trades_oil4.csv` | 2026-12-17 (first session) |
 | **B: exit 16:30** | same account | 360643 | identical to A except the exit is NY 16:30 (`--exit-hm 16:30`, timer `reversal15-switch4b`, log `trades_switch4b.csv`) | 2026-12-16 |
+| **B3: exit 16:30 on the portfolio account** | Switch 40082928 (classic, XAUUSDs, bridge 18822) | 360645 | B rules at the BACKTEST size: fixed 0.86 lot (§3fx 100K sim; stop-out ≈2.8% of equity at ATR 16.5), capped so the 2-ATR stop never risks >4% (`--lots 0.86 --max-risk 4`); third leg of the funded-portfolio account next to the XAU+BTC book (360629) and NAS100 ORB (360632), §3fx. Classic spread 0.76bp vs raw 0.61bp, so expect ~0.15bp/trade less than B. Timer `reversal15-switch3` fires ONLY NY 15:55–17:05 (+18:05–18:15 catch-up), log `trades_switch3b.csv` | 2026-12-17 |
 
 - **Trade log:** `data/v5_runs/reversal15/trades_switch4.csv` (entry/exit price, net bp, spread at entry and exit).
 - **Run log:** `data/v5_runs/reversal15-switch4.log`.

@@ -43,6 +43,10 @@ def main() -> int:
     ap.add_argument("--symbol", default="XAUUSD")
     ap.add_argument("--magic", type=int, default=360642)
     ap.add_argument("--risk", type=float, default=0.5, help="%% of equity lost if the 2-ATR safety stop is hit")
+    ap.add_argument("--lots", type=float, default=None,
+                    help="FIXED size (backtest-matched, e.g. 0.86 on 100K); overrides --risk, still capped by --max-risk")
+    ap.add_argument("--max-risk", type=float, default=4.0,
+                    help="with --lots: cut the size so the 2-ATR stop never costs more than this %% of equity")
     ap.add_argument("--max-spread-bp", type=float, default=1.0)
     ap.add_argument("--entry-min", type=int, default=10, help="entry allowed NY 16:00..16:00+N min")
     ap.add_argument("--exit-hm", default="16:50")
@@ -192,6 +196,11 @@ def main() -> int:
     stop_dist = 2 * atr
     cs = float(si.trade_contract_size)
     lots = ai.equity * a.risk / 100 / (stop_dist * cs)
+    if a.lots is not None:                                   # fixed backtest size, capped so a stop-out stays < max-risk
+        cap = ai.equity * a.max_risk / 100 / (stop_dist * cs)
+        lots = min(a.lots, cap)
+        print(f"  fixed size {a.lots} lot (stop-out ${a.lots * stop_dist * cs:,.0f} = "
+              f"{100 * a.lots * stop_dist * cs / ai.equity:.2f}% of equity; cap {a.max_risk}% -> {cap:.2f} lot)")
     step = float(si.volume_step)
     lots = max(float(si.volume_min), min(float(si.volume_max), np.floor(lots / step) * step))
     lots = round(lots, 2)

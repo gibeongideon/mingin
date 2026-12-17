@@ -10278,3 +10278,34 @@ All rules re-implemented from the page text, OANDA M5 mid, server = NY+7.
 - NDX also pays 5.6%/yr carry on a long held for weeks.
 
 **Verdict:** keep XAU+BTC. One exception: for the challenge phase only, the 4-equal layout passes 95% vs 88% with the lowest max DD ($7.2K). Worth considering for a challenge account; not for the funded stage.
+
+### §3fy — Round 6: lifting the live 40082928 portfolio. Signal side: 0 of 3,177 trials; execution side: three contractual levers (2026-12-17, `scripts/round6_lab.py`, `scripts/round6_census_lab.py`, PREREG `data/v5_runs/round6/PREREG.md`)
+**Baseline:** XAU+BTC book + NAS ORB + REV_B with Switch carry, 2016-01 .. 2026-06-12. Sharpe 2.211, 2024+ 1.447, 100K funded sim +$16.8K/yr, P(maxDD>10K) 0.7%. Reproduced exactly; nocarry book vs live BOOK corr 1.0000.
+
+| lever | Sharpe | 2024+ | $/yr vs base | P(DD>10K) | verdict |
+|---|---|---|---|---|---|
+| **T1d gold swap-free account** (metals scope) | **2.36** | 1.59 | **+2.6K** | 1.0% at a higher dial* | best lever; needs an account change |
+| T1d gold + BTC swap-free | 2.44 | 1.68 | +3.4K | 0.9%* | crypto is swap-free almost nowhere |
+| **T1f gold futures CFD ticket (GC.G7s)** | **2.26** | 1.50 | **+430** | 0.7% | **PASSES**; deployable at Switch now |
+| T1a Wednesday-only gold rollover dodge | 2.23 | 1.45 | +143 | 0.7% | passes (t +3.70); superseded by T1f |
+| T2a XAUUSD + XAUEUR gold leg | 2.27 | 1.52 | +480 | 0.8% | lead, t +1.43 |
+| T2b downside-vol portfolio scaler | 2.26 | — | — | — | fails (worse than symmetric) |
+| T3b GLD holdings-flow overlay | 2.23 | 1.45 | +135 | 0.7% | fails, t +0.75 |
+| T3a 1,577-symbol census, trend LO+LS | — | — | — | — | **0/3,154**, family p 1.000 |
+
+*The 100K sim picks a higher dial (7.5%) when Sharpe rises. At the same 7.0% dial, P(DD) does not rise.
+
+**T1f is the find: §3cr's "orphan" verdict is reversed.** On 2026-11-01 §3cr closed swap-free gold futures only because Switch listed no successor contracts. The 2026-12-17 census shows Switch DID roll:
+- GC.Z6s → GC.G7s: G7 was listed ~11-19, 3–4 days before Z6 expired.
+- Every index future moved Z6 → H7: NQ100, ES500, US30, DE40, UK100, EU50, JP225.
+- Realised carry of a long futures CFD vs spot, from the existing daily roll-check log: **−4.29%/yr (Z6, 31 days) and −4.24%/yr (G7, 21 days)**, vs the spot swap of −6.63%/yr. The saving is ~2.3pp/yr, not 6.6, because futures carry their financing in the basis (§3by).
+- Priced at 4.3%/yr all-in: +0.05 Sharpe, +$430/yr. That is small but deterministic, and needs no new signal.
+
+**Closed:**
+- **T1b BTC nightly dodge:** spread 4.88bp at every hour > ~4.1bp of swap per night.
+- **T1e reopen-drift sleeve:** −1.58bp net 2024+ once a night's swap is charged.
+- **T2c rebalance timing:** not applicable; the book's H4 bars never close inside the 16:00 window.
+
+**T3a:** every tradable Switch share, ETF, crypto, FX and index outside the 70-asset study, through the champion recipe at real cost. As a 4th equal-risk leg, the median trial costs t −3.74. A 0.6-Sharpe sleeve dilutes a 2.2-Sharpe portfolio; the ρ < (s/3)² headroom rule predicted this.
+
+**Ops lesson:** a D1 history pull through the LIVE book bridge (18822) wedged it for ~18 minutes. `symbol_select` on an unsynced symbol blocks the MT5 module server-side while the terminal downloads history, and the load went 38 → 69. The trade-events notifier failed 07:02–07:18 UTC (recovered on its own at 07:20); no book or NAS run fell in that window. Never pull bulk history through a live bridge on the loaded VPS; use Yahoo/OANDA locally. Bulk census via server-side JSON (`conn.execute` + one `conn.eval`) is fine: 2,077 symbols in 7 s instead of ~33,000 netref reads.

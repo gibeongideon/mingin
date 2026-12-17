@@ -1,0 +1,5 @@
+[Unit]
+Description=NY-15:00 reversal ARM B (exit 16:30) on Switch 40082928 (funded-portfolio account)
+[Service]
+Type=oneshot
+ExecStart=/home/trader/MT5/deploy/reversal15-switch3.sh

@@ -1,0 +1,12 @@
+BASELINE: A+NAS+REV_B with carry Sharpe +2.211 (§3fx 2.21), 2024+ +1.447 (1.45); nocarry book vs live BOOK corr 1.0000
+  BASELINE A+NAS+REV_B (carry)       SR +2.21 | dial  7.0% vol | 12-month $: mean  +16,770 median  +16,217 5th pct   +4,081 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,114 | win days 51% months 71% | FP2step pass 88% in 9.0 mo
+     history $ by year: 2016:+15,452  2017:+18,630  2018:+16,828  2019:+10,287  2020:+37,374  2021:+25,383  2022:+1,188  2023:+26,170  2024:+14,178  2025:+7,360  2026:+9,161
+==============================================================================================================
+T2b PORTFOLIO SCALER: live-style symmetric vol+DD vs downside semi-deviation vs none
+  symmetric vol+DD scaler (live-like)          Sharpe +2.323 (base +2.211) | 2024+ +1.501 (base +1.447) | paired t +1.39
+  symmetric vol+DD scaler (live-like) SR +2.32 | dial  8.5% vol | 12-month $: mean  +21,822 median  +21,074 5th pct   +5,712 | P(maxDD>10K)  1.1% P(day<-5K) 0.00% | hist worst day  -3,283 maxDD   7,743 | win days 51% months 73% | FP2step pass 97% in 7.2 mo
+     history $ by year: 2016:+22,876  2017:+26,563  2018:+24,376  2019:+14,818  2020:+51,884  2021:+33,130  2022:+677  2023:+32,210  2024:+16,475  2025:+9,268  2026:+6,921
+  DOWNSIDE semi-dev + DD scaler                Sharpe +2.258 (base +2.211) | 2024+ +1.453 (base +1.447) | paired t +0.47
+  DOWNSIDE semi-dev + DD scaler      SR +2.26 | dial  8.0% vol | 12-month $: mean  +19,825 median  +19,053 5th pct   +4,706 | P(maxDD>10K)  0.9% P(day<-5K) 0.00% | hist worst day  -4,535 maxDD   6,362 | win days 51% months 71% | FP2step pass 97% in 8.0 mo
+     history $ by year: 2016:+20,153  2017:+20,652  2018:+24,312  2019:+12,154  2020:+55,000  2021:+25,479  2022:-1,060  2023:+35,327  2024:+14,942  2025:+6,737  2026:+5,526
+  downside vs symmetric: paired t -0.98; Sharpe +2.258 vs +2.323
