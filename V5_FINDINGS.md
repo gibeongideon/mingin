@@ -10255,3 +10255,26 @@ All rules re-implemented from the page text, OANDA M5 mid, server = NY+7.
 - Stand-alone curiosity: ~12 trades/yr.
 
 **Lesson:** for intraday FX fades the binding constraint is the spread at the time of day. Pull the per-slot spread before designing a cell.
+
+### §3fx — NDX back in the book? No: the NAS ORB already holds its slot, and carry tips it (2026-12-17, `scripts/ndx_book_carry.py`, PREREG `data/v5_runs/ndx_book/PREREG.md`)
+**Background:** NDX was dropped on 2026-10-19 (§3br) because it lowered the challenge pass rate. The goal is now a funded-account portfolio, so it was re-tested.
+
+**Setup:**
+- Carry measured live at Switch 2026-12-17, long side: XAU −6.63%/yr, NDX −5.59%/yr, BTC −15%/yr. Charged on the held position each bar.
+- Window 2016-01 .. 2026-06-12, the last date the NDX and XAU files cover.
+- The rebuilt A matches the live BOOK series (corr 1.0000).
+
+| portfolio (with carry) | Sharpe | 2024+ | paired t vs A | 100K funded $/yr (5th pct) | P(maxDD>10K) | FP 2-step pass |
+|---|---|---|---|---|---|---|
+| **A = XAU+BTC + NAS ORB + REV_B (live)** | **2.21** | **1.45** | — | +16.8K (+4.1K) | **0.7%** | 88% |
+| B = XAU+BTC+NDX + NAS + REV_B | 2.15 | 1.36 | −0.60 | +17.5K (+4.1K) | 1.1% | 88% |
+| A + NDX as its own sleeve + NAS + REV_B | 2.02 | 1.38 | −1.36 | +16.3K (+3.2K) | 1.1% | **95%** |
+
+**Without carry:** A+NAS+REV_B 2.44 vs B 2.43 (t −0.18). Carry costs the live portfolio −0.23 Sharpe.
+
+**Why NDX no longer helps:**
+- On its own, NDX still lifts the trend book (1.10 → 1.17).
+- But NDX trend correlates **0.27 with the NAS100 ORB** (vs 0.03 for XAU+BTC). The ORB, added 2026-12-06, already supplies the Nasdaq diversification, so the trend leg duplicates it.
+- NDX also pays 5.6%/yr carry on a long held for weeks.
+
+**Verdict:** keep XAU+BTC. One exception: for the challenge phase only, the 4-equal layout passes 95% vs 88% with the lowest max DD ($7.2K). Worth considering for a challenge account; not for the funded stage.

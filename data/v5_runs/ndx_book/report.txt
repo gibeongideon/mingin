@@ -1,0 +1,38 @@
+========================================================================================================
+NDX BACK IN THE BOOK? XAU+BTC (A) vs XAU+BTC+NDX (B), Switch carry, 2016-01-01 .. 2026-06-12
+  carry %/yr on longs: {'XAUCHAMP': 6.63, 'BTC': 15.0, 'NDX': 5.59}
+  sanity: A_nocarry vs live BOOK series corr 1.0000
+
+  correlations (carry):
+           A_carry  B_carry  NDX_carry    NAS  REV_B
+A_carry      1.000    0.842      0.094  0.033 -0.004
+B_carry      0.842    1.000      0.616  0.170 -0.007
+NDX_carry    0.094    0.616      1.000  0.266 -0.007
+NAS          0.033    0.170      0.266  1.000  0.009
+REV_B       -0.004   -0.007     -0.007  0.009  1.000
+
+  portfolio                                   Sharpe   2024+    maxDD@10%vol   paired t vs A-counterpart
+  A book only (nocarry)                       +1.51   +1.90     -12.7%      +nan
+  B book only (nocarry)                       +1.66   +1.82     -14.1%      +0.89
+  A+NAS+REV_B (nocarry)                       +2.44   +1.68     -11.4%      +nan
+  B+NAS+REV_B (nocarry)                       +2.43   +1.62     -10.9%      -0.18
+  A+NDX+NAS+REV_B 4-equal (nocarry)           +2.35   +1.69      -9.5%      -0.64
+  A book only (carry)                         +1.10   +1.47     -15.5%      +nan
+  B book only (carry)                         +1.17   +1.35     -16.8%      +0.36
+  A+NAS+REV_B (carry)                         +2.21   +1.45     -11.4%      +nan
+  B+NAS+REV_B (carry)                         +2.15   +1.36     -10.9%      -0.60
+  A+NDX+NAS+REV_B 4-equal (carry)             +2.02   +1.38      -9.5%      -1.36
+
+  by year (Sharpe, carry): 2016: A +2.2 B +2.1 | 2017: A +2.5 B +2.6 | 2018: A +2.5 B +2.2 | 2019: A +1.7 B +1.8 | 2020: A +3.6 B +3.5 | 2021: A +3.5 B +3.4 | 2022: A +0.2 B +0.0 | 2023: A +3.4 B +3.7 | 2024: A +1.7 B +1.5 | 2025: A +1.0 B +0.8 | 2026: A +1.7 B +1.9 |
+
+  100K account (10K max DD, 5K daily), WITH carry — funded stage ($/yr, P(maxDD>10K)) and FP 2-step pass:
+  A+NAS+REV_B (carry)                SR +2.21 | dial  7.0% vol | 12-month $: mean  +16,770 median  +16,217 5th pct   +4,081 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,114 | win days 51% months 71% | FP2step pass 88% in 9.0 mo
+     history $ by year: 2016:+15,452  2017:+18,630  2018:+16,828  2019:+10,287  2020:+37,374  2021:+25,383  2022:+1,188  2023:+26,170  2024:+14,178  2025:+7,360  2026:+9,161
+  B+NAS+REV_B (carry)                SR +2.15 | dial  7.5% vol | 12-month $: mean  +17,514 median  +17,064 5th pct   +4,137 | P(maxDD>10K)  1.1% P(day<-5K) 0.00% | hist worst day  -3,677 maxDD   8,293 | win days 50% months 73% | FP2step pass 88% in 8.6 mo
+     history $ by year: 2016:+14,026  2017:+21,750  2018:+17,514  2019:+11,448  2020:+38,086  2021:+27,027  2022:+73  2023:+30,005  2024:+13,650  2025:+6,003  2026:+11,374
+  A+NDX+NAS+REV_B 4-equal (carry)    SR +2.02 | dial  7.5% vol | 12-month $: mean  +16,337 median  +15,866 5th pct   +3,248 | P(maxDD>10K)  1.1% P(day<-5K) 0.00% | hist worst day  -3,348 maxDD   7,219 | win days 51% months 71% | FP2step pass 95% in 9.3 mo
+     history $ by year: 2016:+11,827  2017:+23,539  2018:+13,676  2019:+12,262  2020:+35,548  2021:+23,117  2022:-1,953  2023:+28,805  2024:+13,120  2025:+7,147  2026:+10,872
+  A book only (carry)                SR +1.10 | dial  5.5% vol | 12-month $: mean   +6,380 median   +5,915 5th pct   -3,081 | P(maxDD>10K)  0.6% P(day<-5K) 0.00% | hist worst day  -2,239 maxDD   8,798 | win days 51% months 55% | FP2step pass 77% in 18.5 mo
+     history $ by year: 2016:+5,758  2017:+14,177  2018:-3,289  2019:+8,436  2020:+16,467  2021:+1,272  2022:-5,056  2023:+7,324  2024:+9,685  2025:+13,574  2026:+87
+  B book only (carry)                SR +1.17 | dial  5.5% vol | 12-month $: mean   +6,694 median   +6,397 5th pct   -2,804 | P(maxDD>10K)  1.1% P(day<-5K) 0.00% | hist worst day  -2,065 maxDD   9,523 | win days 54% months 58% | FP2step pass 81% in 18.2 mo
+     history $ by year: 2016:+3,496  2017:+17,561  2018:-3,031  2019:+9,606  2020:+15,981  2021:+2,222  2022:-6,481  2023:+10,813  2024:+8,520  2025:+11,390  2026:+2,505
