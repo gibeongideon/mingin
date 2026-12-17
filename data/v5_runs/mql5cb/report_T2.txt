@@ -1,0 +1,27 @@
+==============================================================================================================
+T2 London breakout of the 00-07 UTC Asian range, TP 1.5 x range (code 78058)
+  GBPUSD stop=mid: n 4578 median risk 18.5bp, cost 0.6bp = 0.032R
+    2007-15: n 1877 win 0.373 gross -0.0301R net -0.0649R t -2.23 | FADE net +0.0248R | random-dir pctile 0.047
+    2016-23: n 1730 win 0.379 gross -0.0062R net -0.0400R t -1.28 | FADE net -0.0319R | random-dir pctile 0.426
+    2024+: n  571 win 0.377 gross +0.0055R net -0.0377R t -0.69 | FADE net -0.0563R | random-dir pctile 0.558
+  GBPUSD stop=opposite: n 4578 median risk 30.5bp, cost 0.6bp = 0.020R
+    2007-15: n 1877 win 0.468 gross -0.0251R net -0.0461R t -2.15 | FADE net +0.0304R | random-dir pctile 0.032
+    2016-23: n 1730 win 0.489 gross +0.0232R net +0.0029R t +0.13 | FADE net -0.0157R | random-dir pctile 0.658
+    2024+: n  571 win 0.487 gross +0.0262R net +0.0004R t +0.01 | FADE net -0.0770R | random-dir pctile 0.849
+  EURUSD stop=mid: n 4236 median risk 17.7bp, cost 0.6bp = 0.034R
+    2007-15: n 1725 win 0.398 gross +0.0243R net -0.0075R t -0.24 | FADE net -0.0207R | random-dir pctile 0.593
+    2016-23: n 1629 win 0.370 gross -0.0105R net -0.0522R t -1.61 | FADE net -0.0113R | random-dir pctile 0.243
+    2024+: n  536 win 0.410 gross +0.0796R net +0.0323R t +0.56 | FADE net -0.0823R | random-dir pctile 0.870
+  EURUSD stop=opposite: n 4236 median risk 29.4bp, cost 0.6bp = 0.020R
+    2007-15: n 1725 win 0.488 gross +0.0146R net -0.0046R t -0.20 | FADE net -0.0328R | random-dir pctile 0.751
+    2016-23: n 1629 win 0.479 gross +0.0138R net -0.0110R t -0.47 | FADE net -0.0101R | random-dir pctile 0.499
+    2024+: n  536 win 0.502 gross +0.0321R net +0.0042R t +0.10 | FADE net -0.0681R | random-dir pctile 0.816
+  XAUUSD stop=mid: n 3157 median risk 33.3bp, cost 0.55bp = 0.017R
+    2007-15: n 1486 win 0.371 gross +0.0275R net +0.0102R t +0.29 | FADE net -0.0385R | random-dir pctile 0.778
+    2016-23: n 1189 win 0.358 gross -0.0111R net -0.0310R t -0.81 | FADE net +0.0075R | random-dir pctile 0.293
+    2024+: n  356 win 0.413 gross +0.0386R net +0.0241R t +0.36 | FADE net -0.1358R | random-dir pctile 0.914
+  XAUUSD stop=opposite: n 3157 median risk 56.2bp, cost 0.55bp = 0.010R
+    2007-15: n 1486 win 0.470 gross +0.0290R net +0.0188R t +0.75 | FADE net -0.0317R | random-dir pctile 0.859
+    2016-23: n 1189 win 0.460 gross -0.0012R net -0.0129R t -0.48 | FADE net -0.0161R | random-dir pctile 0.533
+    2024+: n  356 win 0.486 gross +0.0105R net +0.0020R t +0.04 | FADE net -0.0316R | random-dir pctile 0.636
+  family (6 cells, gross, full sample): best t +1.04, null 95% 2.28, p 0.474

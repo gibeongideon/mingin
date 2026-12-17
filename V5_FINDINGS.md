@@ -10215,3 +10215,43 @@ hours, capture repeated behaviour." Built `scripts/candle_clock.py` + `.claude/s
 - **WTI:** fading 08:00–09:00 from the 09:00 NYMEX open, held 30 min, PASSES (pre t +4.54 vs null 2.80; 2024+ +5.1bp t +2.57; net +2.9bp at the real 2.25bp spread; Switch 2026 +6.8bp net). Brent confirms.
 - **Index open fade:** dead since 2019.
 - **In the book:** oil lowers the 2016-26 Sharpe (2.39 → 2.22 with REV_B) but raises it since 2024 (1.61 → 1.78) and lowers the max DD. Worst trade −310bp, so it needs a stop. Status: forward-test candidate, not a sleeve.
+
+### §3fv — MQL5 CodeBase round: 14 pages, 3 testable recipes, 0 pass (2026-12-16, `scripts/mql5cb_lab.py`, PREREG `data/v5_runs/mql5cb/PREREG.md`)
+**Triage:** 11 of the 14 pages are display/monitoring tools or already-closed families:
+- tools: prop guard / breach line / news countdown, spread and leverage monitors, after-exit analyzer, chart zoom;
+- FVG 79079 = ICT/SMC sweep; ADX regime 79109 = regime gate; session boxes 79346 = round 5 S; ORB stats 79125 = §3be/§3bx.
+
+All rules re-implemented from the page text, OANDA M5 mid, server = NY+7.
+
+| Test | Result | Verdict |
+|---|---|---|
+| **T1** EMA20/50 cross + EMA200, XAUUSD M30, server 07–19, SL 1%, flat 20:00 (78968) | **Replicates the author** 2020-01..2026-10: 464 trades vs 500, win 53.4% vs 52.8%, PF 1.46 vs 1.46. NOT drift: long-only on the same bars −0.02R, shorts +0.115R; random-direction pctile 0.999. **2007–19 (never shown):** +0.035R gross (t +1.71), **+0.026R net Goat (t +1.27)**, random-direction pctile **0.895**. Neighbourhood: 20/50/200 sits near the 2020–26 top (author-selected); 10/30 variants ≈ 0 | **FAIL** on the pre-registered OOS bar. Weak lead: positive in 13/21 years, 2020+ strong |
+| **T2** London breakout of the 00–07 UTC Asian range, buffer 10%, SL mid/opposite, TP 1.5× range (78058) | 6 cells (GBPUSD/EURUSD/XAUUSD × 2 stops): family p **0.474**, best t +1.04; GBPUSD 2007–15 net −0.065R (t −2.23); no period/symbol consistently positive | **DEAD** (same as §3bx: London breakout direction carries nothing) |
+| **T3** prior-week high/low stop entries, stop at the prior-week mid, flat Fri 16:00 NY (79348 levels) | Long @PWH looks great on trending assets (XAU +0.19R t +3.89, BTC +0.30R, WTI +0.14R), but a **PLACEBO level at the same distance from the week open earns the same** (XAU pctile 0.40, BTC 0.10, WTI 0.79). Shorts @PWL ≈ 0 or negative (SPX/NAS −0.11R). Only NAS100 long clears the placebo (0.96, both halves positive): **1 of 16 cells at 0.96 is chance-level** (expected 0.8) | **DEAD** — the level adds nothing; it's a long buy-stop in up-drifting assets (the same lesson as the PDH placebo) |
+
+**Lessons:**
+- The one page with a backtest (78968) is honest. Its "Sharpe 4.13" is MT5's per-trade figure, not annual. The recipe replicates to the decimal, but the author's window (2020–26) is the strategy's best stretch.
+- A level breakout must beat a matched-distance placebo, not zero.
+
+**T1 stays a lead only:** a 2026-12 forward demo or the round-5 sleeve test could revisit it. No live change.
+
+### §3fw — Round 5: big-move FX fades and session fades — 0 portfolio candidates (2026-12-16, `scripts/rev16_lab.py`, PREREG round 5 in `data/v5_runs/reversal15/PREREG.md`)
+**Setup:**
+- Costs: REAL Switch per-slot spreads from BOTH accounts (`scripts/rev16_pull_switch.py`, Apr–Dec 2026). Raw = spread + $7/lot round trip, measured on entry deals: gold 0.17bp, EURUSD 0.61bp, AUD/NZD 1.0–1.2bp. Classic = spread only (prop-like).
+- Run locally: the VPS was saturated (load ~40 on 2 CPUs; root `udisksd` at ~60% CPU; swap full), and the job's 565 MB peak risked OOM-killing a terminal. The first VPS attempt was killed by its own 500 MB cap; the pandas tz loader peaked at 475 MB → rewritten numpy-only (351 MB, identical output).
+
+**F, big-move filter on the 33 round-3 FX reversal cells (132 cells):** 0 PASS.
+- **Rollover spreads:** they kill the late-evening cells outright. Median real raw cost: 5.6bp at the 17:00 NY anchor, 4.1bp at 17:30, vs 0.7–0.85bp elsewhere.
+- **Filter vs decay:** the filter works on history (pre-2024 gross 0.57 → 1.31bp at the top 10%; random-filter percentile 0.96), but 2024+ gross is ~0.2bp at every filter level → net −1.7bp. The edge decayed; size doesn't rescue it.
+- **Closest:** EURJPY@18:30 top 10%, 2024+ net +2.46bp (t 2.15); pre t 3.29 vs the 3.37 bar.
+
+**S, session fades (200 cells):** 0 PASS; 6 significant pre-2024.
+- The strongest is gold "fade 08:00–16:00 from 16:00" (pre t 7.78): the known 16:00 gold reversal with a longer signal. 2024+ +0.38bp net raw, but Switch's own feed −0.80bp.
+- Asia→London, London→NY and day→close fades: nothing after costs.
+
+**S6, month-end London 4pm fix (13 cells, family p 0.012):**
+- **The one survivor:** USDCHF, last business day, fade 10:00–11:00 NY, hold 11:00–11:30. Pre t 3.39, 2024+ +3.9bp net raw / +3.0bp classic, n 29.
+- **Portfolio test at pre-registered equal risk:** paired t +0.86 vs BOOK+NAS+REV_B → NOT a portfolio candidate. A 10% weight shows t +2.31, but that weight was chosen after seeing results; recorded, not used.
+- Stand-alone curiosity: ~12 trades/yr.
+
+**Lesson:** for intraday FX fades the binding constraint is the spread at the time of day. Pull the per-slot spread before designing a cell.

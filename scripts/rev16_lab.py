@@ -66,10 +66,30 @@ def _matrix(t_ny: pd.Series, d: pd.DataFrame) -> dict:
 
 
 def load_oanda(sym: str) -> dict:
-    d = pd.read_parquet(PANEL / f"{sym}.parquet", columns=["time", "open", "high", "low", "close"])
-    d = d[(d.high > 0) & (d.low > 0)]
-    ny = pd.to_datetime(d.time, unit="s", utc=True).dt.tz_convert(NY).dt.tz_localize(None)
-    return _matrix(ny, d)
+    """numpy-only loader (the pandas tz path peaked at ~475 MB per instrument; the VPS job is capped)."""
+    import pyarrow.parquet as pq
+    f = pq.ParquetFile(PANEL / f"{sym}.parquet", pre_buffer=False)
+    col = lambda k: f.read(columns=[k], use_threads=False).column(0).to_numpy()  # noqa: E731  one column at a time
+    t = col("time").astype(np.int64)
+    px = {k: col(k).astype(np.float32) for k in ("open", "high", "low", "close")}
+    ok = (px["high"] > 0) & (px["low"] > 0)
+    t = t[ok]; px = {k: v[ok] for k, v in px.items()}
+    hrs, inv = np.unique(t // 3600, return_inverse=True)
+    off = (pd.DatetimeIndex(hrs * 3600 * 10**9, tz="UTC").tz_convert(NY).tz_localize(None).asi8 // 10**9
+           - hrs * 3600)                                         # NY offset (s) for each unique UTC hour
+    ny = t + off[inv]
+    del inv, t
+    dn = ny // 86400
+    d0 = int(dn.min())
+    di = (dn - d0).astype(np.int64); si = ((ny % 86400) // 300).astype(np.int64)
+    nd = int(di.max()) + 1
+    M = {}
+    for k, v in px.items():
+        a = np.full((nd, 288), np.nan, dtype=np.float32)
+        a[di, si] = v
+        M[k] = a
+    M["days"] = pd.date_range(pd.Timestamp(d0 * 86400, unit="s"), periods=nd, freq="D")
+    return M
 
 
 def load_switch(acct: str, sym: str):
@@ -142,33 +162,26 @@ class Costs:
                 slot = ((ny.dt.hour * 60 + ny.dt.minute) // 5).values
                 self.sp[(acct, sym)] = pd.Series(d.spread.values * d.point.values / d.close.values * 1e4).groupby(slot).median()
                 self.px[sym] = float(d.close.median())
-        com = {k: abs(v) for k, v in self.meta["raw"].get("commission_per_lot_side", {}).items()}
-        sym2panel = {v["symbol"]: k for k, v in self.meta["raw"]["symbols"].items()}
-        self.com_panel = {sym2panel[s]: v for s, v in com.items() if s in sym2panel}
-        fxm = [v for k, v in self.com_panel.items() if k in FX + ["XAUUSD", "XAGUSD", "XAUEUR"]]
-        self.com_fx = float(np.median(fxm)) if fxm else 3.5
-        self.com_flag = "measured" if fxm else "ASSUMED $3.5/side"
+        # Switch raw charges the WHOLE round-trip commission on the ENTRY deal ($3.5 per 0.5 lot on XAUUSD,
+        # exits $0; verified 2026-12-16), so the per-deal median in meta.json mixes entries and exits. Use the
+        # entry-deal rate: $7 per lot round trip.
+        self.com_rt = 7.0
+        self.com_flag = "measured $7/lot round trip (entry-deal rate)"
 
     def notional_usd(self, sym: str) -> float:
+        """USD notional of 1 lot. Switch reports gold's base currency as USD, so price metals/BTC explicitly."""
         c = self.meta["raw"]["symbols"][sym]["contract"]
-        base = self.meta["raw"]["symbols"][sym]["base_ccy"]
-        if base == "USD":
-            return c
-        for pair in (base + "USD",):
-            if pair in self.px:
-                return c * self.px[pair]
         if sym.startswith("XAU"):
-            return c * self.px.get("XAUUSD", 4000)
-        return c * self.px.get(sym, 1.0)
+            return c * self.px["XAUUSD"]
+        if sym in ("XAGUSD", "BTCUSD"):
+            return c * self.px[sym]
+        base = sym[:3]
+        return c if base == "USD" else c * self.px[base + "USD"]
 
     def commission_bp(self, sym: str) -> float:
-        if sym in self.com_panel:
-            side = self.com_panel[sym]
-        elif sym in FX or sym.startswith("XA"):
-            side = self.com_fx
-        else:
-            return 0.0
-        return 2 * side / self.notional_usd(sym) * 1e4
+        if sym in FX or sym.startswith("XA") or sym == "BTCUSD":
+            return self.com_rt / self.notional_usd(sym) * 1e4
+        return 0.0                                                # Switch raw indices/oil: commission-free (flagged)
 
     def cost(self, acct: str, sym: str, t_in: int, t_out: int) -> tuple[float, bool]:
         """round-trip bp = half-spread in + half-spread out (+ commission on raw). bool = real (not fallback)."""
@@ -183,9 +196,10 @@ class Costs:
 def family_null(G: dict, two_sided: bool, seed: int):
     A = pre(pd.DataFrame(G)).fillna(0.0)
     A = A[(A != 0).any(axis=1)]
+    A = A.loc[:, A.std() > 0]                                     # cells that never traded pre-2024 have no t
     X = np.hstack([A.values, -A.values]) if two_sided else A.values
     t_obs, mx = reality_check(X, n=1000, blk=5, seed=seed)
-    return float(np.quantile(mx, 0.95)), float(t_obs.max()), mx
+    return float(np.quantile(mx, 0.95)), float(np.nanmax(t_obs)), mx
 
 
 def daily_basket(G: dict, keys: list, cost: dict, sign: dict) -> pd.Series:
@@ -210,7 +224,7 @@ def cluster_pick(G: dict, cands: list, tpre: dict) -> list:
 def run_fx():
     C = Costs()
     out("=" * 110 + "\nROUND 5 F: big-move filter on the round-3 FX reversal cells")
-    out(f"  raw commission: {C.com_flag} median ${C.com_fx:.2f}/lot/side; per-symbol {C.com_panel}")
+    out(f"  raw commission: {C.com_flag}; bp: " + ", ".join(f"{k} {C.commission_bp(k):.2f}" for k in FX + ["XAUUSD"] if k in C.meta["raw"]["symbols"]))
     r3 = pd.read_csv(OUT / "round3_cells.csv")
     r3 = r3[r3.sig & r3.sym.isin(FX) & (r3.side == "REVERSAL")]
     G, rows, rf = {}, [], {}

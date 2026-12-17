@@ -139,3 +139,13 @@ Daily net series (raw and classic) joined to `round3_daily.csv` (BOOK, NAS, REV_
 - the E17 100K account simulation (10K max DD, 5K daily) for the best combination.
 
 A survivor that does not raise BOOK+NAS+REV_B (paired t ≥ 1.65) is a stand-alone curiosity, not a portfolio candidate.
+
+**Round 5 amendment (2026-12-16 ~21:00 UTC, before any round-5 result):** the raw account charges the whole round-trip commission on the ENTRY deal (XAUUSD: $3.50 per 0.5 lot at entry, $0 at exit). The per-deal median in meta.json mixes the two, so the cost model uses the measured $7/lot round trip (gold ≈ 0.19bp, EURUSD ≈ 0.60bp). Indices and oil are treated as commission-free (flagged).
+
+**Round 5 correction (2026-12-16, after the first S run produced a NaN null, before any S verdict):** S1–S5 is 8 windows × 25 = 200 cells (the "9 × 25 = 225" above was an arithmetic slip). Cells with zero variance pre-2024 are dropped from the bootstrap.
+
+## ROUND 5 OUTCOME (2026-12-16 ~22:30 UTC) — V5_FINDINGS §3fw
+- **F:** 0/132 pass (2024+ gross ~0.2bp at every filter; rollover spreads 4–5.6bp).
+- **S:** 0/200 pass.
+- **S6:** USDCHF month-end passes the cell bar; portfolio paired t +0.86 < 1.65 → not a portfolio candidate.
+- Run locally (VPS overloaded); code and data identical.
