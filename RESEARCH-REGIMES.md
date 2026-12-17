@@ -309,3 +309,94 @@ BASIS, not in a nightly swap** — measured on `GC.Z6s`, −4.13%/yr realised ag
 i.e. a real but partial saving. Carry conclusions must now be stated **per venue**.
 
 _Addendum added 2026-10-21._
+
+Round 6: lift the live portfolio on 40082928 (XAU+BTC book + NAS ORB + gold 16:00 reversal)
+Context
+The goal (user, 2026-12-17): improve the BOOK running on Switch 40082928 "a bit higher". Do extensive out-of-the-box research and don't stop until something is found; new assets are allowed. The end goal is one portfolio for external funding.
+
+Baseline to beat (scripts/ndx_book_carry.py, §3fx): A+NAS+REV_B with Switch carry.
+
+Sharpe 2.21 (2024+: 1.45).
+100K funded sim: +$16.8K/yr, P(maxDD > 10K) 0.7%.
+Financing costs it 0.23 Sharpe: 2.44 → 2.21.
+What is already closed (don't repeat):
+
+FX carry; about 70 diversifier assets / 6,615 trials (median −0.169);
+regime/ADX gates, vol overlays on gold, scale-in, HRP/RMT/CVaR weighting, NDX back in the book (§3fx);
+ICT, COT, macro/FRED, IV/VRP/real yields/DXY, on-chain/funding;
+LLM traders, foundation models, candle language;
+session/hour fades (rounds 1–5);
+the MQL5 recipes (§3fv).
+The repo's own conclusion (financing-is-the-live-lever) is that the signal side is exhausted and execution economics is where the money is. So this round leads with contractual / execution levers nobody has tested, then genuinely new structure, then a broad asset census with a strict null.
+
+Success bar (pre-registered before each test; one PREREG for the round)
+A change is adopted only if, with carry and real Switch classic costs:
+
+the portfolio's matched-vol paired t vs the baseline is ≥ +1.65;
+2024+ Sharpe is not lower;
+the 100K funded sim has higher $/yr and P(maxDD > 10K) no higher.
+Contractual levers (carry/spread arithmetic with no fitted parameter) need only 2 and 3 plus a cost audit.
+
+"Don't stop" = work through the tiers in order. A tier that finds nothing is reported and the next starts. The round ends at the first adopted change PLUS the remaining tier-1 items, or when all tiers are exhausted (then report the null honestly).
+
+Tier 1: financing and execution (contractual, highest expected value)
+T1a Rollover dodge for gold.
+
+Switch charges swap at server 00:00 = NY 17:00. Gold is CLOSED 17:00–18:00 NY anyway, so the gap risk is already paid.
+Rule: flatten the gold leg at ~16:55 NY and re-open at the 18:0x reopen, but only when the swap saved > the round-trip spread. Variants: Wednesday triple-swap only; every night; Wed + Fri.
+Inputs: the real classic per-slot spreads (data/rev15_switch/classic/XAUUSD_M5.parquet, NY = server − 7h; measure the 18:00–18:15 reopen spread) and the live swap (−66.8 pts/lot/night, triple Wed).
+Also measure the 16:55 → 18:05 price change, to confirm being flat over the reopen is neutral.
+T1b BTC Sunday-triple / nightly dodge.
+
+Find the exact charge time (swap_mode 5, 3-day = 7) from the deal history on 18822.
+Price a 2-minute flat around server 00:00 vs BTC's classic spread.
+T1c Cheaper BTC exposure.
+
+Census of Switch classic symbols for BTC proxies (spot-ETF/stock CFDs such as IBIT/MSTR/COIN, BTC futures CFDs) with their swap/spread/hours.
+Model the crypto leg as BTCUSD during weekends + the proxy during US hours if carry is materially lower.
+T1d Swap-free account / add-on (web research).
+
+Does Switch Markets offer swap-free/Islamic accounts and on what terms (admin fee)? What do the funded targets (FundingPips swap-free add-on, FTMO, Goat) charge?
+Quantify the portfolio at zero carry minus any fee. This is a recommendation, not a code change.
+Tier 2: structure (new, untested)
+T2a Multi-numeraire gold trend.
+
+Run the champion recipe on gold priced in EUR (OANDA XAUEUR 2006+, Switch XAUEUR), plus XAUJPY/XAUAUD/XAUGBP if Switch lists them, averaged into the XAU leg.
+Gold's USD trend and its EUR/JPY trends turn at different times. Expectation: smoother gold leg, same mean.
+T2b Downside-vol scaler at PORTFOLIO level.
+
+§3es found the downside-vol gate was the only gate passing 4/4 incrementally, but it was never applied to the combined 3-leg portfolio.
+One pre-set variant (semi-deviation target replacing the symmetric vol target in v5_basket_challenge.risk_scalar).
+T2c Rebalance-timing alpha.
+
+The book trades at H4 bars. Simulate executing each book rebalance at the cheapest liquid slot within its bar, and/or deferring buys that land at NY 16:00 when the REV signal says "fade" (the book buys into a move REV expects to give back).
+Execution-only; the signal is unchanged.
+Tier 3: new assets (broad census, strict null)
+T3a Switch classic census.
+
+Every tradable symbol on 40082928 (symbols_get via 18822, read-only) not already in the 70-asset study: soft commodities, NATGAS, bond/rate CFDs, VIX CFD, stock CFDs, exotic FX.
+Run the champion trend recipe long-only AND long/short with each symbol's real swap + spread.
+Score with scripts/sleeve_test.py against the 3-leg portfolio. Family max-stat null over all symbols (reality_check); the ρ < (s/3)² headroom rule.
+Data: Switch H1/D1 history (copy_rates), plus Yahoo daily (fetch_daily_free.py, quarterly-bar trap asserted) for longer history.
+T3b Gold ETF-holdings flow (GLD tonnes / central-bank purchase data, web).
+
+One overlay cell on the XAU leg at matched vol (the overlay family usually fails; one cell only, pre-registered).
+Execution
+Run everything LOCALLY. The VPS is overloaded (load ~40, udisksd); use it only for read-only bridge pulls (symbols, swaps, deal history, M5/H1 rates) via short capped jobs.
+New script scripts/round6_lab.py. Reuse:
+scripts/ndx_book_carry.py (load_with_carry, book(), the portfolio rows);
+scripts/v5_basket_challenge.py (build, _load_asset, risk_scalar, champ_recipe_lo);
+scripts/rev15_panel.py::acct (100K sim);
+src/evaluation/controls.py (paired_t, reality_check, random_filter_pctile);
+scripts/sleeve_test.py;
+scripts/rev16_pull_switch.py (extend with a --symbols-census mode and an H1/D1 pull).
+The read-only VPS pulls go to data/round6/ (git-ignored).
+Write-ups:
+PREREG data/v5_runs/round6/PREREG.md written before the results;
+V5_FINDINGS §3fy;
+memory entries per adopted or closed idea.
+No live change without the user's go: an adopted lever is proposed as a deployment step, e.g. a "rollover dodge" option in the book executor, or an account recommendation.
+Verification
+The baseline reproduces §3fx exactly (A+NAS+REV_B carry Sharpe 2.21; A_nocarry vs live BOOK corr 1.0000) before any variant runs.
+T1 cost arithmetic is cross-checked against real deal history (swap charged per night on 18822 positions; the 360629 book holds XAU/BTC).
+Every adopted change shows paired t, 2024+ Sharpe and the 100K sim side by side with the baseline. The family null is printed for T3. The PREREG timestamp precedes the report.

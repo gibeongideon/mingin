@@ -238,5 +238,86 @@ def T3b(base_port, other):
         out(f"  {lo}-{hi[:4]}: Sharpe {sr(a):+.3f} vs base {sr(b):+.3f}, paired t {paired_t(a, b)[0]:+.2f}")
 
 
+# ------------------------------------------------------------------ T4 FundingPips 2-Step Standard, swap-free add-on
+FP_XAU_SWAP, FP_BTC_SWAP = 6.76, 40.1        # live 2026-12-17, FundingPips-Trial bridge 18816 (XAUUSD -67.986 pts, BTCUSD -40.1 %/yr)
+
+
+def _fp_hooks(gold_comm_rt: float, btc_comm_side: float, fixed_px: float | None = None) -> dict:
+    """Commission per unit of traded notional: gold $X per lot round trip (100 oz), crypto a % per side.
+    fixed_px: price the gold commission at TODAY's gold price (forward view) instead of the historical price."""
+    px = B.load_h4()["close"]
+    if fixed_px:
+        px = px * 0 + fixed_px
+
+    def xau(lp, net):
+        fee = lp.diff().abs().fillna(0.0) * (gold_comm_rt / 2) / (100.0 * px.reindex(lp.index).ffill())
+        return net - fee.resample("D").sum().reindex(net.index).fillna(0.0)
+
+    def btc(lp, net):
+        fee = lp.diff().abs().fillna(0.0) * btc_comm_side
+        return net - fee.resample("D").sum().reindex(net.index).fillna(0.0)
+    return {"XAUCHAMP": xau, "BTC": btc}
+
+
+def _fp_legs(other: pd.DataFrame, gold_comm_rt: float, fixed_px: float | None = None) -> pd.DataFrame:
+    """REV_B pays the FundingPips gold commission on every trade (it was priced at Switch raw 0.55bp, spread ~equal)."""
+    px = B.load_h4()["close"].resample("D").last().ffill()
+    if fixed_px:
+        px = px * 0 + fixed_px
+    o = other.copy()
+    rb = o["REV_B"].fillna(0.0)
+    fee = gold_comm_rt / (100.0 * px.reindex(rb.index).ffill().bfill())
+    o["REV_B"] = rb - fee.where(rb != 0, 0.0)
+    return o
+
+
+def T4(base_port, other):
+    out("=" * 110 + "\nT4 FUNDINGPIPS 2-STEP STANDARD: live FP swaps + commissions (swap-free covers FX+metals ONLY)")
+    keep_c, keep_h = dict(NB.CARRY), dict(_hooks)
+    cells = [("FP no add-on ($5/lot, gold+BTC swap)", FP_XAU_SWAP, FP_BTC_SWAP, 5.0, True),
+             ("FP + SWAP-FREE ($10/lot, BTC still -40%)", 0.0, FP_BTC_SWAP, 10.0, True),
+             ("FP + SWAP-FREE, book WITHOUT BTC", 0.0, FP_BTC_SWAP, 10.0, False),
+             ("what-if: FP swap-free AND BTC swap-free", 0.0, 0.0, 10.0, True)]
+    try:
+        for name, xs, bs, comm, with_btc in cells:
+            NB.CARRY["XAUCHAMP"], NB.CARRY["BTC"] = xs, bs
+            _hooks.clear(); _hooks.update(_fp_hooks(comm, 4e-4))
+            classes = {"xau": ["XAUCHAMP"], "crypto": ["BTC"]} if with_btc else {"xau": ["XAUCHAMP"]}
+            bk = book_series(classes)
+            o = _fp_legs(other, comm)
+            out(f"  {name}: book alone Sharpe {sr(bk[(bk.index >= '2016') & (bk.index <= END)]):+.3f}, REV_B alone {sr(o.REV_B['2016':END]):+.3f}")
+            score(name, portfolio(bk, o), base_port)
+    finally:
+        NB.CARRY.clear(); NB.CARRY.update(keep_c)
+        _hooks.clear(); _hooks.update(keep_h)
+    out(f"  (Switch REV_B alone {sr(other.REV_B['2016':END]):+.3f}; base book alone {sr(book_series()['2016':END]):+.3f})")
+
+
+def T4b(base_port, other):
+    """The add-on combinations a FundingPips 2-Step Standard buyer actually chooses between.
+    Swing (needed to hold through weekends on the Master account) ALSO moves forex/metals commission to $10/lot."""
+    out("=" * 110 + "\nT4b FUNDINGPIPS ADD-ON CHOICES (historical-price commission | today's-price commission $3,672)")
+    keep_c, keep_h = dict(NB.CARRY), dict(_hooks)
+    cells = [("Swing only ($10/lot, gold+BTC swap)", FP_XAU_SWAP, 10.0, ["BOOK", "NAS", "REV_B"]),
+             ("Swing + SWAP-FREE (all 3 legs)", 0.0, 10.0, ["BOOK", "NAS", "REV_B"]),
+             ("Swing + SWAP-FREE, BOOK + NAS only", 0.0, 10.0, ["BOOK", "NAS"]),
+             ("no add-on ($5/lot), BOOK + NAS only", FP_XAU_SWAP, 5.0, ["BOOK", "NAS"])]
+    try:
+        for fixed in (None, 3672.0):
+            tag = "today-px" if fixed else "hist-px"
+            for name, xs, comm, legs_ in cells:
+                NB.CARRY["XAUCHAMP"], NB.CARRY["BTC"] = xs, FP_BTC_SWAP
+                _hooks.clear(); _hooks.update(_fp_hooks(comm, 4e-4, fixed))
+                bk = book_series({"xau": ["XAUCHAMP"], "crypto": ["BTC"]})
+                o = _fp_legs(other, comm, fixed)
+                o = o[[c for c in o.columns if c in legs_]]
+                if "REV_B" in legs_:
+                    out(f"  [{tag}] REV_B alone Sharpe {sr(o.REV_B['2016':END]):+.3f}, 2024+ {sr(o.REV_B['2024':END]):+.3f}")
+                score(f"[{tag}] {name}", portfolio(bk, o), base_port)
+    finally:
+        NB.CARRY.clear(); NB.CARRY.update(keep_c)
+        _hooks.clear(); _hooks.update(keep_h)
+
+
 if __name__ == "__main__":
     main()

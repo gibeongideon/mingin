@@ -66,3 +66,23 @@ Contractual levers (no fitted parameter) need only 2 and 3 plus a cost audit.
 - **T2c rebalance timing: NOT APPLICABLE.** The book's H4 bars close at 13:00 and 17:00 NY, never inside the 16:00 REV window, so no book trade lands in the 16:00–16:59 bar.
 - **T3b GLD holdings flow: FAILS** (Sharpe 2.228, t +0.75; halves +0.50 / +0.44).
 - **T3a census: 0 PASS.** 3,154 trials (1,577 symbols: 1,391 shares, 89 ETFs, 45 crypto, 45 FX, 7 indices), family p 1.000 (best WKHS LS t_net +1.23 vs null95 4.46), median trial t_add −3.74, zero trials with t ≥ 1.65. Best liquid names: RHM.DE LO +0.82, CAT LO +0.32, LLY LO +0.21.
+
+## T4 / T4b FundingPips pricing (2026-12-17, after the user chose a FundingPips swap-free account)
+Not an adoption test. It re-prices the same portfolio at FundingPips' costs.
+- **Costs:** live FundingPips-Trial swaps: XAUUSD −67.986 pts/lot/night ≈ −6.76%/yr; BTCUSD −40.1%/yr (triple Friday). Commission: $5/lot (standard) or $10/lot (Swing or Swap-free) on FX + metals; crypto 0.04% per side. Swap-free covers FX + metals ONLY.
+- **REV_B** was priced at Switch raw 0.55bp, so FundingPips adds its gold commission per trade, at both the historical and today's ($3,672) gold price.
+
+**Results** (FP 2-Step Standard @ 5% daily, 100K):
+
+| setup | Sharpe | $/yr | pass |
+|---|---|---|---|
+| no add-on, 3 legs | 1.79 | 12.4K | 92% |
+| swap-free, 3 legs (historical price) | 1.67 | 11.5K | 91% |
+| Swing only, 3 legs | 1.52 (hist) / 1.81 (today) | | |
+| Swing + swap-free, 3 legs (today) | 1.96 | 13.6K | 93% |
+| **Swing + swap-free, BOOK + NAS** | **1.68** | **13.5K** | **98% in 11.2 mo** |
+| no add-on, BOOK + NAS | 1.49 | 11.1K | 96% |
+| what-if: BTC also swap-free (not offered) | 1.90 | | |
+
+- **REV_B at FundingPips** has Sharpe 0.52 (historical) / 1.03 (today's price), 2024+ 0.45–0.52, vs 1.47 at Switch. A ~220-trades/yr, 0.9bp/trade leg cannot carry a fixed $/lot commission.
+- **The book at FundingPips swap-free** has Sharpe 1.107 (Switch 1.104): the gold swap saved roughly equals the extra BTC carry (−40% vs −15%).

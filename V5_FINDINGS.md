@@ -10309,3 +10309,14 @@ All rules re-implemented from the page text, OANDA M5 mid, server = NY+7.
 **T3a:** every tradable Switch share, ETF, crypto, FX and index outside the 70-asset study, through the champion recipe at real cost. As a 4th equal-risk leg, the median trial costs t −3.74. A 0.6-Sharpe sleeve dilutes a 2.2-Sharpe portfolio; the ρ < (s/3)² headroom rule predicted this.
 
 **Ops lesson:** a D1 history pull through the LIVE book bridge (18822) wedged it for ~18 minutes. `symbol_select` on an unsynced symbol blocks the MT5 module server-side while the terminal downloads history, and the load went 38 → 69. The trade-events notifier failed 07:02–07:18 UTC (recovered on its own at 07:20); no book or NAS run fell in that window. Never pull bulk history through a live bridge on the loaded VPS; use Yahoo/OANDA locally. Bulk census via server-side JSON (`conn.execute` + one `conn.eval`) is fine: 2,077 symbols in 7 s instead of ~33,000 netref reads.
+
+**§3fy addendum: priced at FundingPips (T4/T4b, after the user chose a FundingPips swap-free account).**
+- **Costs:** FundingPips swap-free covers FX + metals ONLY. BTC still pays −40.1%/yr, and Swing or Swap-free raises FX/metal commission to $10/lot.
+- **The book:** the gold swap saving and the BTC penalty roughly cancel. Book Sharpe 1.107 vs Switch 1.104.
+- **REV_B dies on commission:** Sharpe 1.47 → 0.52 at $10/lot (historical gold price) or 1.03 (today's price); 2024+ ≈ 0.5.
+- **Best FundingPips setup:** 2-Step Standard @ 5% daily + Swing + Swap-free, running BOOK + NAS ORB only. Sharpe 1.68, ~$13.5K/yr account profit on 100K, **98% pass in ~11 months**.
+- **The full 3-leg version:** 93% pass, $13.6K/yr at today's gold price.
+- **Runbook:** `FUNDINGPIPS-SWAPFREE.md`.
+- **Switch's own Islamic account is not usable:** eligibility is 48 listed countries, swap-free only for a position's first 10 days, then an unpublished flat fee.
+- The FundingPips server clock is UTC+2 = NY+7, same as Switch, so the NAS ORB timing is unchanged.
+
