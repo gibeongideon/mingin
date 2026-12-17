@@ -73,3 +73,10 @@ data/ext13/
 data/v5_runs/scalp_panel/*.npy
 data/v5_runs/scalp_panel/*.parquet
 data/v5_runs/leaderboard/
+data/v5_runs/competition_gamble/*.csv
+data/v5_runs/candle_clock/cells.csv
+data/rev15_switch/
+data/round6/
+
+# raw Switch M5 price pulls (rev15/rev16, round 6): data, not code (memory: data-not-in-git)
+data/rev15_switch/
