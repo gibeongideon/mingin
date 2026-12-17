@@ -345,6 +345,16 @@ def market_moving(m, sym: str, tick):
     return tick, False
 
 
+
+def tick_age_s(tick) -> float:
+    """Seconds since the newest tick, measured on the NTP host clock. Broker stamps sit a whole number of hours
+    from UTC (NY+7), so the offset is removed by rounding. On 2026-12-16 a busy terminal served gold ticks
+    135-153 s old while they still advanced each second, which market_moving() cannot see."""
+    import time as _t
+    raw = int(tick.time_msc) / 1000 - _t.time()
+    return -(raw - round(raw / 3600) * 3600)
+
+
 def ts(sec) -> pd.Timestamp:
     return pd.to_datetime(int(sec), unit="s")
 
@@ -438,6 +448,7 @@ class Runner:
             return 1
         tick, moving = market_moving(m, sym, tick)
         self.srv_now = ts(tick.time)
+        age = tick_age_s(tick)
         if not moving:
             print(f"  {sym} quote static over 30s (server {self.srv_now}) -> market closed; nothing to do")
             return 0
@@ -470,6 +481,10 @@ class Runner:
         self.reconcile({int(o.ticket) for o in orders} | {int(p.ticket) for p in positions})
         for p in positions:
             self.manage_position(p, atr)
+        thr = getattr(self.a, "max_stale_s", None)          # None in replays (historical ticks): guard off
+        if thr is not None and age > float(thr):
+            print(f"  STALE FEED: newest tick is {age:.0f}s old -> pending orders and new entries untouched this run")
+            return 0
         for o in orders:
             self.manage_order(o, day)
         if not positions and not orders and self.st.get("day") != day:
@@ -746,6 +761,7 @@ def main() -> int:
     ap.add_argument("--no-kill", action="store_true",
                     help="monitoring account: report a tripped kill rule but do NOT block entries (2026-12-09, 40080430)")
     ap.add_argument("--report", action="store_true", help="summarise the log; no bridge")
+    ap.add_argument("--max-stale-s", type=float, default=10.0, help="no order changes/entries while the newest tick is older than this")
     a = ap.parse_args()
     MAGIC = a.magic
     VENUE = a.tag.upper() if a.tag != "switch" else "Switch"

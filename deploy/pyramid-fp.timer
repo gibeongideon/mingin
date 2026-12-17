@@ -1,0 +1,7 @@
+[Unit]
+Description=pyramid FP every minute
+[Timer]
+OnCalendar=*-*-* *:*:55
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,150 @@
+calibration OANDA: peak mean|ret| at NY 08:00 (26.3bp)
+calibration Switch: peak mean|ret| at NY 09:00 (22.8bp)
+discovery 2006-04..2018 (12.7y) | validation 2019-2023 | switch 2016-10..2023 | holdout 2024+ LOCKED
+   R1: cells 672, null 95% max|z| 3.58, best |z| 8.24, family p 0.000
+   R3: cells 672, null 95% max|z| 3.73, best |z| 4.59, family p 0.000
+   R6: cells 672, null 95% max|z| 3.84, best |z| 4.40, family p 0.005
+  VOL: cells 672, null 95% max|z| 3.84, best |z| 20.91, family p 0.000
+FIRST: cells 672, null 95% max|z| 3.61, best |z| 7.07, family p 0.000
+
+SURVIVORS of the pre-registered bar: 67
+  DIRECTIONAL-TRADEABLE: 10
+  NON-DIRECTIONAL: 57
+
+  [DIRECTIONAL-TRADEABLE] NY 15:00 DIR=bear -> R1: n 1381 (108.7/yr) z disc +7.21 val +3.60 switch +3.85 | raw +2.75bp excess +1.97bp vs cost 0.90bp (long)
+  [DIRECTIONAL-TRADEABLE] NY 15:00 DIR=bull -> R1: n 1458 (114.7/yr) z disc -7.60 val -4.05 switch -3.99 | raw -1.26bp excess -2.04bp vs cost 0.90bp (short)
+  [DIRECTIONAL-TRADEABLE] NY 15:00 REL=down -> R1: n 1064 (83.7/yr) z disc +6.58 val +2.97 switch +2.57 | raw +2.91bp excess +2.12bp vs cost 0.90bp (long)
+  [DIRECTIONAL-TRADEABLE] NY 15:00 REL=up -> R1: n 1182 (93.0/yr) z disc -6.20 val -3.34 switch -3.02 | raw -1.10bp excess -1.89bp vs cost 0.90bp (short)
+  [DIRECTIONAL-TRADEABLE] NY 15:00 CLZ=high -> R1: n 1188 (93.5/yr) z disc -8.09 val -4.14 switch -5.05 | raw -1.48bp excess -2.26bp vs cost 0.90bp (short)
+  [DIRECTIONAL-TRADEABLE] NY 15:00 CLZ=low -> R1: n 1091 (85.9/yr) z disc +8.24 val +5.03 switch +5.68 | raw +3.39bp excess +2.60bp vs cost 0.90bp (long)
+  [DIRECTIONAL-TRADEABLE] NY 15:00 SHAPE=bear_BW -> R1: n 796 (62.6/yr) z disc +6.03 val +4.28 switch +4.46 | raw +3.17bp excess +2.39bp vs cost 0.90bp (long)
+  [DIRECTIONAL-TRADEABLE] NY 15:00 SHAPE=bear_UW -> R1: n 270 (21.2/yr) z disc +4.37 val +2.42 switch +2.20 | raw +3.56bp excess +2.78bp vs cost 0.90bp (long)
+  [DIRECTIONAL-TRADEABLE] NY 15:00 SHAPE=bull_BW -> R1: n 837 (65.9/yr) z disc -7.67 val -3.27 switch -3.69 | raw -1.79bp excess -2.58bp vs cost 0.90bp (short)
+  [DIRECTIONAL-TRADEABLE] NY 15:00 SHAPE=bull_LW -> R1: n 310 (24.4/yr) z disc -3.69 val -2.67 switch -2.84 | raw -1.43bp excess -2.22bp vs cost 0.90bp (short)
+  [NON-DIRECTIONAL] NY 00:00 SIZE=large -> VOL: n 807 (63.5/yr) z disc +17.16 val +10.51 switch +11.36 | next range x1.36 vs the hour's norm
+  [NON-DIRECTIONAL] NY 00:00 SIZE=small -> VOL: n 719 (56.6/yr) z disc -12.27 val -7.58 switch -7.59 | next range x0.79 vs the hour's norm
+  [NON-DIRECTIONAL] NY 01:00 SIZE=large -> VOL: n 825 (64.9/yr) z disc +16.36 val +11.11 switch +11.69 | next range x1.32 vs the hour's norm
+  [NON-DIRECTIONAL] NY 01:00 SIZE=norm -> VOL: n 1717 (135.1/yr) z disc -3.94 val -3.27 switch -3.43 | next range x0.95 vs the hour's norm
+  [NON-DIRECTIONAL] NY 01:00 SIZE=small -> VOL: n 734 (57.8/yr) z disc -11.31 val -6.45 switch -6.75 | next range x0.82 vs the hour's norm
+  [NON-DIRECTIONAL] NY 02:00 SIZE=large -> VOL: n 795 (62.6/yr) z disc +15.00 val +11.27 switch +11.39 | next range x1.30 vs the hour's norm
+  [NON-DIRECTIONAL] NY 02:00 SIZE=small -> VOL: n 740 (58.2/yr) z disc -13.06 val -7.92 switch -8.16 | next range x0.79 vs the hour's norm
+  [NON-DIRECTIONAL] NY 03:00 SIZE=large -> VOL: n 808 (63.6/yr) z disc +16.55 val +11.40 switch +12.43 | next range x1.33 vs the hour's norm
+  [NON-DIRECTIONAL] NY 03:00 SIZE=small -> VOL: n 703 (55.3/yr) z disc -11.58 val -9.40 switch -9.24 | next range x0.81 vs the hour's norm
+  [NON-DIRECTIONAL] NY 04:00 SIZE=large -> VOL: n 782 (61.5/yr) z disc +14.57 val +12.77 switch +13.25 | next range x1.28 vs the hour's norm
+  [NON-DIRECTIONAL] NY 04:00 SIZE=small -> VOL: n 711 (56.0/yr) z disc -9.55 val -8.23 switch -8.69 | next range x0.84 vs the hour's norm
+  [NON-DIRECTIONAL] NY 05:00 SIZE=large -> VOL: n 792 (62.3/yr) z disc +14.98 val +12.73 switch +13.50 | next range x1.30 vs the hour's norm
+  [NON-DIRECTIONAL] NY 05:00 SIZE=small -> VOL: n 660 (51.9/yr) z disc -11.16 val -7.31 switch -7.74 | next range x0.81 vs the hour's norm
+  [NON-DIRECTIONAL] NY 06:00 SIZE=large -> VOL: n 794 (62.5/yr) z disc +13.35 val +11.33 switch +12.41 | next range x1.25 vs the hour's norm
+  [NON-DIRECTIONAL] NY 06:00 SIZE=small -> VOL: n 697 (54.9/yr) z disc -11.10 val -8.94 switch -10.43 | next range x0.82 vs the hour's norm
+  [NON-DIRECTIONAL] NY 07:00 SIZE=large -> VOL: n 755 (59.4/yr) z disc +9.68 val +6.92 switch +6.30 | next range x1.20 vs the hour's norm
+  [NON-DIRECTIONAL] NY 07:00 SIZE=small -> VOL: n 692 (54.5/yr) z disc -8.71 val -3.30 switch -4.13 | next range x0.84 vs the hour's norm
+  [NON-DIRECTIONAL] NY 08:00 SIZE=large -> VOL: n 798 (62.8/yr) z disc +13.55 val +12.03 switch +13.29 | next range x1.26 vs the hour's norm
+  [NON-DIRECTIONAL] NY 08:00 SIZE=small -> VOL: n 683 (53.8/yr) z disc -13.31 val -9.47 switch -10.02 | next range x0.78 vs the hour's norm
+  [NON-DIRECTIONAL] NY 09:00 SIZE=large -> VOL: n 788 (62.0/yr) z disc +12.40 val +9.11 switch +10.26 | next range x1.24 vs the hour's norm
+  [NON-DIRECTIONAL] NY 09:00 SIZE=small -> VOL: n 656 (51.6/yr) z disc -13.16 val -9.78 switch -10.89 | next range x0.78 vs the hour's norm
+  [NON-DIRECTIONAL] NY 10:00 BODY=maru -> VOL: n 530 (41.7/yr) z disc +4.41 val +2.41 switch +3.36 | next range x1.10 vs the hour's norm
+  [NON-DIRECTIONAL] NY 10:00 SIZE=large -> VOL: n 781 (61.5/yr) z disc +14.87 val +11.44 switch +12.79 | next range x1.31 vs the hour's norm
+  [NON-DIRECTIONAL] NY 10:00 SIZE=small -> VOL: n 652 (51.3/yr) z disc -13.20 val -9.51 switch -11.06 | next range x0.77 vs the hour's norm
+  [NON-DIRECTIONAL] NY 11:00 BODY=maru -> VOL: n 540 (42.5/yr) z disc +6.06 val +2.60 switch +3.11 | next range x1.15 vs the hour's norm
+  [NON-DIRECTIONAL] NY 11:00 SIZE=large -> VOL: n 827 (65.1/yr) z disc +17.27 val +13.79 switch +15.80 | next range x1.37 vs the hour's norm
+  [NON-DIRECTIONAL] NY 11:00 SIZE=small -> VOL: n 699 (55.0/yr) z disc -14.83 val -10.14 switch -11.36 | next range x0.75 vs the hour's norm
+  [NON-DIRECTIONAL] NY 12:00 BODY=maru -> VOL: n 503 (39.6/yr) z disc +4.48 val +2.49 switch +3.89 | next range x1.11 vs the hour's norm
+  [NON-DIRECTIONAL] NY 12:00 SIZE=large -> VOL: n 830 (65.3/yr) z disc +18.11 val +13.97 switch +14.70 | next range x1.38 vs the hour's norm
+  [NON-DIRECTIONAL] NY 12:00 SIZE=small -> VOL: n 719 (56.6/yr) z disc -15.45 val -9.38 switch -11.38 | next range x0.75 vs the hour's norm
+  [NON-DIRECTIONAL] NY 13:00 SIZE=large -> VOL: n 762 (60.0/yr) z disc +18.48 val +12.76 switch +14.88 | next range x1.52 vs the hour's norm
+  [NON-DIRECTIONAL] NY 13:00 SIZE=small -> VOL: n 671 (52.8/yr) z disc -14.23 val -9.89 switch -11.02 | next range x0.71 vs the hour's norm
+  [NON-DIRECTIONAL] NY 14:00 BODY=maru -> VOL: n 605 (47.6/yr) z disc +4.99 val +3.23 switch +3.84 | next range x1.12 vs the hour's norm
+  [NON-DIRECTIONAL] NY 14:00 SIZE=large -> VOL: n 885 (69.7/yr) z disc +20.91 val +15.76 switch +18.33 | next range x1.50 vs the hour's norm
+  [NON-DIRECTIONAL] NY 14:00 SIZE=norm -> VOL: n 1517 (119.4/yr) z disc -3.90 val -4.16 switch -4.66 | next range x0.94 vs the hour's norm
+  [NON-DIRECTIONAL] NY 14:00 SIZE=small -> VOL: n 787 (61.9/yr) z disc -16.75 val -11.21 switch -12.95 | next range x0.71 vs the hour's norm
+  [NON-DIRECTIONAL] NY 14:00 REL=inside -> VOL: n 952 (74.9/yr) z disc -5.12 val -2.58 switch -3.18 | next range x0.91 vs the hour's norm
+  [NON-DIRECTIONAL] NY 15:00 BODY=maru -> VOL: n 697 (54.9/yr) z disc +4.03 val +2.20 switch +3.39 | next range x1.08 vs the hour's norm
+  [NON-DIRECTIONAL] NY 15:00 SIZE=large -> VOL: n 828 (65.2/yr) z disc +20.54 val +15.57 switch +17.89 | next range x1.43 vs the hour's norm
+  [NON-DIRECTIONAL] NY 15:00 SIZE=small -> VOL: n 783 (61.6/yr) z disc -16.99 val -10.27 switch -12.34 | next range x0.74 vs the hour's norm
+  [NON-DIRECTIONAL] NY 18:00 SIZE=large -> VOL: n 849 (66.8/yr) z disc +18.89 val +14.41 switch +15.79 | next range x1.40 vs the hour's norm
+  [NON-DIRECTIONAL] NY 18:00 SIZE=norm -> VOL: n 1611 (126.8/yr) z disc -4.35 val -2.91 switch -3.71 | next range x0.95 vs the hour's norm
+  [NON-DIRECTIONAL] NY 18:00 SIZE=small -> VOL: n 752 (59.2/yr) z disc -13.71 val -11.65 switch -12.11 | next range x0.77 vs the hour's norm
+  [NON-DIRECTIONAL] NY 19:00 SIZE=large -> VOL: n 799 (62.9/yr) z disc +15.97 val +13.15 switch +15.31 | next range x1.34 vs the hour's norm
+  [NON-DIRECTIONAL] NY 19:00 SIZE=small -> VOL: n 738 (58.1/yr) z disc -10.82 val -9.71 switch -10.18 | next range x0.82 vs the hour's norm
+  [NON-DIRECTIONAL] NY 20:00 SIZE=large -> VOL: n 786 (61.9/yr) z disc +17.49 val +10.91 switch +12.04 | next range x1.41 vs the hour's norm
+  [NON-DIRECTIONAL] NY 20:00 SIZE=norm -> VOL: n 1797 (141.4/yr) z disc -4.79 val -3.69 switch -4.28 | next range x0.94 vs the hour's norm
+  [NON-DIRECTIONAL] NY 20:00 SIZE=small -> VOL: n 693 (54.5/yr) z disc -10.91 val -5.85 switch -5.99 | next range x0.80 vs the hour's norm
+  [NON-DIRECTIONAL] NY 21:00 SIZE=large -> VOL: n 848 (66.7/yr) z disc +19.21 val +13.47 switch +15.56 | next range x1.42 vs the hour's norm
+  [NON-DIRECTIONAL] NY 21:00 SIZE=norm -> VOL: n 1615 (127.1/yr) z disc -4.35 val -2.87 switch -2.76 | next range x0.94 vs the hour's norm
+  [NON-DIRECTIONAL] NY 21:00 SIZE=small -> VOL: n 812 (63.9/yr) z disc -13.50 val -10.02 switch -12.13 | next range x0.78 vs the hour's norm
+  [NON-DIRECTIONAL] NY 22:00 SIZE=large -> VOL: n 821 (64.6/yr) z disc +20.28 val +13.82 switch +14.49 | next range x1.46 vs the hour's norm
+  [NON-DIRECTIONAL] NY 22:00 SIZE=norm -> VOL: n 1719 (135.3/yr) z disc -5.03 val -3.88 switch -3.56 | next range x0.94 vs the hour's norm
+  [NON-DIRECTIONAL] NY 22:00 SIZE=small -> VOL: n 732 (57.6/yr) z disc -13.78 val -8.48 switch -9.44 | next range x0.76 vs the hour's norm
+  [NON-DIRECTIONAL] NY 23:00 SIZE=large -> VOL: n 817 (64.3/yr) z disc +18.54 val +10.04 switch +12.09 | next range x1.41 vs the hour's norm
+  [NON-DIRECTIONAL] NY 23:00 SIZE=norm -> VOL: n 1694 (133.3/yr) z disc -4.80 val -3.03 switch -3.52 | next range x0.94 vs the hour's norm
+  [NON-DIRECTIONAL] NY 23:00 SIZE=small -> VOL: n 759 (59.7/yr) z disc -12.06 val -6.00 switch -7.01 | next range x0.79 vs the hour's norm
+
+HOLDOUT 2024+ (opened once):
+  NY 15:00 DIR=bear R1: holdout z +1.39 -> FAILED
+  NY 15:00 DIR=bull R1: holdout z -1.50 -> FAILED
+  NY 15:00 REL=down R1: holdout z +0.82 -> FAILED
+  NY 15:00 REL=up R1: holdout z -0.96 -> FAILED
+  NY 15:00 CLZ=high R1: holdout z -1.72 -> HELD
+  NY 15:00 CLZ=low R1: holdout z +1.21 -> FAILED
+  NY 15:00 SHAPE=bear_BW R1: holdout z +1.38 -> FAILED
+  NY 15:00 SHAPE=bear_UW R1: holdout z -0.49 -> FAILED
+  NY 15:00 SHAPE=bull_BW R1: holdout z -1.55 -> FAILED
+  NY 15:00 SHAPE=bull_LW R1: holdout z -0.38 -> FAILED
+  NY 00:00 SIZE=large VOL: holdout z +8.68 -> HELD
+  NY 00:00 SIZE=small VOL: holdout z -5.95 -> HELD
+  NY 01:00 SIZE=large VOL: holdout z +9.09 -> HELD
+  NY 01:00 SIZE=norm VOL: holdout z -2.46 -> HELD
+  NY 01:00 SIZE=small VOL: holdout z -6.95 -> HELD
+  NY 02:00 SIZE=large VOL: holdout z +9.18 -> HELD
+  NY 02:00 SIZE=small VOL: holdout z -7.41 -> HELD
+  NY 03:00 SIZE=large VOL: holdout z +9.51 -> HELD
+  NY 03:00 SIZE=small VOL: holdout z -6.56 -> HELD
+  NY 04:00 SIZE=large VOL: holdout z +10.22 -> HELD
+  NY 04:00 SIZE=small VOL: holdout z -6.12 -> HELD
+  NY 05:00 SIZE=large VOL: holdout z +8.41 -> HELD
+  NY 05:00 SIZE=small VOL: holdout z -5.19 -> HELD
+  NY 06:00 SIZE=large VOL: holdout z +8.22 -> HELD
+  NY 06:00 SIZE=small VOL: holdout z -6.61 -> HELD
+  NY 07:00 SIZE=large VOL: holdout z +5.94 -> HELD
+  NY 07:00 SIZE=small VOL: holdout z -3.40 -> HELD
+  NY 08:00 SIZE=large VOL: holdout z +8.60 -> HELD
+  NY 08:00 SIZE=small VOL: holdout z -7.31 -> HELD
+  NY 09:00 SIZE=large VOL: holdout z +8.96 -> HELD
+  NY 09:00 SIZE=small VOL: holdout z -7.12 -> HELD
+  NY 10:00 BODY=maru VOL: holdout z +1.38 -> FAILED
+  NY 10:00 SIZE=large VOL: holdout z +9.20 -> HELD
+  NY 10:00 SIZE=small VOL: holdout z -8.63 -> HELD
+  NY 11:00 BODY=maru VOL: holdout z +0.03 -> FAILED
+  NY 11:00 SIZE=large VOL: holdout z +9.82 -> HELD
+  NY 11:00 SIZE=small VOL: holdout z -8.03 -> HELD
+  NY 12:00 BODY=maru VOL: holdout z +0.25 -> FAILED
+  NY 12:00 SIZE=large VOL: holdout z +10.37 -> HELD
+  NY 12:00 SIZE=small VOL: holdout z -7.59 -> HELD
+  NY 13:00 SIZE=large VOL: holdout z +9.35 -> HELD
+  NY 13:00 SIZE=small VOL: holdout z -7.53 -> HELD
+  NY 14:00 BODY=maru VOL: holdout z +0.48 -> FAILED
+  NY 14:00 SIZE=large VOL: holdout z +11.08 -> HELD
+  NY 14:00 SIZE=norm VOL: holdout z -3.54 -> HELD
+  NY 14:00 SIZE=small VOL: holdout z -8.29 -> HELD
+  NY 14:00 REL=inside VOL: holdout z -1.85 -> HELD
+  NY 15:00 BODY=maru VOL: holdout z +2.68 -> HELD
+  NY 15:00 SIZE=large VOL: holdout z +11.58 -> HELD
+  NY 15:00 SIZE=small VOL: holdout z -9.97 -> HELD
+  NY 18:00 SIZE=large VOL: holdout z +12.19 -> HELD
+  NY 18:00 SIZE=norm VOL: holdout z -3.38 -> HELD
+  NY 18:00 SIZE=small VOL: holdout z -9.47 -> HELD
+  NY 19:00 SIZE=large VOL: holdout z +11.25 -> HELD
+  NY 19:00 SIZE=small VOL: holdout z -8.05 -> HELD
+  NY 20:00 SIZE=large VOL: holdout z +8.24 -> HELD
+  NY 20:00 SIZE=norm VOL: holdout z -2.43 -> HELD
+  NY 20:00 SIZE=small VOL: holdout z -6.42 -> HELD
+  NY 21:00 SIZE=large VOL: holdout z +11.57 -> HELD
+  NY 21:00 SIZE=norm VOL: holdout z -3.35 -> HELD
+  NY 21:00 SIZE=small VOL: holdout z -8.37 -> HELD
+  NY 22:00 SIZE=large VOL: holdout z +10.25 -> HELD
+  NY 22:00 SIZE=norm VOL: holdout z -2.88 -> HELD
+  NY 22:00 SIZE=small VOL: holdout z -7.99 -> HELD
+  NY 23:00 SIZE=large VOL: holdout z +7.84 -> HELD
+  NY 23:00 SIZE=norm VOL: holdout z -2.94 -> HELD
+  NY 23:00 SIZE=small VOL: holdout z -4.75 -> HELD
+  held 54/67

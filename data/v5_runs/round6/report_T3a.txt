@@ -1,0 +1,36 @@
+T3a CENSUS SCREEN: 3154 trials (1577 symbols) vs base portfolio Sharpe +2.211
+family max-stat (gross bootstrap, net stat): best WKHS.US:LS t_net +1.23 p 1.000 (null95 4.46; gross max t +1.92 p 1.000)
+median trial t_add -3.74; trials t_add>=1.65: 0; PASS: 0
+by group (median t_add / best):
+  Classic Cryptos  n    90  median -4.77  best ADAUSD:LS -0.76
+  Classic ETFs     n   178  median -4.99  best UST.FR:LO -1.03
+  Classic FX       n    90  median -3.25  best USDHKD:LO +1.22
+  Classic Indices  n    14  median -3.11  best HKG33:LO -1.30
+  Classic Shares   n  2782  median -3.70  best WKHS.US:LS +1.23
+top 25:
+       key            grp    yahoo  spread_bp  carry_l  carry_s  sr_net  sr_gross  net24  corr_base  t_add  sr_port  pass
+WKHS.US:LS Classic Shares     WKHS   +200.000   +4.000   +3.500  +0.831    +0.888 +0.474     -0.073 +1.229   +2.409 False
+ USDHKD:LO     Classic FX USDHKD=X     +2.115   -0.702   +2.374  +0.975    +0.173 +0.062     +0.003 +1.219   +2.401 False
+ RHM.DE:LO Classic Shares   RHM.DE     +6.771   +4.000   +3.500  +0.897    +1.026 +0.762     +0.028 +0.819   +2.337 False
+ GAW.UK:LO Classic Shares    GAW.L    +29.674   +4.000   +3.500  +0.848    +1.130 +0.058     +0.030 +0.652   +2.311 False
+ CGC.US:LS Classic Shares      CGC   +200.000   +4.000   +3.500  +0.676    +0.868 -0.131     -0.053 +0.612   +2.309 False
+BNGO.US:LS Classic Shares     BNGO   +200.000   +4.000   +3.500  +0.612    +0.723 +0.138     -0.040 +0.329   +2.263 False
+ RHM.DE:LS Classic Shares   RHM.DE     +6.771   +4.000   +3.500  +0.715    +0.842 +0.544     +0.014 +0.326   +2.261 False
+ CAT.US:LO Classic Shares      CAT     +5.582   +4.000   +3.500  +0.819    +1.080 +0.571     +0.071 +0.315   +2.258 False
+ LLY.US:LO Classic Shares      LLY     +2.158   +4.000   +3.500  +0.773    +1.064 +0.232     +0.064 +0.210   +2.243 False
+ AMD.US:LO Classic Shares      AMD     +7.369   +4.000   +3.500  +0.810    +1.080 +0.397     +0.093 +0.156   +2.234 False
+SPOT.US:LO Classic Shares     SPOT     +4.817   +4.000   +3.500  +0.752    +0.848 +0.438     +0.078 +0.060   +2.220 False
+NVDA.US:LO Classic Shares     NVDA    +24.008   +4.000   +3.500  +0.765    +1.362 +0.387     +0.093 +0.012   +2.213 False
+ CGC.US:LO Classic Shares      CGC   +200.000   +4.000   +3.500  +0.607    +0.767 -0.107     +0.019 -0.046   +2.204 False
+CABO.US:LS Classic Shares     CABO   +200.000   +4.000   +3.500  +0.449    +0.582 +0.031     -0.053 -0.108   +2.194 False
+ ABB.SE:LO Classic Shares   ABB.ST     +5.847   +4.000   +3.500  +0.558    +0.782 +0.320     +0.008 -0.141   +2.189 False
+ GAW.UK:LS Classic Shares    GAW.L    +29.674   +4.000   +3.500  +0.526    +0.839 -0.121     +0.000 -0.193   +2.181 False
+SPOT.US:LS Classic Shares     SPOT     +4.817   +4.000   +3.500  +0.528    +0.625 +0.335     +0.003 -0.205   +2.179 False
+ EME.US:LO Classic Shares      EME     +4.810   +4.000   +3.500  +0.626    +0.924 +0.601     +0.056 -0.209   +2.179 False
+  BA.US:LO Classic Shares       BA    +19.015   +4.000   +3.500  +0.648    +0.854 -0.166     +0.073 -0.246   +2.174 False
+  GS.US:LO Classic Shares       GS     +3.880   +4.000   +3.500  +0.626    +0.850 +0.401     +0.067 -0.278   +2.169 False
+ENPH.US:LO Classic Shares     ENPH   +152.185   +4.000   +3.500  +0.573    +0.809 -0.168     +0.053 -0.365   +2.156 False
+  UI.US:LO Classic Shares       UI     +4.099   +4.000   +3.500  +0.554    +0.747 +0.453     +0.045 -0.374   +2.154 False
+TSLA.US:LO Classic Shares     TSLA     +8.712   +4.000   +3.500  +0.680    +0.993 +0.113     +0.114 -0.385   +2.154 False
+ EURDKK:LO     Classic FX EURDKK=X     +2.448   -0.149   +1.116  +0.454    +0.172 +0.019     -0.005 -0.389   +2.150 False
+COST.US:LO Classic Shares     COST     +2.856   +4.000   +3.500  +0.614    +0.895 +0.141     +0.081 -0.398   +2.151 False

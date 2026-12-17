@@ -1,0 +1,32 @@
+==============================================================================================================
+T1 EMA 20/50 cross + EMA200, XAUUSD M30, server 07-19, SL 1%, flat 20:00 server (code 78968)
+  cost gross
+    2007-2019 (OOS)        n   906 win 0.492 meanR +0.0351 t +1.71 PF 1.17 | long n 444 meanR +0.0333 | short n 462 meanR +0.0369
+    2020-01..2026-10 (author) n   464 win 0.534 meanR +0.0918 t +2.99 PF 1.46 | long n 256 meanR +0.0729 | short n 208 meanR +0.1152
+    2026-10+               n     9 win 0.333 meanR -0.2194 t -0.78 PF 0.55 | long n 2 meanR -1.0000 | short n 7 meanR +0.0037
+  cost raw 0.55bp
+    2007-2019 (OOS)        n   906 win 0.489 meanR +0.0296 t +1.44 PF 1.14 | long n 444 meanR +0.0278 | short n 462 meanR +0.0314
+    2020-01..2026-10 (author) n   464 win 0.522 meanR +0.0863 t +2.81 PF 1.43 | long n 256 meanR +0.0674 | short n 208 meanR +0.1097
+    2026-10+               n     9 win 0.333 meanR -0.2249 t -0.80 PF 0.54 | long n 2 meanR -1.0055 | short n 7 meanR -0.0018
+  cost Goat 0.9bp
+    2007-2019 (OOS)        n   906 win 0.487 meanR +0.0261 t +1.27 PF 1.12 | long n 444 meanR +0.0243 | short n 462 meanR +0.0279
+    2020-01..2026-10 (author) n   464 win 0.522 meanR +0.0828 t +2.70 PF 1.41 | long n 256 meanR +0.0639 | short n 208 meanR +0.1062
+    2026-10+               n     9 win 0.333 meanR -0.2284 t -0.82 PF 0.53 | long n 2 meanR -1.0090 | short n 7 meanR -0.0053
+  replication vs author (500 tr, 52.8% win, PF 1.46, avg win/loss 1.30): n 464, win 0.534, PF 1.46, avg win/loss 1.27
+  CONTROLS (gross):
+    2007-2019: strategy meanR +0.0351 | random-direction pctile 0.895 | LONG-only same bars meanR +0.0094 (t +0.46) | SHORT-only +0.0110
+    2020-2026: strategy meanR +0.0859 | random-direction pctile 0.999 | LONG-only same bars meanR -0.0198 (t -0.68) | SHORT-only +0.0250
+  by year (gross meanR, n): 2006:+0.058/55  2007:+0.145/64  2008:+0.121/65  2009:-0.026/64  2010:+0.108/67  2011:-0.116/57  2012:-0.060/58  2013:-0.002/76  2014:+0.162/67  2015:+0.094/81  2016:+0.001/69  2017:+0.102/72  2018:-0.019/90  2019:-0.064/76  2020:+0.096/65  2021:-0.005/72  2022:+0.248/73  2023:+0.055/73  2024:+0.022/72  2025:+0.041/62  2026:+0.152/56
+  NEIGHBOURHOOD (gross meanR / t, 2007-2019 | 2020-2026):
+    10/30 trend 100 session on : +0.0073/+0.43 n 1643 | +0.0194/+0.81 n 812
+    10/30 trend 100 session off: +0.0212/+1.23 n 2201 | +0.0231/+0.93 n 1085
+    10/30 trend 200 session on : +0.0029/+0.16 n 1503 | +0.0093/+0.37 n 716
+    10/30 trend 200 session off: +0.0265/+1.54 n 2066 | +0.0069/+0.28 n 1014
+    20/50 trend 100 session on : +0.0190/+1.04 n 1212 | +0.1021/+3.47 n 614
+    20/50 trend 100 session off: +0.0111/+0.62 n 1794 | +0.0756/+2.98 n 925
+    20/50 trend 200 session on : +0.0364/+1.77 n 961 | +0.0859/+2.80 n 473
+    20/50 trend 200 session off: +0.0172/+0.89 n 1421 | +0.0629/+2.30 n 733
+    50/100 trend 100 session on : +0.0665/+2.22 n 556 | +0.0859/+2.08 n 310
+    50/100 trend 100 session off: +0.0021/+0.09 n 1083 | +0.0301/+0.95 n 559
+    50/100 trend 200 session on : +0.0540/+1.83 n 511 | +0.0787/+1.86 n 290
+    50/100 trend 200 session off: +0.0057/+0.24 n 998 | +0.0372/+1.14 n 523

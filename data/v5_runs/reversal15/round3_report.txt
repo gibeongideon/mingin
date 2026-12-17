@@ -1,0 +1,100 @@
+==============================================================================================================
+E14 PANEL SCAN: fade the 60 min before each NY anchor, hold 30 min (two-sided), 25 instruments
+  1093 cells; null 95% max-t 4.23; best observed 11.80; family p 0.000
+  significant cells: 46 (REVERSAL 46, CONTINUATION 0)
+          cell      sym anchor  n_pre  bp_pre  t_pre  bp_24  t_24   cost     side  net_pre  net_24  sig
+  XAUEUR@16:00   XAUEUR  16:00   4008   +1.76 +11.85  +1.32 +2.75  +1.40 REVERSAL    +0.36   -0.08 True
+  XAUUSD@16:00   XAUUSD  16:00   3867   +1.68 +11.75  +1.37 +2.66  +0.55 REVERSAL    +1.13   +0.82 True
+  XAGUSD@16:00   XAGUSD  16:00   3390   +2.86 +10.65  +3.81 +3.36  +6.80 REVERSAL    -3.94   -2.99 True
+  USDCAD@17:00   USDCAD  17:00   3300   +0.81  +8.90  +0.11 +1.24  +0.70 REVERSAL    +0.11   -0.59 True
+  USDCHF@18:00   USDCHF  18:00   2919   +0.81  +8.60  +0.03 +0.14  +0.70 REVERSAL    +0.11   -0.67 True
+  EURGBP@18:00   EURGBP  18:00   3086   +0.70  +8.49  +0.16 +1.41  +0.85 REVERSAL    -0.15   -0.69 True
+  EURGBP@17:30   EURGBP  17:30   2987   +0.57  +7.87  +0.72 +6.33  +0.85 REVERSAL    -0.28   -0.13 True
+  USDCHF@17:30   USDCHF  17:30   2689   +0.70  +7.71  +0.80 +5.06  +0.70 REVERSAL    +0.00   +0.10 True
+  EURGBP@15:00   EURGBP  15:00   4216   +0.58  +7.65  +0.11 +1.13  +0.85 REVERSAL    -0.27   -0.74 True
+WTICOUSD@16:00 WTICOUSD  16:00   3704   +2.21  +7.35  +0.23 +0.21  +2.40 REVERSAL    -0.19   -2.17 True
+  USDCAD@18:00   USDCAD  18:00   3039   +0.61  +7.13  +0.58 +4.16  +0.70 REVERSAL    -0.09   -0.12 True
+  USDCAD@17:30   USDCAD  17:30   3000   +0.58  +7.09  +0.19 +2.22  +0.70 REVERSAL    -0.12   -0.51 True
+  EURGBP@16:30   EURGBP  16:30   4149   +0.53  +6.84  +0.07 +0.68  +0.85 REVERSAL    -0.32   -0.78 True
+  BCOUSD@16:00   BCOUSD  16:00   3147   +2.06  +6.69  -1.05 -1.06  +8.80 REVERSAL    -6.74   -9.85 True
+AU200AUD@16:00 AU200AUD  16:00    911   +1.67  +6.40  +0.57 +1.17  +2.30 REVERSAL    -0.63   -1.73 True
+  GBPUSD@18:00   GBPUSD  18:00   3152   +0.59  +6.30  +0.19 +0.99  +0.60 REVERSAL    -0.01   -0.41 True
+  USDCHF@15:00   USDCHF  15:00   4238   +0.64  +6.02  -0.07 -0.31  +0.70 REVERSAL    -0.06   -0.77 True
+  EURUSD@17:00   EURUSD  17:00   3331   +0.49  +5.96  -0.07 -0.69  +0.60 REVERSAL    -0.11   -0.67 True
+  EURGBP@16:00   EURGBP  16:00   4143   +0.41  +5.92  -0.05 -0.61  +0.85 REVERSAL    -0.44   -0.90 True
+  XAUEUR@13:30   XAUEUR  13:30   3984   +1.31  +5.83  +0.29 +0.43  +1.40 REVERSAL    -0.09   -1.11 True
+  AUDUSD@18:00   AUDUSD  18:00   3183   +0.91  +5.80  +0.42 +1.69  +0.60 REVERSAL    +0.31   -0.18 True
+  NZDUSD@18:00   NZDUSD  18:00   3157   +1.01  +5.77  +0.54 +1.85  +0.60 REVERSAL    +0.41   -0.06 True
+  USDCHF@07:30   USDCHF  07:30   4348   +0.74  +5.25  +0.00 +0.01  +0.70 REVERSAL    +0.04   -0.70 True
+  EURUSD@18:00   EURUSD  18:00   3205   +0.41  +5.07  +0.16 +0.77  +0.60 REVERSAL    -0.19   -0.44 True
+  GBPUSD@17:30   GBPUSD  17:30   3032   +0.44  +5.04  +0.52 +4.14  +0.60 REVERSAL    -0.16   -0.08 True
+  XAUEUR@17:00   XAUEUR  17:00   1167   +1.32  +4.94    NaN   NaN  +1.40 REVERSAL    -0.08     NaN True
+  GBPUSD@16:00   GBPUSD  16:00   4271   +0.39  +4.86  -0.04 -0.30  +0.60 REVERSAL    -0.21   -0.64 True
+  EURGBP@23:00   EURGBP  23:00   3307   +0.31  +4.72  +0.04 +0.50  +0.85 REVERSAL    -0.54   -0.81 True
+  EURGBP@13:00   EURGBP  13:00   4282   +0.46  +4.67  -0.14 -1.03  +0.85 REVERSAL    -0.39   -0.99 True
+  EURGBP@23:30   EURGBP  23:30   3285   +0.28  +4.65  +0.04 +0.47  +0.85 REVERSAL    -0.57   -0.81 True
+  EURGBP@11:00   EURGBP  11:00   4329   +0.66  +4.65  -0.22 -1.11  +0.85 REVERSAL    -0.19   -1.07 True
+JP225USD@09:30 JP225USD  09:30   3660   +2.21  +4.65  -0.16 -0.12 +11.40 REVERSAL    -9.19  -11.56 True
+  EURUSD@15:00   EURUSD  15:00   4329   +0.49  +4.57  +0.21 +0.95  +0.60 REVERSAL    -0.11   -0.39 True
+WTICOUSD@09:00 WTICOUSD  09:00   4548   +3.63  +4.54  +5.12 +2.57  +2.40 REVERSAL    +1.23   +2.72 True
+  EURJPY@18:30   EURJPY  18:30   3385   +0.58  +4.51  +0.86 +3.41  +1.00 REVERSAL    -0.42   -0.14 True
+  GBPJPY@17:00   GBPJPY  17:00   3407   +0.77  +4.47  +0.14 +0.83  +1.20 REVERSAL    -0.43   -1.06 True
+  EURUSD@02:00   EURUSD  02:00   4369   +0.58  +4.45  +0.21 +0.90  +0.60 REVERSAL    -0.02   -0.39 True
+  USDCAD@19:00   USDCAD  19:00   3309   +0.39  +4.38  +0.16 +1.21  +0.70 REVERSAL    -0.31   -0.54 True
+  XAUEUR@18:00   XAUEUR  18:00   1157   +1.87  +4.34    NaN   NaN  +1.40 REVERSAL    +0.47     NaN True
+  EURGBP@17:00   EURGBP  17:00   3200   +0.53  +4.33  +0.13 +0.94  +0.85 REVERSAL    -0.32   -0.72 True
+  per-instrument count of significant anchors: EURGBP:12, USDCHF:5, XAUEUR:4, USDCAD:4, GBPUSD:4, EURUSD:4, XAGUSD:2, WTICOUSD:2, XAUUSD:1, BCOUSD:1, AU200AUD:1, AUDUSD:1, NZDUSD:1, JP225USD:1, EURJPY:1, GBPJPY:1, SPX500USD:1
+==============================================================================================================
+E15 BASKETS (net of cost; daily pnl in bp of unit notional)
+  E15a candidates (significant, pre-2024 net > 0, best per instrument): ['XAUEUR@16:00', 'XAUUSD@16:00', 'USDCAD@17:00', 'USDCHF@18:00', 'AUDUSD@18:00', 'NZDUSD@18:00', 'WTICOUSD@09:00', 'SPX500USD@09:30']
+  E15a kept after the corr <= 0.3 cluster rule: ['XAUEUR@16:00', 'USDCAD@17:00', 'USDCHF@18:00', 'AUDUSD@18:00', 'WTICOUSD@09:00', 'SPX500USD@09:30']
+  E15a basket net SR: 2010-23 +0.94 | 2024+ -1.33   <- fair test (chosen pre-2024 only)
+     XAUEUR@16:00           net SR pre +0.51  2024+ -0.09
+     USDCAD@17:00           net SR pre +0.25  2024+ -3.66
+     USDCHF@18:00           net SR pre +0.24  2024+ -1.66
+     AUDUSD@18:00           net SR pre +0.42  2024+ -0.42
+     WTICOUSD@09:00         net SR pre +0.32  2024+ +0.79
+     SPX500USD@09:30        net SR pre +0.66  2024+ +0.01
+  E15b confirmed (2024+ net > 0; BIASED by construction): ['WTICOUSD@09:00', 'SPX500USD@09:30'] -> 2024+ SR +0.57
+  pre-2024 corr matrix of the kept legs:
+                 XAUEUR@16:00  USDCAD@17:00  USDCHF@18:00  AUDUSD@18:00  WTICOUSD@09:00  SPX500USD@09:30
+XAUEUR@16:00             1.00         -0.02          0.02          0.03            0.03             0.02
+USDCAD@17:00            -0.02          1.00         -0.03         -0.05           -0.02             0.01
+USDCHF@18:00             0.02         -0.03          1.00          0.14            0.00             0.02
+AUDUSD@18:00             0.03         -0.05          0.14          1.00            0.03             0.04
+WTICOUSD@09:00           0.03         -0.02          0.00          0.03            1.00             0.00
+SPX500USD@09:30          0.02          0.01          0.02          0.04            0.00             1.00
+==============================================================================================================
+E16 COMBINE WITH THE LIVE BOOK  +  E17 100K ACCOUNT (10K max DD, 5K daily DD)
+  REV_B safety-stop hits: 13 of 4807 trades
+  REV_B safety-stop hits: 13 of 4807 trades
+  correlation (2016-2026):
+             BOOK    NAS  REV_B  REV_B_GOAT  PANEL_A  PANEL_B
+BOOK        1.000  0.037 -0.005      -0.006    0.017    0.021
+NAS         0.037  1.000  0.009       0.009    0.014    0.028
+REV_B      -0.005  0.009  1.000       1.000    0.366    0.019
+REV_B_GOAT -0.006  0.009  1.000       1.000    0.366    0.019
+PANEL_A     0.017  0.014  0.366       0.366    1.000    0.656
+PANEL_B     0.021  0.028  0.019       0.019    0.656    1.000
+  BOOK+NAS (live today)              Sharpe 2016-26 +1.89 | last 3y +1.29 | vs BOOK+NAS paired t +nan
+  REV_B alone (raw cost)             Sharpe 2016-26 +1.48 | last 3y +0.97 | vs BOOK+NAS paired t -0.97
+  REV_B alone (Goat cost)            Sharpe 2016-26 +0.93 | last 3y +0.57 | vs BOOK+NAS paired t -2.29
+  BOOK+NAS+REV_B                     Sharpe 2016-26 +2.39 | last 3y +1.61 | vs BOOK+NAS paired t +2.83
+  BOOK+NAS+REV_B+PANEL_A             Sharpe 2016-26 +1.54 | last 3y +0.70 | vs BOOK+NAS paired t -1.40
+  REV_B+PANEL_A                      Sharpe 2016-26 +0.42 | last 3y -0.02 | vs BOOK+NAS paired t -3.51
+  BOOK+NAS+REV_B+PANEL_B (biased)    Sharpe 2016-26 +2.16 | last 3y +1.68 | vs BOOK+NAS paired t +1.21
+
+  BOOK+NAS (live today)              SR +1.89 | dial  1.5% vol | 12-month $: mean   +2,894 median   +2,855 5th pct     +476 | P(maxDD>10K)  0.0% P(day<-5K) 0.00% | hist worst day    -467 maxDD   1,515 | win days 46% months 70% | FP2step pass 6% in 33.5 mo
+     history $ by year: 2016:+2,265  2017:+5,816  2018:+3,243  2019:+2,196  2020:+4,157  2021:+4,073  2022:-279  2023:+5,100  2024:+3,776  2025:+1,821  2026:+206
+  REV_B alone (raw cost)             SR +1.48 | dial  1.0% vol | 12-month $: mean   +1,491 median   +1,479 5th pct     -140 | P(maxDD>10K)  0.0% P(day<-5K) 0.00% | hist worst day    -841 maxDD   1,709 | win days 55% months 68% | FP2step pass 0% in nan mo
+     history $ by year: 2016:+1,929  2017:-536  2018:+1,199  2019:+909  2020:+4,635  2021:+2,196  2022:+820  2023:+1,606  2024:+397  2025:+650  2026:+3,015
+  REV_B alone (Goat cost)            SR +0.93 | dial  1.0% vol | 12-month $: mean     +930 median     +918 5th pct     -693 | P(maxDD>10K)  0.0% P(day<-5K) 0.00% | hist worst day    -844 maxDD   1,730 | win days 52% months 55% | FP2step pass 0% in nan mo
+     history $ by year: 2016:+1,334  2017:-1,107  2018:+615  2019:+329  2020:+4,048  2021:+1,610  2022:+278  2023:+1,023  2024:-187  2025:+56  2026:+2,502
+  BOOK+NAS+REV_B                     SR +2.39 | dial  1.5% vol | 12-month $: mean   +3,671 median   +3,651 5th pct   +1,149 | P(maxDD>10K)  0.1% P(day<-5K) 0.00% | hist worst day    -746 maxDD   1,746 | win days 52% months 73% | FP2step pass 24% in 32.4 mo
+     history $ by year: 2016:+3,533  2017:+4,269  2018:+3,705  2019:+2,590  2020:+7,483  2021:+5,266  2022:+471  2023:+5,595  2024:+3,440  2025:+2,057  2026:+2,748
+  BOOK+NAS+REV_B+PANEL_A             SR +1.54 | dial  1.5% vol | 12-month $: mean   +2,369 median   +2,348 5th pct      -85 | P(maxDD>10K)  0.0% P(day<-5K) 0.00% | hist worst day    -858 maxDD   2,540 | win days 51% months 64% | FP2step pass 3% in 32.8 mo
+     history $ by year: 2016:+3,188  2017:+1,780  2018:+2,424  2019:+358  2020:+8,496  2021:+3,901  2022:-404  2023:+3,149  2024:+1,595  2025:-553  2026:+2,605
+  REV_B+PANEL_A                      SR +0.42 | dial  1.0% vol | 12-month $: mean     +429 median     +389 5th pct   -1,210 | P(maxDD>10K)  0.0% P(day<-5K) 0.00% | hist worst day    -746 maxDD   3,976 | win days 49% months 43% | FP2step pass 0% in nan mo
+     history $ by year: 2016:+1,503  2017:-1,700  2018:+278  2019:-940  2020:+5,016  2021:+1,094  2022:-199  2023:-131  2024:-743  2025:-1,531  2026:+2,195
+  BOOK+NAS+REV_B+PANEL_B (biased)    SR +2.16 | dial  1.5% vol | 12-month $: mean   +3,313 median   +3,272 5th pct     +802 | P(maxDD>10K)  0.0% P(day<-5K) 0.00% | hist worst day    -686 maxDD   1,519 | win days 54% months 76% | FP2step pass 14% in 32.6 mo
+     history $ by year: 2016:+2,553  2017:+3,475  2018:+3,077  2019:+873  2020:+7,396  2021:+5,262  2022:+686  2023:+5,519  2024:+2,790  2025:+2,097  2026:+3,383

@@ -1,0 +1,22 @@
+BASELINE: A+NAS+REV_B with carry Sharpe +2.211 (§3fx 2.21), 2024+ +1.447 (1.45); nocarry book vs live BOOK corr 1.0000
+  BASELINE A+NAS+REV_B (carry)       SR +2.21 | dial  7.0% vol | 12-month $: mean  +16,770 median  +16,217 5th pct   +4,081 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,114 | win days 51% months 71% | FP2step pass 88% in 9.0 mo
+     history $ by year: 2016:+15,452  2017:+18,630  2018:+16,828  2019:+10,287  2020:+37,374  2021:+25,383  2022:+1,188  2023:+26,170  2024:+14,178  2025:+7,360  2026:+9,161
+==============================================================================================================
+T4 FUNDINGPIPS 2-STEP STANDARD: live FP swaps + commissions (swap-free covers FX+metals ONLY)
+  FP no add-on ($5/lot, gold+BTC swap): book alone Sharpe +0.843, REV_B alone +0.996
+  FP no add-on ($5/lot, gold+BTC swap)         Sharpe +1.791 (base +2.211) | 2024+ +1.158 (base +1.447) | paired t -116.16
+  FP no add-on ($5/lot, gold+BTC swap) SR +1.79 | dial  6.5% vol | 12-month $: mean  +12,383 median  +11,899 5th pct   +1,006 | P(maxDD>10K)  0.8% P(day<-5K) 0.00% | hist worst day  -3,295 maxDD   7,598 | win days 50% months 67% | FP2step pass 92% in 11.8 mo
+     history $ by year: 2016:+9,657  2017:+13,147  2018:+12,374  2019:+6,316  2020:+30,552  2021:+20,340  2022:-955  2023:+20,352  2024:+10,129  2025:+4,541  2026:+7,739
+  FP + SWAP-FREE ($10/lot, BTC still -40%): book alone Sharpe +1.107, REV_B alone +0.522
+  FP + SWAP-FREE ($10/lot, BTC still -40%)     Sharpe +1.672 (base +2.211) | 2024+ +1.167 (base +1.447) | paired t -84.40
+  FP + SWAP-FREE ($10/lot, BTC still -40%) SR +1.67 | dial  6.5% vol | 12-month $: mean  +11,520 median  +11,061 5th pct     +184 | P(maxDD>10K)  0.9% P(day<-5K) 0.00% | hist worst day  -3,298 maxDD   7,609 | win days 49% months 67% | FP2step pass 91% in 12.3 mo
+     history $ by year: 2016:+7,654  2017:+11,778  2018:+10,797  2019:+5,466  2020:+29,647  2021:+19,130  2022:-1,907  2023:+19,599  2024:+10,063  2025:+4,920  2026:+7,600
+  FP + SWAP-FREE, book WITHOUT BTC: book alone Sharpe +1.023, REV_B alone +0.522
+  FP + SWAP-FREE, book WITHOUT BTC             Sharpe +1.641 (base +2.211) | 2024+ +1.595 (base +1.447) | paired t -4.51
+  FP + SWAP-FREE, book WITHOUT BTC   SR +1.64 | dial  6.0% vol | 12-month $: mean  +10,435 median  +10,102 5th pct     -261 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,291 maxDD   7,499 | win days 49% months 61% | FP2step pass 91% in 13.6 mo
+     history $ by year: 2016:+6,799  2017:+3,642  2018:+12,452  2019:+4,140  2020:+21,090  2021:+15,907  2022:+756  2023:+16,496  2024:+10,335  2025:+11,087  2026:+8,665
+  what-if: FP swap-free AND BTC swap-free: book alone Sharpe +1.499, REV_B alone +0.522
+  what-if: FP swap-free AND BTC swap-free      Sharpe +1.896 (base +2.211) | 2024+ +1.401 (base +1.447) | paired t -50.95
+  what-if: FP swap-free AND BTC swap-free SR +1.90 | dial  6.5% vol | 12-month $: mean  +13,158 median  +12,694 5th pct   +1,683 | P(maxDD>10K)  0.6% P(day<-5K) 0.00% | hist worst day  -3,297 maxDD   7,575 | win days 50% months 69% | FP2step pass 93% in 11.2 mo
+     history $ by year: 2016:+10,322  2017:+13,552  2018:+11,299  2019:+6,595  2020:+31,884  2021:+20,533  2022:-1,272  2023:+22,306  2024:+12,319  2025:+6,890  2026:+8,237
+  (Switch REV_B alone +1.469; base book alone +1.104)

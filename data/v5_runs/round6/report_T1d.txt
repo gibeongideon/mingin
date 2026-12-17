@@ -1,0 +1,17 @@
+BASELINE: A+NAS+REV_B with carry Sharpe +2.211 (§3fx 2.21), 2024+ +1.447 (1.45); nocarry book vs live BOOK corr 1.0000
+  BASELINE A+NAS+REV_B (carry)       SR +2.21 | dial  7.0% vol | 12-month $: mean  +16,770 median  +16,217 5th pct   +4,081 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,114 | win days 51% months 71% | FP2step pass 88% in 9.0 mo
+     history $ by year: 2016:+15,452  2017:+18,630  2018:+16,828  2019:+10,287  2020:+37,374  2021:+25,383  2022:+1,188  2023:+26,170  2024:+14,178  2025:+7,360  2026:+9,161
+==============================================================================================================
+T1d SWAP-FREE ACCOUNT: re-price the book's carry (swap-free usually covers FX+metals only, not crypto)
+  gold swap-free (metals scope)                Sharpe +2.359 (base +2.211) | 2024+ +1.589 (base +1.447) | paired t +68.15
+  gold swap-free (metals scope)      SR +2.36 | dial  7.5% vol | 12-month $: mean  +19,395 median  +18,795 5th pct   +5,516 | P(maxDD>10K)  1.0% P(day<-5K) 0.00% | hist worst day  -3,796 maxDD   8,663 | win days 52% months 73% | FP2step pass 89% in 7.9 mo
+     history $ by year: 2016:+17,560  2017:+21,793  2018:+19,543  2019:+12,884  2020:+42,135  2021:+28,447  2022:+2,021  2023:+29,682  2024:+16,914  2025:+9,493  2026:+10,046
+  gold at 2%/yr admin fee                      Sharpe +2.315 (base +2.211) | 2024+ +1.546 (base +1.447) | paired t +68.16
+  gold at 2%/yr admin fee            SR +2.31 | dial  7.0% vol | 12-month $: mean  +17,623 median  +17,083 5th pct   +4,835 | P(maxDD>10K)  0.6% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,106 | win days 52% months 73% | FP2step pass 88% in 8.6 mo
+     history $ by year: 2016:+16,055  2017:+19,740  2018:+17,746  2019:+11,474  2020:+38,426  2021:+26,051  2022:+1,684  2023:+27,081  2024:+15,258  2025:+8,400  2026:+9,307
+  gold at 4%/yr admin fee                      Sharpe +2.270 (base +2.211) | 2024+ +1.503 (base +1.447) | paired t +68.17
+  gold at 4%/yr admin fee            SR +2.27 | dial  7.0% vol | 12-month $: mean  +17,254 median  +16,707 5th pct   +4,507 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,109 | win days 51% months 72% | FP2step pass 88% in 8.8 mo
+     history $ by year: 2016:+15,795  2017:+19,260  2018:+17,349  2019:+10,960  2020:+37,971  2021:+25,762  2022:+1,470  2023:+26,687  2024:+14,791  2025:+7,950  2026:+9,244
+  gold AND BTC swap-free                       Sharpe +2.443 (base +2.211) | 2024+ +1.676 (base +1.447) | paired t +91.86
+  gold AND BTC swap-free             SR +2.44 | dial  7.5% vol | 12-month $: mean  +20,148 median  +19,548 5th pct   +6,153 | P(maxDD>10K)  0.9% P(day<-5K) 0.00% | hist worst day  -3,796 maxDD   8,648 | win days 52% months 73% | FP2step pass 90% in 7.7 mo
+     history $ by year: 2016:+18,808  2017:+22,621  2018:+19,777  2019:+13,403  2020:+43,187  2021:+29,097  2022:+2,306  2023:+30,939  2024:+17,941  2025:+10,375  2026:+10,326

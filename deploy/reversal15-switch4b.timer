@@ -1,0 +1,7 @@
+[Unit]
+Description=NY-15:00 reversal ARM B every minute
+[Timer]
+OnCalendar=Mon..Fri *-*-* *:*:20
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

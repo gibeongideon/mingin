@@ -1,0 +1,9 @@
+  T1f GC futures ticket, gold carry 4.3%/yr all-in Sharpe +2.263 (base +2.211) | 2024+ +1.497 (base +1.447) | paired t +68.17
+  T1f GC futures ticket, gold carry 4.3%/yr all-in SR +2.26 | dial  7.0% vol | 12-month $: mean  +17,199 median  +16,648 5th pct   +4,455 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,110 | win days 51% months 72% | FP2step pass 88% in 8.8 mo
+     history $ by year: 2016:+15,756  2017:+19,188  2018:+17,290  2019:+10,883  2020:+37,903  2021:+25,719  2022:+1,438  2023:+26,628  2024:+14,721  2025:+7,883  2026:+9,234
+  T1f GC futures ticket, gold carry 3.0%/yr all-in Sharpe +2.292 (base +2.211) | 2024+ +1.525 (base +1.447) | paired t +68.16
+  T1f GC futures ticket, gold carry 3.0%/yr all-in SR +2.29 | dial  7.0% vol | 12-month $: mean  +17,439 median  +16,896 5th pct   +4,680 | P(maxDD>10K)  0.6% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,108 | win days 52% months 73% | FP2step pass 88% in 8.7 mo
+     history $ by year: 2016:+15,925  2017:+19,500  2018:+17,548  2019:+11,217  2020:+38,199  2021:+25,906  2022:+1,577  2023:+26,884  2024:+15,024  2025:+8,175  2026:+9,275
+  T1f GC futures ticket, gold carry 5.0%/yr all-in Sharpe +2.248 (base +2.211) | 2024+ +1.482 (base +1.447) | paired t +68.17
+  T1f GC futures ticket, gold carry 5.0%/yr all-in SR +2.25 | dial  7.0% vol | 12-month $: mean  +17,070 median  +16,515 5th pct   +4,341 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,111 | win days 51% months 72% | FP2step pass 88% in 8.9 mo
+     history $ by year: 2016:+15,664  2017:+19,020  2018:+17,151  2019:+10,704  2020:+37,744  2021:+25,618  2022:+1,363  2023:+26,490  2024:+14,558  2025:+7,726  2026:+9,212

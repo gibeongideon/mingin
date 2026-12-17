@@ -1,0 +1,150 @@
+====================================================================================================
+E1 BASE REPLICATION (XAUUSD, fade 15:00 bar, 16:00 -> 16:50)
+  cost Goat 0.90bp
+    2006-18: n  2783 gross  +2.15bp net  +1.25 t +10.08 hit 0.595 SR +2.86 netSR +1.66
+    2019-23: n  1087 gross  +0.99bp net  +0.09 t  +3.19 hit 0.579 SR +1.43 netSR +0.12
+    2024+: n   640 gross  +0.70bp net  -0.20 t  +1.14 hit 0.539 SR +0.67 netSR -0.19
+  cost raw 0.55bp
+    2006-18: n  2783 gross  +2.15bp net  +1.60 t +10.08 hit 0.595 SR +2.86 netSR +2.13
+    2019-23: n  1087 gross  +0.99bp net  +0.44 t  +3.19 hit 0.579 SR +1.43 netSR +0.63
+    2024+: n   640 gross  +0.70bp net  +0.15 t  +1.14 hit 0.539 SR +0.67 netSR +0.15
+  by year (gross bp, t):  2006:+1.3/+1.0  2007:+2.5/+3.6  2008:+4.3/+3.3  2009:+2.9/+3.7  2010:+5.1/+6.2  2011:+0.7/+0.8  2012:+1.7/+3.6  2013:+2.5/+3.1  2014:+1.5/+2.6  2015:+1.0/+1.6  2016:+2.0/+3.3  2017:+0.8/+1.7  2018:+1.3/+2.9  2019:+0.6/+1.2  2020:+1.4/+1.3  2021:+0.3/+0.4  2022:+1.4/+2.4  2023:+1.3/+3.1  2024:+0.8/+1.3  2025:+0.5/+0.6  2026:+0.8/+0.5
+====================================================================================================
+E2 TIMING GRID (XAUUSD) - all 20 cells; family p on pre-2024 gross (reality check)
+      14:00-16 -> 16:00-16:15: PRE n  3829 gross  +1.30bp net  +0.75 t +10.71 hit 0.589 SR +2.56 netSR +1.48 || 2024+ n   639 gross  +0.25bp net  -0.30 t  +0.75 hit 0.549 SR +0.44 netSR -0.53
+      14:00-16 -> 16:00-16:30: PRE n  3814 gross  +1.84bp net  +1.29 t +12.76 hit 0.606 SR +3.06 netSR +2.14 || 2024+ n   640 gross  +0.50bp net  -0.05 t  +0.99 hit 0.545 SR +0.59 netSR -0.06
+      14:00-16 -> 16:00-16:50: PRE n  3833 gross  +1.90bp net  +1.35 t +10.55 hit 0.587 SR +2.53 netSR +1.80 || 2024+ n   639 gross  +0.15bp net  -0.40 t  +0.26 hit 0.524 SR +0.15 netSR -0.39
+      14:00-16 -> 16:05-16:50: PRE n  3810 gross  +0.81bp net  +0.26 t  +4.99 hit 0.537 SR +1.20 netSR +0.39 || 2024+ n   639 gross  +0.07bp net  -0.48 t  +0.12 hit 0.541 SR +0.07 netSR -0.47
+      15:00-16 -> 16:00-16:15: PRE n  3866 gross  +1.22bp net  +0.67 t +10.14 hit 0.590 SR +2.42 netSR +1.33 || 2024+ n   639 gross  +1.06bp net  +0.51 t  +3.14 hit 0.565 SR +1.86 netSR +0.90
+      15:00-16 -> 16:00-16:30: PRE n  3867 gross  +1.68bp net  +1.13 t +11.75 hit 0.601 SR +2.81 netSR +1.89 || 2024+ n   640 gross  +1.37bp net  +0.82 t  +2.66 hit 0.552 SR +1.58 netSR +0.94
+      15:00-16 -> 16:00-16:50: PRE n  3870 gross  +1.82bp net  +1.27 t +10.33 hit 0.590 SR +2.48 netSR +1.73 || 2024+ n   640 gross  +0.70bp net  +0.15 t  +1.14 hit 0.539 SR +0.67 netSR +0.15
+      15:00-16 -> 16:05-16:50: PRE n  3848 gross  +0.74bp net  +0.19 t  +4.62 hit 0.537 SR +1.11 netSR +0.29 || 2024+ n   638 gross  +0.34bp net  -0.21 t  +0.55 hit 0.538 SR +0.33 netSR -0.20
+      15:30-16 -> 16:00-16:15: PRE n  3898 gross  +1.28bp net  +0.73 t +10.73 hit 0.603 SR +2.56 netSR +1.46 || 2024+ n   623 gross  +0.37bp net  -0.18 t  +1.08 hit 0.531 SR +0.64 netSR -0.32
+      15:30-16 -> 16:00-16:30: PRE n  3890 gross  +1.64bp net  +1.09 t +11.60 hit 0.606 SR +2.78 netSR +1.85 || 2024+ n   624 gross  +0.53bp net  -0.02 t  +1.04 hit 0.518 SR +0.61 netSR -0.02
+      15:30-16 -> 16:00-16:50: PRE n  3899 gross  +1.69bp net  +1.14 t  +9.66 hit 0.591 SR +2.31 netSR +1.56 || 2024+ n   624 gross  -0.09bp net  -0.64 t  -0.14 hit 0.500 SR -0.08 netSR -0.61
+      15:30-16 -> 16:05-16:50: PRE n  3883 gross  +0.42bp net  -0.13 t  +2.67 hit 0.536 SR +0.64 netSR -0.19 || 2024+ n   622 gross  -0.47bp net  -1.02 t  -0.76 hit 0.492 SR -0.45 netSR -0.98
+      15:45-16 -> 16:00-16:15: PRE n  3932 gross  +1.44bp net  +0.89 t +12.05 hit 0.611 SR +2.87 netSR +1.78 || 2024+ n   645 gross  +1.24bp net  +0.69 t  +3.65 hit 0.569 SR +2.16 netSR +1.20
+      15:45-16 -> 16:00-16:30: PRE n  3920 gross  +1.70bp net  +1.15 t +11.96 hit 0.613 SR +2.86 netSR +1.94 || 2024+ n   646 gross  +1.42bp net  +0.87 t  +2.76 hit 0.539 SR +1.64 netSR +1.00
+      15:45-16 -> 16:00-16:50: PRE n  3933 gross  +1.69bp net  +1.14 t  +9.52 hit 0.596 SR +2.28 netSR +1.54 || 2024+ n   645 gross  +0.88bp net  +0.33 t  +1.45 hit 0.499 SR +0.86 netSR +0.32
+      15:45-16 -> 16:05-16:50: PRE n  3914 gross  +0.41bp net  -0.14 t  +2.54 hit 0.532 SR +0.61 netSR -0.21 || 2024+ n   644 gross  +0.09bp net  -0.46 t  +0.16 hit 0.477 SR +0.09 netSR -0.46
+   15:00-15:30 -> 16:00-16:15: PRE n  3874 gross  +0.48bp net  -0.07 t  +3.98 hit 0.526 SR +0.95 netSR -0.14 || 2024+ n   656 gross  +0.67bp net  +0.12 t  +2.00 hit 0.544 SR +1.18 netSR +0.21
+   15:00-15:30 -> 16:00-16:30: PRE n  3879 gross  +0.94bp net  +0.39 t  +6.66 hit 0.548 SR +1.60 netSR +0.66 || 2024+ n   657 gross  +1.15bp net  +0.60 t  +2.28 hit 0.546 SR +1.35 netSR +0.71
+   15:00-15:30 -> 16:00-16:50: PRE n  3889 gross  +0.97bp net  +0.42 t  +5.41 hit 0.540 SR +1.30 netSR +0.56 || 2024+ n   657 gross  +0.86bp net  +0.31 t  +1.41 hit 0.554 SR +0.84 netSR +0.30
+   15:00-15:30 -> 16:05-16:50: PRE n  3868 gross  +0.58bp net  +0.03 t  +3.59 hit 0.531 SR +0.86 netSR +0.05 || 2024+ n   655 gross  +0.73bp net  +0.18 t  +1.20 hit 0.562 SR +0.71 netSR +0.17
+  family (pre-2024 gross): best t 12.67, null95 2.65, p 0.000
+  best pre-2024 cell: 14:00-16 -> 16:00-16:30 -> its 2024+: n   640 gross  +0.50bp net  -0.05 t  +0.99 hit 0.545 SR +0.59 netSR -0.06
+====================================================================================================
+E3 MECHANISM (descriptive; mean gross bp per trade, t)
+  summer (EDT): PRE n  2558 gross  +1.69bp net  +1.69 t  +7.66 hit 0.591 SR +2.40 netSR +2.40 || 2024+ n   441 gross  +0.51bp net  +0.51 t  +0.65 hit 0.533 SR +0.49 netSR +0.49
+  winter (EST): PRE n  1312 gross  +2.08bp net  +2.08 t  +7.12 hit 0.588 SR +3.11 netSR +3.11 || 2024+ n   199 gross  +1.13bp net  +1.13 t  +1.15 hit 0.553 SR +1.29 netSR +1.29
+  UTC-anchored alternative in winter (NY 14:00 bar faded 15:00-15:50): PRE n  1308 gross  +0.35bp net  +0.35 t  +0.74 hit 0.527 SR +0.30 netSR +0.30
+  day of week (PRE): 0:+2.30/+6.0  1:+1.96/+5.3  2:+1.68/+4.2  3:+1.95/+4.5  4:+1.19/+3.2
+  |ret15|/ATR quintile (PRE, gross bp | ATR-units): Q1:+0.98|+0.035  Q2:+0.93|+0.032  Q3:+1.16|+0.053  Q4:+2.23|+0.084  Q5:+3.77|+0.166
+  15:00 bar WITH the day's move: PRE n  1961 gross  +2.08bp net  +2.08 t  +8.18 hit 0.594 SR +2.93 netSR +2.93 || 2024+ n   333 gross  +0.36bp net  +0.36 t  +0.36 hit 0.520 SR +0.32 netSR +0.32
+  15:00 bar AGAINST the day's move: PRE n  1909 gross  +1.57bp net  +1.57 t  +6.38 hit 0.587 SR +2.31 netSR +2.31 || 2024+ n   307 gross  +1.08bp net  +1.08 t  +1.48 hit 0.560 SR +1.34 netSR +1.34
+====================================================================================================
+E4 FILTERS vs a same-count RANDOM drop (PRE score = mean gross bp; 1000 draws)
+  big bar |z15| > 1                      keep 14% PRE +4.28bp (all +1.82) random pctile 100 || 2024+ kept +3.84 vs all +0.70
+  high vol (ATR pctile > 0.5)            keep 40% PRE +2.41bp (all +1.82) random pctile 100 || 2024+ kept +0.37 vs all +0.70
+  against the day's move                 keep 49% PRE +1.56bp (all +1.82) random pctile 8 || 2024+ kept +1.08 vs all +0.70
+  close at extreme (CLZ <1/3 or >2/3)    keep 73% PRE +2.36bp (all +1.82) random pctile 100 || 2024+ kept +0.88 vs all +0.70
+  no rejection wick (trend bar)          keep 49% PRE +3.11bp (all +1.82) random pctile 100 || 2024+ kept +1.10 vs all +0.70
+====================================================================================================
+E5 CROSS-ASSET: same rule on 25 instruments (cost = live raw 16:00 spread + commission)
+      sym  n_pre  bp_pre   t_pre  atr_pre  n_24  bp_24   t_24  atr_24    cost  net_24
+   XAUEUR   4008  +1.944 +10.737   +0.068   637 +0.592 +0.986  +0.023  +1.400  -0.808
+   XAUUSD   3870  +1.825 +10.334   +0.066   640 +0.703 +1.138  +0.033  +0.550  +0.153
+   XAGUSD   3511  +2.534  +7.811   +0.061   647 +3.252 +2.392  +0.061  +6.800  -3.548
+   EURGBP   4179  +0.474  +5.626   +0.036   647 -0.083 -0.759  -0.013  +0.850  -0.933
+   GBPUSD   4320  +0.465  +4.962   +0.040   653 +0.032 +0.183  +0.010  +0.600  -0.568
+   USDCHF   4225  +0.400  +3.920   +0.026   644 -0.025 -0.120  +0.008  +0.700  -0.725
+ WTICOUSD   3736  +1.670  +3.496   +0.038   649 -0.441 -0.318  +0.015  +2.400  -2.841
+   GBPJPY   4264  +0.412  +3.164   +0.026   666 -0.272 -0.604  -0.024  +1.200  -1.472
+ AU200AUD   1005  +0.772  +2.468   +0.026   298 +0.105 +0.192  +0.013  +2.300  -2.195
+   USDJPY   4224  +0.232  +2.156   +0.025   652 +0.614 +1.219  +0.076  +0.600  +0.014
+   BCOUSD   3070  +1.053  +2.152   +0.036   639 -1.678 -1.285  +0.015  +8.800 -10.478
+   EURUSD   4303  +0.149  +1.607   +0.015   656 -0.136 -0.754  -0.002  +0.600  -0.736
+   EURJPY   4267  +0.160  +1.280   +0.013   664 -0.185 -0.402  -0.027  +1.000  -1.185
+   BTCUSD   1689  +2.125  +1.035   +0.037   664 +2.989 +1.558  +0.024  +2.800  +0.189
+   USDCAD   4299  +0.121  +0.974   +0.019   656 +0.164 +0.652  +0.040  +0.700  -0.536
+   AUDUSD   4207  +0.104  +0.691   +0.009   649 -0.142 -0.575  -0.000  +0.600  -0.742
+ JP225USD   2011  +0.233  +0.656   +0.003   637 -0.374 -0.409  -0.013 +11.400 -11.774
+ UK100GBP    174  +0.514  +0.358   +0.037    55 +1.675 +0.980  +0.064  +4.600  -2.925
+  US30USD   4130  +0.000  +0.002   +0.001   629 +1.128 +2.301  +0.035  +0.300  +0.828
+   NZDUSD   4244  -0.028  -0.140   -0.003   642 -0.442 -1.572  -0.023  +0.600  -1.042
+   AUDJPY   4274  -0.050  -0.273   +0.010   663 -0.179 -0.369  -0.017  +1.200  -1.379
+NAS100USD   3794  -0.344  -0.789   -0.008   639 -0.374 -0.374  -0.006  +0.300  -0.674
+  DE30EUR    256  -1.036  -0.856   -0.031    53 +4.822 +1.630  +0.147  +2.300  +2.522
+US2000USD   3850  -0.678  -1.771   -0.012   634 +1.038 +1.329  +0.014  +1.100  -0.062
+SPX500USD   3595  -0.571  -1.777   -0.013   644 +0.456 +0.709  +0.010  +0.550  -0.094
+  selected PRE (t >= 2): ['XAUUSD', 'XAGUSD', 'XAUEUR', 'GBPUSD', 'USDJPY', 'USDCHF', 'GBPJPY', 'EURGBP', 'AU200AUD', 'WTICOUSD', 'BCOUSD']
+  BASKET (11 legs) gross SR PRE +2.68 2024+ +1.11 | net SR PRE -2.88 2024+ -4.36 || gold alone net SR PRE +1.56 2024+ +0.41
+  mean pairwise corr of legs (PRE): +0.090
+====================================================================================================
+E6 SIZING: position = -clip(z15, -2, 2) vs sign (matched-vol paired t, gross)
+  PRE: linear SR +1.89 vs sign SR +2.47, paired t -3.82 (n 4377)
+  2024+: linear SR +0.98 vs sign SR +0.67, paired t +0.83 (n 717)
+====================================================================================================
+E7 ML: expanding yearly walk-forward from 2010, position = sign(prediction); vs base on the same days
+  gold-only  ridge 2010-23: ML +1.84bp SR +2.97 vs base +1.54bp SR +2.33 paired t +2.69 || 2024+: ML +1.37bp SR +1.45 vs base +0.70bp SR +0.68 paired t +1.23
+  gold-only  logit 2010-23: ML +1.82bp SR +2.94 vs base +1.54bp SR +2.33 paired t +2.46 || 2024+: ML +1.10bp SR +1.16 vs base +0.70bp SR +0.68 paired t +0.82
+  gold-only  hgb   2010-23: ML +1.85bp SR +2.99 vs base +1.54bp SR +2.33 paired t +2.61 || 2024+: ML +0.66bp SR +0.69 vs base +0.70bp SR +0.68 paired t +0.03
+  pooled 24  ridge 2010-23: ML +1.59bp SR +2.56 vs base +1.54bp SR +2.33 paired t +0.82 || 2024+: ML -0.19bp SR -0.20 vs base +0.70bp SR +0.68 paired t -1.21
+  pooled 24  logit 2010-23: ML +1.68bp SR +2.70 vs base +1.54bp SR +2.33 paired t +1.39 || 2024+: ML +0.29bp SR +0.31 vs base +0.70bp SR +0.68 paired t -0.54
+  pooled 24  hgb   2010-23: ML +1.62bp SR +2.60 vs base +1.54bp SR +2.33 paired t +0.81 || 2024+: ML +0.19bp SR +0.20 vs base +0.70bp SR +0.68 paired t -0.63
+====================================================================================================
+E8 CROSS-PAIR: A's 15:00 bar (z) -> B's 16:00-16:50 return (ATR units); max-|z| null over the matrix
+  594 pairs; null 95% max|z| 3.92; best |z| 15.64
+      XAUEUR 15h -> XAUUSD     16h  PRE z -15.64  2024+ z  -5.02  SURVIVES
+      XAUUSD 15h -> XAUEUR     16h  PRE z -13.22  2024+ z  -4.47  SURVIVES
+      XAUEUR 15h -> XAGUSD     16h  PRE z -10.91  2024+ z  -2.99  SURVIVES
+      XAUUSD 15h -> XAGUSD     16h  PRE z  -9.75  2024+ z  -3.85  SURVIVES
+   SPX500USD 15h -> US2000USD  16h  PRE z  +8.21  2024+ z  -1.10  
+   NAS100USD 15h -> US2000USD  16h  PRE z  +7.88  2024+ z  -0.66  
+     US30USD 15h -> US2000USD  16h  PRE z  +7.65  2024+ z  -1.52  
+      XAGUSD 15h -> XAUUSD     16h  PRE z  -7.51  2024+ z  -4.28  SURVIVES
+      XAGUSD 15h -> XAUEUR     16h  PRE z  -7.46  2024+ z  -3.02  SURVIVES
+     DE30EUR 15h -> US2000USD  16h  PRE z  +7.38  2024+ z  -0.80  
+     DE30EUR 15h -> AUDJPY     16h  PRE z  +6.24  2024+ z  -1.42  
+     DE30EUR 15h -> AUDUSD     16h  PRE z  +6.16  2024+ z  -0.55  
+    JP225USD 15h -> US2000USD  16h  PRE z  +6.03  2024+ z  -1.36  
+   NAS100USD 15h -> SPX500USD  16h  PRE z  +5.83  2024+ z  +0.07  SURVIVES
+   SPX500USD 15h -> AUDUSD     16h  PRE z  +5.78  2024+ z  -1.26  
+   NAS100USD 15h -> JP225USD   16h  PRE z  +5.65  2024+ z  +2.47  SURVIVES
+      GBPUSD 15h -> EURGBP     16h  PRE z  +5.63  2024+ z  +2.31  SURVIVES
+   SPX500USD 15h -> AUDJPY     16h  PRE z  +5.61  2024+ z  +2.23  SURVIVES
+    UK100GBP 15h -> US2000USD  16h  PRE z  +5.55  2024+ z  -1.39  
+     US30USD 15h -> SPX500USD  16h  PRE z  +5.49  2024+ z  -1.15  
+  own-instrument reversal z (PRE), for scale: XAUEUR:-15.3  XAUUSD:-14.2  XAGUSD:-12.5  GBPUSD:-6.6  EURGBP:-6.1  BTCUSD:-5.7  GBPJPY:-4.5  WTICOUSD:-3.8  BCOUSD:-3.6  NZDUSD:-3.3
+  GROUP factor 15h -> instrument 16h (PRE z | 2024+ z), strongest 12:
+    METALS -> XAGUSD     PRE z -11.85  2024+ z  -5.20
+    METALS -> XAUUSD     PRE z -11.46  2024+ z  -4.90
+    METALS -> XAUEUR     PRE z -10.93  2024+ z  -3.94
+        EQ -> US2000USD  PRE z  +7.62  2024+ z  -1.34
+        EQ -> SPX500USD  PRE z  +5.78  2024+ z  -0.91
+        EQ -> AUDUSD     PRE z  +5.57  2024+ z  -1.94
+        EQ -> AUDJPY     PRE z  +5.54  2024+ z  +2.60
+        EQ -> JP225USD   PRE z  +5.42  2024+ z  +1.42
+        EQ -> USDCAD     PRE z  -4.41  2024+ z  +1.78
+        EQ -> NZDUSD     PRE z  +4.38  2024+ z  +0.33
+        EQ -> NAS100USD  PRE z  +3.72  2024+ z  -0.49
+       USD -> EURGBP     PRE z  -3.54  2024+ z  -3.09
+  gold reversal when gold's 15h move is confirmed by USD: PRE +1.25bp (n 2411) | unconfirmed +2.74bp || 2024+ -0.11 | +2.04
+  gold reversal when gold's 15h move is confirmed by EQ: PRE +1.52bp (n 2106) | unconfirmed +2.17bp || 2024+ +1.17 | +0.02
+  idiosyncratic gold move (beta USD -0.58, EQ -0.07, fitted PRE): fade the RESIDUAL
+    PRE: residual-fade +1.97bp SR +2.85 vs raw-fade +1.81bp SR +2.61, paired t +1.68
+    2024+: residual-fade +1.06bp SR +1.08 vs raw-fade +0.69bp SR +0.70, paired t +0.93
+====================================================================================================
+E9 CANDIDATES on XAUUSD (paired t vs BASE on the same days; net at raw 0.55 / Goat 0.90)
+  ridge mean coefficients: z15:-0.112  body:-0.007  clz:-0.046  uw:+0.050  lw:-0.036  z14:-0.025  z13:-0.043  z1545:-0.064  zday:+0.002  rng15:+0.022  atr_pct:+0.086  dow:+0.024
+  BASE  sign(gold 15h), exit 16:50                           2010-23: n 3089 +1.54bp t +8.66 SR +2.33 netSR raw +1.50 goat +0.97 vsBASE t  +nan || 2024+: n  640 +0.70bp t +1.14 SR +0.67 netSR raw +0.15 goat -0.19 vsBASE t  +nan
+  exit 16:30                                                 2010-23: n 3081 +1.50bp t +10.91 SR +2.93 netSR raw +1.86 goat +1.18 vsBASE t +3.06 || 2024+: n  640 +1.37bp t +2.66 SR +1.58 netSR raw +0.94 goat +0.54 vsBASE t +2.50
+  signal = XAUEUR 15h (fade), exit 16:50                     2010-23: n 3123 +1.59bp t +8.85 SR +2.38 netSR raw +1.56 goat +1.03 vsBASE t +0.28 || 2024+: n  636 +0.65bp t +1.05 SR +0.62 netSR raw +0.09 goat -0.24 vsBASE t -0.29
+  signal = METALS (XAU+XAG) 15h, exit 16:50                  2010-23: n 3484 +1.13bp t +6.73 SR +1.81 netSR raw +0.93 goat +0.37 vsBASE t -3.01 || 2024+: n  716 +0.43bp t +0.75 SR +0.45 netSR raw -0.13 goat -0.49 vsBASE t -1.02
+  METALS signal, exit 16:30                                  2010-23: n 3474 +1.13bp t +8.75 SR +2.35 netSR raw +1.21 goat +0.49 vsBASE t +0.11 || 2024+: n  717 +1.24bp t +2.63 SR +1.56 netSR raw +0.86 goat +0.42 vsBASE t +2.16
+  big bar |z15|>1 only, exit 16:50                           2010-23: n  436 +3.66bp t +5.21 SR +1.37 netSR raw +1.17 goat +1.04 vsBASE t -3.82 || 2024+: n   93 +3.84bp t +1.54 SR +0.90 netSR raw +0.78 goat +0.70 vsBASE t +0.43
+  big bar |z15|>1 only, exit 16:30                           2010-23: n  436 +4.09bp t +7.17 SR +1.84 netSR raw +1.61 goat +1.46 vsBASE t -1.72 || 2024+: n   93 +5.73bp t +2.63 SR +1.52 netSR raw +1.38 goat +1.29 vsBASE t +1.43
+  USD-unconfirmed only (gold and USD same sign), exit 16:50  2010-23: n 1141 +2.33bp t +7.88 SR +2.08 netSR raw +1.60 goat +1.29 vsBASE t -1.04 || 2024+: n  241 +2.04bp t +2.29 SR +1.35 netSR raw +0.99 goat +0.76 vsBASE t +1.19
+  USD-unconfirmed only, exit 16:30                           2010-23: n 1138 +1.89bp t +8.65 SR +2.28 netSR raw +1.63 goat +1.21 vsBASE t -0.17 || 2024+: n  241 +2.20bp t +3.04 SR +1.78 netSR raw +1.35 goat +1.06 vsBASE t +1.75
+  RIDGE walk-forward, exit 16:50                             2010-23: n 3480 +1.84bp t +11.04 SR +2.97 netSR raw +2.08 goat +1.52 vsBASE t +2.68 || 2024+: n  715 +1.37bp t +2.44 SR +1.45 netSR raw +0.87 goat +0.50 vsBASE t +1.23
+  RIDGE walk-forward, exit 16:30                             2010-23: n 3470 +1.70bp t +13.25 SR +3.57 netSR raw +2.41 goat +1.67 vsBASE t +4.39 || 2024+: n  716 +1.65bp t +3.51 SR +2.08 netSR raw +1.39 goat +0.94 vsBASE t +2.09

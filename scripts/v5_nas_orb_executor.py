@@ -42,7 +42,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from v5_pdh_executor import DONE, HOLIDAYS, Files, connect, market_moving, ts  # noqa: E402
+from v5_pdh_executor import DONE, HOLIDAYS, Files, connect, market_moving, tick_age_s, ts  # noqa: E402
 
 MAGIC = 360632
 COMMENT = "v5-nas-orb"
@@ -217,6 +217,7 @@ class Runner:
             return 1
         tick, moving = market_moving(m, sym, tick)
         self.srv_now = ts(tick.time)
+        self.age = tick_age_s(tick)
         if not moving or not tick.ask:
             print(f"  {sym} quote static (server {self.srv_now}) -> market closed; nothing to do")
             return 0
@@ -232,6 +233,10 @@ class Runner:
         for p in positions:
             self.manage_position(p)
         if not positions and self.st.get("day") != day:
+            thr = getattr(self.a, "max_stale_s", None)      # None in replays (historical ticks): guard off
+            if thr is not None and self.age > float(thr):
+                print(f"  STALE FEED: newest tick is {self.age:.0f}s old -> no entry decision this run (retry next run)")
+                return 0
             self.decide(day, ai)
         return 0
 
@@ -373,6 +378,7 @@ def main() -> int:
     ap.add_argument("--no-kill", action="store_true",
                     help="monitoring account: report a tripped kill rule but do NOT block entries (2026-12-09, 40080430)")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--max-stale-s", type=float, default=10.0, help="no entry while the newest tick is older than this")
     a = ap.parse_args()
     MAGIC = a.magic
     files = NasFiles(a.tag)

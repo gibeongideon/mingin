@@ -1,0 +1,7 @@
+[Unit]
+Description=Competition pyramid bot (Pepperstone 61654487)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/trader/MT5
+ExecStart=/home/trader/MT5/deploy/pyramid-pepper.sh --execute

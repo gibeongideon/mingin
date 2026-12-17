@@ -10090,3 +10090,233 @@ Prereg `data/v5_runs/tp_runner/PREREG.md`, `scripts/v5_tp_runner.py`, report `da
   - TP hits fall from 40.7% to 31.5% at the 50% trigger, because 30% of trades get stopped flat and many of those would have gone on to the TP.
   - ZigZag: identical to base. Its 3-ATR trail is already above entry before 50% of a 12.9-ATR TP, so the breakeven stop never binds.
   - Same result as §3co.
+
+## §3fs Competition gamble: martingale vs pyramid on the ZigZag entry (2026-12-15, branch competition-gamble)
+
+Goal: a 30-day contest from $10k. The aim is a big upside with survival, not Sharpe. Script `scripts/v5_competition_gamble.py`; reports in `data/v5_runs/competition_gamble/{report,controls}.txt`. Contests start every 7 days: Switch 463 (2018-26), CME 771 (2012-26).
+
+- **Martingale averaging-down: no.** The first run showed a median of +15%/month. That came from an optimistic fill order inside the bar (a level filled at the low, then TP at the high of the same bar). With the pessimistic order:
+  - x2/1-ATR/6 levels with a stop: mean −2.6% (CME), P(< −50%) 7.3% per month.
+  - The no-stop version: P(< −50%) 28–31% per month.
+  - Its median is positive and its mean negative: the classic shape of many small wins paying for a rare wipe-out. ZigZag entries ≈ random entries.
+- **Pyramid (anti-martingale), 5% risk, equal-size adds every +1.5 ATR, 3-ATR basket trail: the best contest shape.**
+  - P(≥ +50%) 16.2% Switch / 11.7% CME; P(≥ +100%) 7.8% / 4.0%.
+  - P(< −50%) 0.2% / 0.1%; median −4/−7% (most months lose a little).
+  - It is leverage on gold's drift: random entries give similar numbers (§3dd, lot progressions = leverage).
+- FIX 5% (no adds): P(≥ +50%) 3.2%. The pyramid is the upside lever.
+- **§3fs-b entry filters on the pyramid: none beat a random skip** (`scripts/v5_pyramid_filters.py`, `data/v5_runs/competition_gamble/filters.txt`).
+  - Filters tested: TREND (EWMA 16d > 64d), R120, DVOL and TREND+DVOL.
+  - P(≥ +50% month) percentile vs a random veto of the same count: 10–80% on Switch, 20–70% on CME; none ≥ 95%.
+  - Every filter LOWERS P(≥ +50%) vs unfiltered (16.2% → 6–13% Switch; 11.7% → 4–8% CME): fewer pyramids, fewer jackpots.
+  - TREND and R120 lift the mean vs random by ~+2.5pp, but stay below the unfiltered mean.
+  - The advisor's direction output was not re-tested (no skill, §3az).
+  - Live bot stays unfiltered.
+
+## §3ft Candle clock: XAUUSD candle structure by NY hour, no ML (2026-12-16, skill `/candle-clock`)
+
+User: "Claude skills based on XAUUSD candle structures rather than trained ML, study candle behaviour in different
+hours, capture repeated behaviour." Built `scripts/candle_clock.py` + `.claude/skills/candle-clock/`.
+
+**Design (pre-registered in the script docstring before the first scan).**
+- 28 codes × 24 NY hours = 672 cells per target. The codes: DIR, BODY, WICK, SIZE vs the same hour's 60-day median, REL to the prior bar, CLZ, and DIR×WICK.
+- 5 targets: R1, R3 and R6 in ATR units; VOL (next range vs that hour's norm); FIRST (which side of the bar breaks first, read off the M5 path).
+- Each z is measured against all bars of the same hour.
+- Max-|z| null: 200 circular shifts within each hour.
+- Pass bar: discovery (2006-18) above the null's 95th percentile; validation (2019-23) same sign with |z| ≥ 2; Switch H1 feed same sign with |z| ≥ 1; at least 20 fires a year.
+- Holdout 2024+ opened once (logged).
+- Clock calibration asserted: peak volatility at NY 08:00 (OANDA) and 09:00 (Switch).
+
+**Results.**
+
+| Target | Family p | Survivors | Holdout |
+|---|---|---|---|
+| FIRST, raw | 0.000 | 217 | — (pure geometry: CLZ=high → high broken first 85%) |
+| FIRST, distance-matched | 0.000 in discovery | **0** | — |
+| VOL | 0.000 | 57 | **54 held** (volatility clustering: large → ×1.3 next range) |
+| R1 | 0.000 | 10 (one behaviour) | 1/10 at z ≥ 1.65; sign right 8/10 |
+| R3 / R6 | 0.000 / 0.005 | 0 | — |
+
+- **Distance control for FIRST:** a driftless gambler's-ruin ratio is not enough on its own, because conditioning on "a level broke within the hour" favours the nearer side. The expectation is therefore empirical, per (hour × ruin-probability decile), computed separately within each period.
+
+**The one directional behaviour: the NY 15:00 candle reverses in the 16:00 hour.**
+- Rule: if the 15:00 bar is bull, short the next hour; if bear, long it.
+- Pre-2024 evidence:
+  - +2.0bp per trade, t +11.2.
+  - Positive in all 18 years (2006-23).
+  - Switch feed t +5.5 in ATR units.
+  - Hour-specific: the CLZ low-minus-high spread is t +11.9 at 15:00, and no other hour exceeds t 3.2.
+  - 80% of the move arrives by 16:30.
+- Holdout 2024-26:
+  - Halved in ATR units: OANDA 0.068 → 0.031 (t +1.90), Switch 0.051 → 0.027 (t +1.68).
+  - In bp: +0.76 gross (OANDA) and +0.62 (Switch), below Goat's 0.9bp. Net by year −0.03 / −0.50 / +0.16.
+- Live M1 median spread at 16:00-16:50 NY (Oct–Dec 2026): Switch classic 0.72bp, FundingPips 0.62bp, Switch raw 0.36bp (before commission).
+- **Verdict: REAL, DECAYED, SUB-COST at Goat.** It is a lead only on a raw-spread account. Not deployed.
+
+**Lesson.** The order-of-events target needs a distance-matched baseline, or the alphabet "discovers" its own geometry 217 times.
+
+## §3fu NY-15:00 reversal, research round 1: variants, cross-asset, ML, cross-pair (2026-12-16; full doc `docs/REVERSAL15.md`)
+
+- **Setup:** pre-registered in `data/v5_runs/reversal15/PREREG.md`. Lab: `scripts/rev15_lab.py`. Report: `data/v5_runs/reversal15/lab_report_all.txt`.
+- **Data rules:** selection on 2006-23 only; 2024+ printed for every cell (burned once by §3ft).
+- **Forward test:** arm A (base, exit 16:50) is LIVE on Switch raw 40082929, magic 360642.
+
+**Mechanism**
+- **Anchored to the NY clock:** a UTC-anchored placebo in winter gives +0.35bp, t 0.7.
+- **Scales with the 15:00 move:** quintiles Q1 +0.98 → Q5 +3.77bp.
+- **Front-loaded:** 2024+ t is +3.14 at a 16:15 exit, +2.66 at 16:30, +1.14 at 16:50. A 16:05 entry loses most of it.
+
+**Scope and costs**
+- **Metals only:** XAUEUR, XAUUSD and XAGUSD have pre-2024 t of 10.7 / 10.3 / 7.8. FX shows it weakly (~0.4bp); equity indices are slightly continuation.
+- **A breadth basket dies to costs:** 11 legs, net SR −2.9 pre-2024 / −4.4 in 2024+.
+
+**Cross-pair (E8)**
+- Lead-lag survivors are metals → metals: XAUEUR 15h → XAUUSD 16h, 2024+ z −5.0. METALS factor → gold, 2024+ z −4.9.
+- Gold moves NOT confirmed by the USD reverse +2.04bp in 2024+, vs −0.11 when confirmed. The tradeable part is the gold-specific flow.
+
+**ML (E7)**
+- Gold-only ridge walk-forward beats the base: paired t +2.69 pre-2024, +1.23 in 2024+.
+- HistGB is a 2024+ tie. Pooled-panel models are worse.
+
+**Decision-rule qualifiers (E9, vs base)**
+
+| Variant | Paired t pre-2024 / 2024+ | 2024+ net SR raw / Goat |
+|---|---|---|
+| Exit 16:30 | +3.06 / +2.50 | 0.94 / 0.54 |
+| Ridge WF + 16:30 | +4.39 / +2.09 | 1.39 / 0.94 |
+
+- Near misses: USD-unconfirmed (2024+ net SR 1.35) and big-bar |z| > 1 (+5.7bp per trade in 2024+). Both fail the pre-2024 paired bar.
+- Proposed arms B and C await the user's yes. Round-2 roadmap in the doc.
+
+**§3fu round 2 (E10–E13, same day, pre-registered):**
+- **Gold-specific residual fade:** fails (2024+ t −1.36 vs exit-16:30).
+- **Ridge vs the exit-16:30 base:** only t +2.39 pre-2024 / +0.61 in 2024+. The round-1 ridge gain was mostly the exit. A CORE5 ridge (z15, z1545, z13, z14, clz) equals the full 12-feature model.
+- **Adding USD/XAUEUR/silver inputs:** no gain (t +0.85 / −0.36). The cross-pair signal is redundant with gold's own bars.
+- **Magnitude sizing:** worse (t −2.32).
+- **Other anchors** (03:00, 08:30, 09:30, 10:00, 11:00, 13:30, 15:00): only 13:30 (COMEX settle) is positive pre-2024 (t +4.19), and it is net ~0 in 2024+. **16:00 is unique.**
+- **Recommendation:** arm B (exit 16:30); arm C (CORE5 ridge) optional.
+
+**§3fu round 3 (panel, book, 100K; `scripts/rev15_panel.py`):**
+- **Panel scan:** 1,093 instrument × half-hour cells; null max-t 4.23. 46 significant, ALL reversal and none continuation, clustered at the US end of day (FX 15:00–18:30 NY, metals 16:00).
+- **Basket chosen pre-2024:** 6 uncorrelated legs, net SR +0.94 → −1.33 in 2024+. FX end-of-day reversals are sub-cost and decayed. Other-hour standouts: WTI@09:00 (2024+ +5.1bp, t +2.57) and SPX@09:30.
+- **Book combo:** BOOK+NAS+REV_B Sharpe 1.89 → 2.39 (paired t +2.83; last 3y 1.29 → 1.61). REV_B correlation to BOOK is −0.005.
+- **100K / 10K maxDD / 5K daily** (dial so that the 95th-pct 12-month DD ≤ 8K):
+
+| Portfolio | Expected 12-mo $ | 5th pct | FP2step pass |
+|---|---|---|---|
+| BOOK+NAS | +16.4K | +2.3K | 99% |
+| BOOK+NAS+REV_B | **+19.7K** | **+5.6K** | 89% |
+| REV_B alone | +8.5K | — | — (worst day −4.6K) |
+
+- Since 2024 the combo made +48.8K with an 8.5K max DD (vs +34.6K / 4.5K for BOOK+NAS).
+- **Switch server clock lags real time by ~135–155 s:** the executor now uses the host clock.
+
+**§3fu round 4 (opens; `scripts/rev15_open_fades.py`):**
+- **Timing:** OANDA M5 is verified bar-start on the NY clock. Broker stamps are NY+7 to 0.5 s; live prices match Binance at lag 0. The 135-153 s gap seen once was a stale terminal, so a feed probe and a stale-feed entry guard were added.
+- **WTI:** fading 08:00–09:00 from the 09:00 NYMEX open, held 30 min, PASSES (pre t +4.54 vs null 2.80; 2024+ +5.1bp t +2.57; net +2.9bp at the real 2.25bp spread; Switch 2026 +6.8bp net). Brent confirms.
+- **Index open fade:** dead since 2019.
+- **In the book:** oil lowers the 2016-26 Sharpe (2.39 → 2.22 with REV_B) but raises it since 2024 (1.61 → 1.78) and lowers the max DD. Worst trade −310bp, so it needs a stop. Status: forward-test candidate, not a sleeve.
+
+### §3fv — MQL5 CodeBase round: 14 pages, 3 testable recipes, 0 pass (2026-12-16, `scripts/mql5cb_lab.py`, PREREG `data/v5_runs/mql5cb/PREREG.md`)
+**Triage:** 11 of the 14 pages are display/monitoring tools or already-closed families:
+- tools: prop guard / breach line / news countdown, spread and leverage monitors, after-exit analyzer, chart zoom;
+- FVG 79079 = ICT/SMC sweep; ADX regime 79109 = regime gate; session boxes 79346 = round 5 S; ORB stats 79125 = §3be/§3bx.
+
+All rules re-implemented from the page text, OANDA M5 mid, server = NY+7.
+
+| Test | Result | Verdict |
+|---|---|---|
+| **T1** EMA20/50 cross + EMA200, XAUUSD M30, server 07–19, SL 1%, flat 20:00 (78968) | **Replicates the author** 2020-01..2026-10: 464 trades vs 500, win 53.4% vs 52.8%, PF 1.46 vs 1.46. NOT drift: long-only on the same bars −0.02R, shorts +0.115R; random-direction pctile 0.999. **2007–19 (never shown):** +0.035R gross (t +1.71), **+0.026R net Goat (t +1.27)**, random-direction pctile **0.895**. Neighbourhood: 20/50/200 sits near the 2020–26 top (author-selected); 10/30 variants ≈ 0 | **FAIL** on the pre-registered OOS bar. Weak lead: positive in 13/21 years, 2020+ strong |
+| **T2** London breakout of the 00–07 UTC Asian range, buffer 10%, SL mid/opposite, TP 1.5× range (78058) | 6 cells (GBPUSD/EURUSD/XAUUSD × 2 stops): family p **0.474**, best t +1.04; GBPUSD 2007–15 net −0.065R (t −2.23); no period/symbol consistently positive | **DEAD** (same as §3bx: London breakout direction carries nothing) |
+| **T3** prior-week high/low stop entries, stop at the prior-week mid, flat Fri 16:00 NY (79348 levels) | Long @PWH looks great on trending assets (XAU +0.19R t +3.89, BTC +0.30R, WTI +0.14R), but a **PLACEBO level at the same distance from the week open earns the same** (XAU pctile 0.40, BTC 0.10, WTI 0.79). Shorts @PWL ≈ 0 or negative (SPX/NAS −0.11R). Only NAS100 long clears the placebo (0.96, both halves positive): **1 of 16 cells at 0.96 is chance-level** (expected 0.8) | **DEAD** — the level adds nothing; it's a long buy-stop in up-drifting assets (the same lesson as the PDH placebo) |
+
+**Lessons:**
+- The one page with a backtest (78968) is honest. Its "Sharpe 4.13" is MT5's per-trade figure, not annual. The recipe replicates to the decimal, but the author's window (2020–26) is the strategy's best stretch.
+- A level breakout must beat a matched-distance placebo, not zero.
+
+**T1 stays a lead only:** a 2026-12 forward demo or the round-5 sleeve test could revisit it. No live change.
+
+### §3fw — Round 5: big-move FX fades and session fades — 0 portfolio candidates (2026-12-16, `scripts/rev16_lab.py`, PREREG round 5 in `data/v5_runs/reversal15/PREREG.md`)
+**Setup:**
+- Costs: REAL Switch per-slot spreads from BOTH accounts (`scripts/rev16_pull_switch.py`, Apr–Dec 2026). Raw = spread + $7/lot round trip, measured on entry deals: gold 0.17bp, EURUSD 0.61bp, AUD/NZD 1.0–1.2bp. Classic = spread only (prop-like).
+- Run locally: the VPS was saturated (load ~40 on 2 CPUs; root `udisksd` at ~60% CPU; swap full), and the job's 565 MB peak risked OOM-killing a terminal. The first VPS attempt was killed by its own 500 MB cap; the pandas tz loader peaked at 475 MB → rewritten numpy-only (351 MB, identical output).
+
+**F, big-move filter on the 33 round-3 FX reversal cells (132 cells):** 0 PASS.
+- **Rollover spreads:** they kill the late-evening cells outright. Median real raw cost: 5.6bp at the 17:00 NY anchor, 4.1bp at 17:30, vs 0.7–0.85bp elsewhere.
+- **Filter vs decay:** the filter works on history (pre-2024 gross 0.57 → 1.31bp at the top 10%; random-filter percentile 0.96), but 2024+ gross is ~0.2bp at every filter level → net −1.7bp. The edge decayed; size doesn't rescue it.
+- **Closest:** EURJPY@18:30 top 10%, 2024+ net +2.46bp (t 2.15); pre t 3.29 vs the 3.37 bar.
+
+**S, session fades (200 cells):** 0 PASS; 6 significant pre-2024.
+- The strongest is gold "fade 08:00–16:00 from 16:00" (pre t 7.78): the known 16:00 gold reversal with a longer signal. 2024+ +0.38bp net raw, but Switch's own feed −0.80bp.
+- Asia→London, London→NY and day→close fades: nothing after costs.
+
+**S6, month-end London 4pm fix (13 cells, family p 0.012):**
+- **The one survivor:** USDCHF, last business day, fade 10:00–11:00 NY, hold 11:00–11:30. Pre t 3.39, 2024+ +3.9bp net raw / +3.0bp classic, n 29.
+- **Portfolio test at pre-registered equal risk:** paired t +0.86 vs BOOK+NAS+REV_B → NOT a portfolio candidate. A 10% weight shows t +2.31, but that weight was chosen after seeing results; recorded, not used.
+- Stand-alone curiosity: ~12 trades/yr.
+
+**Lesson:** for intraday FX fades the binding constraint is the spread at the time of day. Pull the per-slot spread before designing a cell.
+
+### §3fx — NDX back in the book? No: the NAS ORB already holds its slot, and carry tips it (2026-12-17, `scripts/ndx_book_carry.py`, PREREG `data/v5_runs/ndx_book/PREREG.md`)
+**Background:** NDX was dropped on 2026-10-19 (§3br) because it lowered the challenge pass rate. The goal is now a funded-account portfolio, so it was re-tested.
+
+**Setup:**
+- Carry measured live at Switch 2026-12-17, long side: XAU −6.63%/yr, NDX −5.59%/yr, BTC −15%/yr. Charged on the held position each bar.
+- Window 2016-01 .. 2026-06-12, the last date the NDX and XAU files cover.
+- The rebuilt A matches the live BOOK series (corr 1.0000).
+
+| portfolio (with carry) | Sharpe | 2024+ | paired t vs A | 100K funded $/yr (5th pct) | P(maxDD>10K) | FP 2-step pass |
+|---|---|---|---|---|---|---|
+| **A = XAU+BTC + NAS ORB + REV_B (live)** | **2.21** | **1.45** | — | +16.8K (+4.1K) | **0.7%** | 88% |
+| B = XAU+BTC+NDX + NAS + REV_B | 2.15 | 1.36 | −0.60 | +17.5K (+4.1K) | 1.1% | 88% |
+| A + NDX as its own sleeve + NAS + REV_B | 2.02 | 1.38 | −1.36 | +16.3K (+3.2K) | 1.1% | **95%** |
+
+**Without carry:** A+NAS+REV_B 2.44 vs B 2.43 (t −0.18). Carry costs the live portfolio −0.23 Sharpe.
+
+**Why NDX no longer helps:**
+- On its own, NDX still lifts the trend book (1.10 → 1.17).
+- But NDX trend correlates **0.27 with the NAS100 ORB** (vs 0.03 for XAU+BTC). The ORB, added 2026-12-06, already supplies the Nasdaq diversification, so the trend leg duplicates it.
+- NDX also pays 5.6%/yr carry on a long held for weeks.
+
+**Verdict:** keep XAU+BTC. One exception: for the challenge phase only, the 4-equal layout passes 95% vs 88% with the lowest max DD ($7.2K). Worth considering for a challenge account; not for the funded stage.
+
+### §3fy — Round 6: lifting the live 40082928 portfolio. Signal side: 0 of 3,177 trials; execution side: three contractual levers (2026-12-17, `scripts/round6_lab.py`, `scripts/round6_census_lab.py`, PREREG `data/v5_runs/round6/PREREG.md`)
+**Baseline:** XAU+BTC book + NAS ORB + REV_B with Switch carry, 2016-01 .. 2026-06-12. Sharpe 2.211, 2024+ 1.447, 100K funded sim +$16.8K/yr, P(maxDD>10K) 0.7%. Reproduced exactly; nocarry book vs live BOOK corr 1.0000.
+
+| lever | Sharpe | 2024+ | $/yr vs base | P(DD>10K) | verdict |
+|---|---|---|---|---|---|
+| **T1d gold swap-free account** (metals scope) | **2.36** | 1.59 | **+2.6K** | 1.0% at a higher dial* | best lever; needs an account change |
+| T1d gold + BTC swap-free | 2.44 | 1.68 | +3.4K | 0.9%* | crypto is swap-free almost nowhere |
+| **T1f gold futures CFD ticket (GC.G7s)** | **2.26** | 1.50 | **+430** | 0.7% | **PASSES**; deployable at Switch now |
+| T1a Wednesday-only gold rollover dodge | 2.23 | 1.45 | +143 | 0.7% | passes (t +3.70); superseded by T1f |
+| T2a XAUUSD + XAUEUR gold leg | 2.27 | 1.52 | +480 | 0.8% | lead, t +1.43 |
+| T2b downside-vol portfolio scaler | 2.26 | — | — | — | fails (worse than symmetric) |
+| T3b GLD holdings-flow overlay | 2.23 | 1.45 | +135 | 0.7% | fails, t +0.75 |
+| T3a 1,577-symbol census, trend LO+LS | — | — | — | — | **0/3,154**, family p 1.000 |
+
+*The 100K sim picks a higher dial (7.5%) when Sharpe rises. At the same 7.0% dial, P(DD) does not rise.
+
+**T1f is the find: §3cr's "orphan" verdict is reversed.** On 2026-11-01 §3cr closed swap-free gold futures only because Switch listed no successor contracts. The 2026-12-17 census shows Switch DID roll:
+- GC.Z6s → GC.G7s: G7 was listed ~11-19, 3–4 days before Z6 expired.
+- Every index future moved Z6 → H7: NQ100, ES500, US30, DE40, UK100, EU50, JP225.
+- Realised carry of a long futures CFD vs spot, from the existing daily roll-check log: **−4.29%/yr (Z6, 31 days) and −4.24%/yr (G7, 21 days)**, vs the spot swap of −6.63%/yr. The saving is ~2.3pp/yr, not 6.6, because futures carry their financing in the basis (§3by).
+- Priced at 4.3%/yr all-in: +0.05 Sharpe, +$430/yr. That is small but deterministic, and needs no new signal.
+
+**Closed:**
+- **T1b BTC nightly dodge:** spread 4.88bp at every hour > ~4.1bp of swap per night.
+- **T1e reopen-drift sleeve:** −1.58bp net 2024+ once a night's swap is charged.
+- **T2c rebalance timing:** not applicable; the book's H4 bars never close inside the 16:00 window.
+
+**T3a:** every tradable Switch share, ETF, crypto, FX and index outside the 70-asset study, through the champion recipe at real cost. As a 4th equal-risk leg, the median trial costs t −3.74. A 0.6-Sharpe sleeve dilutes a 2.2-Sharpe portfolio; the ρ < (s/3)² headroom rule predicted this.
+
+**Ops lesson:** a D1 history pull through the LIVE book bridge (18822) wedged it for ~18 minutes. `symbol_select` on an unsynced symbol blocks the MT5 module server-side while the terminal downloads history, and the load went 38 → 69. The trade-events notifier failed 07:02–07:18 UTC (recovered on its own at 07:20); no book or NAS run fell in that window. Never pull bulk history through a live bridge on the loaded VPS; use Yahoo/OANDA locally. Bulk census via server-side JSON (`conn.execute` + one `conn.eval`) is fine: 2,077 symbols in 7 s instead of ~33,000 netref reads.
+
+**§3fy addendum: priced at FundingPips (T4/T4b, after the user chose a FundingPips swap-free account).**
+- **Costs:** FundingPips swap-free covers FX + metals ONLY. BTC still pays −40.1%/yr, and Swing or Swap-free raises FX/metal commission to $10/lot.
+- **The book:** the gold swap saving and the BTC penalty roughly cancel. Book Sharpe 1.107 vs Switch 1.104.
+- **REV_B dies on commission:** Sharpe 1.47 → 0.52 at $10/lot (historical gold price) or 1.03 (today's price); 2024+ ≈ 0.5.
+- **Best FundingPips setup:** 2-Step Standard @ 5% daily + Swing + Swap-free, running BOOK + NAS ORB only. Sharpe 1.68, ~$13.5K/yr account profit on 100K, **98% pass in ~11 months**.
+- **The full 3-leg version:** 93% pass, $13.6K/yr at today's gold price.
+- **Runbook:** `FUNDINGPIPS-SWAPFREE.md`.
+- **Switch's own Islamic account is not usable:** eligibility is 48 listed countries, swap-free only for a position's first 10 days, then an unpublished flat fee.
+- The FundingPips server clock is UTC+2 = NY+7, same as Switch, so the NAS ORB timing is unchanged.
+

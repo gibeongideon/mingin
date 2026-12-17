@@ -1,0 +1,7 @@
+[Unit]
+Description=Competition pyramid bot (FundingPips-Trial 40000521513)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/trader/MT5
+ExecStart=/home/trader/MT5/deploy/pyramid-fp.sh --execute

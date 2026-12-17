@@ -1,0 +1,9 @@
+BASELINE: A+NAS+REV_B with carry Sharpe +2.211 (§3fx 2.21), 2024+ +1.447 (1.45); nocarry book vs live BOOK corr 1.0000
+  BASELINE A+NAS+REV_B (carry)       SR +2.21 | dial  7.0% vol | 12-month $: mean  +16,770 median  +16,217 5th pct   +4,081 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,114 | win days 51% months 71% | FP2step pass 88% in 9.0 mo
+     history $ by year: 2016:+15,452  2017:+18,630  2018:+16,828  2019:+10,287  2020:+37,374  2021:+25,383  2022:+1,188  2023:+26,170  2024:+14,178  2025:+7,360  2026:+9,161
+==============================================================================================================
+T2a MULTI-NUMERAIRE GOLD: xau class = XAUUSD + XAUEUR champion (equal risk), BTC unchanged
+  gold legs alone (carry): XAUUSD Sharpe +0.640, XAUEUR +0.797, corr +0.778
+  XAU leg = XAUUSD+XAUEUR                      Sharpe +2.268 (base +2.211) | 2024+ +1.521 (base +1.447) | paired t +1.43
+  XAU leg = XAUUSD+XAUEUR            SR +2.27 | dial  7.0% vol | 12-month $: mean  +17,247 median  +16,805 5th pct   +4,358 | P(maxDD>10K)  0.8% P(day<-5K) 0.00% | hist worst day  -3,750 maxDD   8,354 | win days 52% months 72% | FP2step pass 88% in 8.7 mo
+     history $ by year: 2016:+15,335  2017:+18,404  2018:+17,736  2019:+12,304  2020:+38,490  2021:+25,530  2022:+1,187  2023:+25,316  2024:+16,399  2025:+6,943  2026:+9,462

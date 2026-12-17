@@ -1,0 +1,5 @@
+[Unit]
+Description=NY-15:00 reversal forward test on Switch 40082929
+[Service]
+Type=oneshot
+ExecStart=/home/trader/MT5/deploy/reversal15-switch4.sh

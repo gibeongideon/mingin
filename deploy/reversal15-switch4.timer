@@ -1,0 +1,7 @@
+[Unit]
+Description=NY-15:00 reversal every minute
+[Timer]
+OnCalendar=Mon..Fri *-*-* *:*:05
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

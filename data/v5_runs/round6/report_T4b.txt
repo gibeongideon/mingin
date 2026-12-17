@@ -1,0 +1,33 @@
+BASELINE: A+NAS+REV_B with carry Sharpe +2.211 (§3fx 2.21), 2024+ +1.447 (1.45); nocarry book vs live BOOK corr 1.0000
+  BASELINE A+NAS+REV_B (carry)       SR +2.21 | dial  7.0% vol | 12-month $: mean  +16,770 median  +16,217 5th pct   +4,081 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,544 maxDD   8,114 | win days 51% months 71% | FP2step pass 88% in 9.0 mo
+     history $ by year: 2016:+15,452  2017:+18,630  2018:+16,828  2019:+10,287  2020:+37,374  2021:+25,383  2022:+1,188  2023:+26,170  2024:+14,178  2025:+7,360  2026:+9,161
+==============================================================================================================
+T4b FUNDINGPIPS ADD-ON CHOICES (historical-price commission | today's-price commission $3,672)
+  [hist-px] REV_B alone Sharpe +0.522, 2024+ +0.450
+  [hist-px] Swing only ($10/lot, gold+BTC swap) Sharpe +1.520 (base +2.211) | 2024+ +1.023 (base +1.447) | paired t -113.55
+  [hist-px] Swing only ($10/lot, gold+BTC swap) SR +1.52 | dial  6.0% vol | 12-month $: mean   +9,586 median   +9,165 5th pct     -644 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,045 maxDD   7,049 | win days 49% months 66% | FP2step pass 95% in 14.7 mo
+     history $ by year: 2016:+6,363  2017:+9,556  2018:+8,868  2019:+3,649  2020:+25,906  2021:+16,773  2022:-2,350  2023:+16,923  2024:+7,995  2025:+3,295  2026:+6,836
+  [hist-px] REV_B alone Sharpe +0.522, 2024+ +0.450
+  [hist-px] Swing + SWAP-FREE (all 3 legs)     Sharpe +1.672 (base +2.211) | 2024+ +1.167 (base +1.447) | paired t -84.40
+  [hist-px] Swing + SWAP-FREE (all 3 legs) SR +1.67 | dial  6.5% vol | 12-month $: mean  +11,520 median  +11,061 5th pct     +184 | P(maxDD>10K)  0.9% P(day<-5K) 0.00% | hist worst day  -3,298 maxDD   7,609 | win days 49% months 67% | FP2step pass 91% in 12.3 mo
+     history $ by year: 2016:+7,654  2017:+11,778  2018:+10,797  2019:+5,466  2020:+29,647  2021:+19,130  2022:-1,907  2023:+19,599  2024:+10,063  2025:+4,920  2026:+7,600
+  [hist-px] Swing + SWAP-FREE, BOOK + NAS only Sharpe +1.677 (base +2.211) | 2024+ +1.177 (base +1.447) | paired t -2.94
+  [hist-px] Swing + SWAP-FREE, BOOK + NAS only SR +1.68 | dial  7.5% vol | 12-month $: mean  +13,481 median  +13,030 5th pct     +889 | P(maxDD>10K)  1.0% P(day<-5K) 0.00% | hist worst day  -2,325 maxDD   7,985 | win days 46% months 67% | FP2step pass 98% in 11.2 mo
+     history $ by year: 2016:+7,621  2017:+28,962  2018:+16,184  2019:+9,377  2020:+18,941  2021:+19,638  2022:-2,452  2023:+23,531  2024:+16,258  2025:+6,171  2026:+1,246
+  [hist-px] no add-on ($5/lot), BOOK + NAS only Sharpe +1.493 (base +2.211) | 2024+ +0.978 (base +1.447) | paired t -3.95
+  [hist-px] no add-on ($5/lot), BOOK + NAS only SR +1.49 | dial  7.0% vol | 12-month $: mean  +11,089 median  +10,732 5th pct     -362 | P(maxDD>10K)  1.0% P(day<-5K) 0.00% | hist worst day  -2,180 maxDD   7,924 | win days 45% months 64% | FP2step pass 96% in 13.0 mo
+     history $ by year: 2016:+6,132  2017:+24,753  2018:+13,467  2019:+6,701  2020:+16,023  2021:+17,132  2022:-3,119  2023:+20,289  2024:+13,220  2025:+3,968  2026:+927
+  [today-px] REV_B alone Sharpe +1.028, 2024+ +0.519
+  [today-px] Swing only ($10/lot, gold+BTC swap) Sharpe +1.810 (base +2.211) | 2024+ +1.071 (base +1.447) | paired t -127.83
+  [today-px] Swing only ($10/lot, gold+BTC swap) SR +1.81 | dial  6.5% vol | 12-month $: mean  +12,516 median  +12,031 5th pct   +1,114 | P(maxDD>10K)  0.7% P(day<-5K) 0.00% | hist worst day  -3,300 maxDD   7,634 | win days 50% months 68% | FP2step pass 92% in 11.7 mo
+     history $ by year: 2016:+10,564  2017:+14,034  2018:+13,242  2019:+6,908  2020:+30,643  2021:+20,383  2022:-918  2023:+20,241  2024:+9,706  2025:+3,710  2026:+7,213
+  [today-px] REV_B alone Sharpe +1.028, 2024+ +0.519
+  [today-px] Swing + SWAP-FREE (all 3 legs)    Sharpe +1.961 (base +2.211) | 2024+ +1.215 (base +1.447) | paired t -65.78
+  [today-px] Swing + SWAP-FREE (all 3 legs) SR +1.96 | dial  6.5% vol | 12-month $: mean  +13,631 median  +13,156 5th pct   +2,084 | P(maxDD>10K)  0.6% P(day<-5K) 0.00% | hist worst day  -3,300 maxDD   7,623 | win days 50% months 71% | FP2step pass 93% in 10.9 mo
+     history $ by year: 2016:+11,347  2017:+15,483  2018:+14,450  2019:+8,470  2020:+32,001  2021:+21,253  2022:-260  2023:+21,418  2024:+11,115  2025:+5,073  2026:+7,408
+  [today-px] Swing + SWAP-FREE, BOOK + NAS only Sharpe +1.678 (base +2.211) | 2024+ +1.177 (base +1.447) | paired t -2.94
+  [today-px] Swing + SWAP-FREE, BOOK + NAS only SR +1.68 | dial  7.5% vol | 12-month $: mean  +13,490 median  +13,040 5th pct     +898 | P(maxDD>10K)  1.0% P(day<-5K) 0.00% | hist worst day  -2,325 maxDD   7,983 | win days 46% months 67% | FP2step pass 98% in 11.2 mo
+     history $ by year: 2016:+7,633  2017:+28,987  2018:+16,200  2019:+9,392  2020:+18,950  2021:+19,647  2022:-2,445  2023:+23,538  2024:+16,262  2025:+6,172  2026:+1,246
+  [today-px] no add-on ($5/lot), BOOK + NAS only Sharpe +1.494 (base +2.211) | 2024+ +0.978 (base +1.447) | paired t -3.95
+  [today-px] no add-on ($5/lot), BOOK + NAS only SR +1.49 | dial  7.0% vol | 12-month $: mean  +11,093 median  +10,737 5th pct     -358 | P(maxDD>10K)  1.0% P(day<-5K) 0.00% | hist worst day  -2,180 maxDD   7,922 | win days 45% months 64% | FP2step pass 96% in 13.0 mo
+     history $ by year: 2016:+6,138  2017:+24,764  2018:+13,474  2019:+6,708  2020:+16,027  2021:+17,136  2022:-3,116  2023:+20,293  2024:+13,221  2025:+3,968  2026:+927
