@@ -98,7 +98,11 @@ def main() -> None:
     print(f"\ntrigger={m['trigger']}  should_send={m['should_send']}")
 
     if m["should_send"] or a.always:
-        ok = send(m["subject"], m["body"], m.get("short"))
+        # Telegram tag (2026-12-18): a state CHANGE is a call to act; the hourly heartbeat is a report;
+        # broken/health means the owner must look at the advisor.
+        tag = {"change": "SignalForAction", "heartbeat": "Report"}.get(m["trigger"], "ActionNeeded")
+        ok = (send(m["subject"], m["body"], m.get("short")) if a.dry
+              else notify(m["subject"], m["body"], m.get("short"), tag=tag))
         if ok is False:
             sys.exit("send FAILED — seen NOT advanced, will retry next run")
         if not a.dry:

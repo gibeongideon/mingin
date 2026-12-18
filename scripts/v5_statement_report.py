@@ -322,7 +322,7 @@ def main() -> int:
     print(f"wrote {out}  trades {M['n']} net {M['net']:+.2f} equity {acct['equity']:,.2f}")
     if a.send:
         pf_s = "∞" if M["pf"] == float("inf") else f"{M['pf']:.2f}"
-        cap = (f"📊 Weekly statement · {a.title} {acct['mask']}\n"
+        cap = (f"📊 #Report\n📊 Weekly statement · {a.title} {acct['mask']}\n"
                f"Equity {money(acct['equity'], False)} ({acct['eq_ret']:+.2%} since {acct['start']}) · "
                f"closed {money(M['net'])} on {M['n']} trades · PF {pf_s}"
                f" · max DD {M['dd_pct']:.2%}\nThis week: {len(wk)} closed, {money(wk.net.sum())}")

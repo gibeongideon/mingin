@@ -128,7 +128,8 @@ def channels_all(e: dict) -> list:
     return out
 
 
-def notify(subj: str, body: str, short: str | None = None, html: str | None = None) -> bool:
+def notify(subj: str, body: str, short: str | None = None, html: str | None = None,
+           tag: str | None = None, reply_to: int | None = None) -> bool:
     """Send via the first configured channel, or ALL of them if NOTIFY_ALL is set.
 
     *** WHY NOTIFY_ALL EXISTS. *** `channel()` is first-match-wins and telegram outranks every
@@ -150,7 +151,16 @@ def notify(subj: str, body: str, short: str | None = None, html: str | None = No
     `html` (2026-12-18, user: alerts "look like" the statement card, green tick on a win, red on a
     loss): an optional Telegram-HTML card. Telegram sends it instead of the code-fenced text;
     a 400 (bad markup) falls back to the plain format. Mail channels never see it.
+
+    `tag` (2026-12-18, the channel is for people to act on signals and see results after): one of
+    TAGS, shown as a tappable hashtag on the first line; mail gets it as a subject prefix. Falls back
+    to the NOTIFY_TAG environment variable, so a report wrapper tags all its messages with one line.
+    `reply_to`: a Telegram message_id this message answers (a result replies to its signal).
+    The id of the last Telegram message sent is left in LAST_TG_MSG_ID.
     """
+    global _TAG, _REPLY
+    _TAG = tag or os.environ.get("NOTIFY_TAG") or None
+    _REPLY = reply_to
     e = env()
     # *** NOTIFY_NO_TELEGRAM (user request, 2026-11-06). *** Telegram carries ONLY trade events
     # (tradable / traded / closed, from v5_trade_events_notify) and the advisor's hourly + change
@@ -218,26 +228,56 @@ def _telegram(e: dict, subj: str, body: str) -> tuple[int, str]:
     code, resp = 200, "OK"
     for i, part in enumerate(parts, 1):
         head = subj if len(parts) == 1 else f"{subj}  ({i}/{len(parts)})"
+        tl = _tagline()
         payload = {"chat_id": e["TELEGRAM_CHAT_ID"],
-                   "text": f"*{head}*\n```\n{part}\n```", "parse_mode": "Markdown"}
+                   "text": (f"{tl}\n" if tl else "") + f"*{head}*\n```\n{part}\n```", "parse_mode": "Markdown",
+                   **(_reply_fields() if i == 1 else {})}
         c, r = _post(url, payload, {})
         if c == 400:
             # An unbalanced `*`, `_` or backtick in the body is a parse error, not a content
             # error, and it fails the whole send. Plain text always goes through.
             payload.pop("parse_mode")
-            payload["text"] = f"{head}\n\n{part}"
+            payload["text"] = (f"{tl}\n" if tl else "") + f"{head}\n\n{part}"
             c, r = _post(url, payload, {})
+        _remember(c, r)
         if not (200 <= c < 300):
             code, resp = c, r
     return code, resp
 
 
+TAGS = {"SignalForAction": "🎯 #SignalForAction", "ActionTaken": "⚡ #ActionTaken", "Results": "🏁 #Results",
+        "Report": "📊 #Report", "ActionNeeded": "⚠️ #ActionNeeded"}
+_TAG: str | None = None
+_REPLY: int | None = None
+LAST_TG_MSG_ID: int | None = None
+
+
+def _tagline() -> str:
+    return TAGS.get(_TAG or "", f"#{_TAG}") if _TAG else ""
+
+
+def _reply_fields() -> dict:
+    return {"reply_to_message_id": int(_REPLY), "allow_sending_without_reply": True} if _REPLY else {}
+
+
+def _remember(code: int, resp: str) -> None:
+    global LAST_TG_MSG_ID
+    if 200 <= code < 300:
+        import re  # noqa: PLC0415
+        mm = re.search(r'"message_id":\s*(\d+)', resp or "")
+        LAST_TG_MSG_ID = int(mm.group(1)) if mm else LAST_TG_MSG_ID
+
+
 def _telegram_html(e: dict, html: str) -> tuple[int, str]:
     """One Telegram-HTML card (bold, italics, <code>); callers escape their dynamic text."""
     url = f"https://api.telegram.org/bot{e['TELEGRAM_TOKEN']}/sendMessage"
-    payload = {"chat_id": e["TELEGRAM_CHAT_ID"], "text": html[:TG_LIMIT], "parse_mode": "HTML",
-               "disable_web_page_preview": True}
-    return _post(url, payload, {})
+    tl = _tagline()
+    text = (f"{tl}\n{html}" if tl else html)[:TG_LIMIT]
+    payload = {"chat_id": e["TELEGRAM_CHAT_ID"], "text": text, "parse_mode": "HTML",
+               "disable_web_page_preview": True, **_reply_fields()}
+    code, resp = _post(url, payload, {})
+    _remember(code, resp)
+    return code, resp
 
 
 def _send_one(ch: str, e: dict, subj: str, body: str, html: str | None = None) -> bool:
@@ -245,6 +285,8 @@ def _send_one(ch: str, e: dict, subj: str, body: str, html: str | None = None) -
     try:
         hdrs = {}
         if ch != "telegram":
+            if _TAG:
+                subj = f"[{_TAG}] {subj}"
             subj, body, hdrs = threaded(subj, body, e)
         if ch == "telegram" and html:
             code, resp = _telegram_html(e, html)

@@ -216,6 +216,8 @@ def close_info(m, ticket: str) -> dict:
                 reason=int(outs[-1].reason) if outs else None)
 
 
+EVENT_TAG = {"TRADABLE": "SignalForAction", "TRADED": "SignalForAction", "RESIZED": "SignalForAction",
+             "CLOSED": "Results"}
 REASONS = {0: "closed by hand (desktop)", 1: "closed by hand (mobile)", 2: "closed by hand (web)",
            3: "closed by the bot", 4: "stop loss hit", 5: "take profit hit", 6: "stop out (margin)"}
 
@@ -295,13 +297,13 @@ def message(m, kind: str, t: str, x: dict) -> tuple[str, str, str]:
         ot = ORDER_TYPES.get(x["type"], str(x["type"]))
         head = f"🟡 TRADABLE · {bot}"
         line = f"{ot} {x['symbol']} {x['volume']} @ {x['price']:,.2f}{sl}"
-        html = card("⏳", "PENDING ORDER PLACED", bot,
+        html = card("⏳", f"SIGNAL · {_E(ot)} {_E(x['symbol'])}", bot,
                     [f"{_E(ot)} {sym} {x['volume']} lot", f"Triggers at: <b>{x['price']:,.2f}</b>"] + risk_rows(m, x), foot)
     elif kind == "TRADED":
         head = f"🟢 TRADED · {bot}"
         note = arm_note(x["magic"])
         line = f"{side} {x['symbol']} {x['volume']} @ {x['price']:,.2f}{sl}" + note
-        html = card("🚀", "NEW TRADE OPENED", bot,
+        html = card("🚀", f"SIGNAL · {side} {_E(x['symbol'])} NOW", bot,
                     [f"{arrow} {sym} {x['volume']} lot @ <b>{x['price']:,.2f}</b>"] + risk_rows(m, x)
                     + ([f"<i>{_E(note.strip())}</i>"] if note else []), foot)
     elif kind == "RESIZED":
@@ -436,7 +438,7 @@ def prop_check(m, a, prev: dict | None) -> dict:
     for head, body in alerts:
         print(head, "|", body.replace("\n", " | "))
         if not a.dry:
-            notify(head, body, f"{head}\n{body}")
+            notify(head, body, f"{head}\n{body}", tag="ActionNeeded")
     return state
 
 
@@ -491,19 +493,26 @@ def main() -> int:
                 html += "\n" + _E(weekly_line(prop, daily=a.daily_dd / 100))
         print(subj + "\n" + body)
         if not a.dry:
-            notify(subj, body, f"{subj}\n{body}", html=html)
+            notify(subj, body, f"{subj}\n{body}", html=html, tag="Report")
         return 0
     orders, positions = snapshot(m)
     prev = json.loads(STATE.read_text()) if STATE.exists() else None
+    import scripts.v5_notify as VN  # noqa: PLC0415
+    msg_ids = dict((prev or {}).get("msg_ids", {}))
     prop = None if a.no_prop else prop_check(m, a, (prev or {}).get("prop"))
     if prev is None:
         print(f"first run: recording {len(orders)} order(s), {len(positions)} position(s) silently")
     else:
         for kind, t, x in diff(prev, orders, positions) + milestones(prev, positions):
             head, body, html = message(m, kind, t, x)
-            print(head, "|", body.replace("\n", " | "))
+            tag = ("SignalForAction" if SL_HINT else "Results") if kind == "PROFIT" else EVENT_TAG.get(kind, "ActionTaken")
+            rep = msg_ids.get(t) if kind in ("CLOSED", "PROFIT", "TRADED", "RESIZED") else None
+            print(head, "|", body.replace("\n", " | "), "|", tag, "| reply_to", rep)
             if not a.dry:
-                notify(head, body, f"{head}\n{body}", html=html)
+                VN.LAST_TG_MSG_ID = None
+                notify(head, body, f"{head}\n{body}", html=html, tag=tag, reply_to=rep)
+                if kind in ("TRADED", "TRADABLE") and VN.LAST_TG_MSG_ID:
+                    msg_ids[t] = VN.LAST_TG_MSG_ID           # results will reply to this signal
     zz_bar = (prev or {}).get("zz_bar")
     zf = ZZ_STATE_BY_PORT.get(a.port)
     if zf and (ROOT / "data" / "v5_runs" / zf).exists():
@@ -514,11 +523,12 @@ def main() -> int:
             print(head, "|", body.replace("\n", " | "))
             if not a.dry:
                 notify(head, f"{body}\n{LABEL}", f"{head}\n{body}\n{LABEL}",
-                       html=plain_html(head, f"{body}\n{LABEL}"))
+                       html=plain_html(head, f"{body}\n{LABEL}"), tag="SignalForAction")
         if zz.get("executed") is not False:          # a dry-run state must not consume the bar
             zz_bar = zz.get("last_bar", zz_bar)
     if not a.dry:
-        STATE.write_text(json.dumps(dict(orders=orders, positions=positions, zz_bar=zz_bar, prop=prop,
+        msg_ids = {k: v for k, v in msg_ids.items() if k in orders or k in positions}
+        STATE.write_text(json.dumps(dict(orders=orders, positions=positions, zz_bar=zz_bar, msg_ids=msg_ids, prop=prop,
                                          at=datetime.now(timezone.utc).isoformat()), indent=1))
     return 0
 
