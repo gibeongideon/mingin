@@ -147,6 +147,13 @@ from html import escape as _E  # noqa: E402
 RULE = "━━━━━━━━━━━━━━━"
 
 
+def eat_now() -> str:
+    """Wall-clock time in East Africa Time (UTC+3, no DST) when the watcher saw the event.
+    The watcher runs every 2 minutes, so this is within ~2 min of the fill on every broker,
+    whatever that broker's server clock is (user 2026-12-18: "include the time in EAT")."""
+    return f"{datetime.now(timezone.utc) + timedelta(hours=3):%a %d %b %Y · %H:%M} EAT"
+
+
 def pnl_icon(v: float) -> str:
     return "✅" if v > 0.005 else "❌" if v < -0.005 else "⚪"
 
@@ -156,11 +163,12 @@ def dot(v: float) -> str:
 
 
 def card(icon: str, title: str, bot: str, rows: list[str], foot: str) -> str:
-    return "\n".join([f"{icon} <b>{title}</b>", RULE, f"🤖 <b>{_E(bot)}</b>", *rows, "", f"<i>{_E(foot)}</i>"])
+    return "\n".join([f"{icon} <b>{title}</b>", RULE, f"🤖 <b>{_E(bot)}</b>", *rows, "",
+                      f"🕒 <b>{eat_now()}</b>", f"<i>{_E(foot)}</i>"])
 
 
 def plain_html(head: str, body: str) -> str:
-    return f"<b>{_E(head)}</b>\n{RULE}\n{_E(body)}"
+    return f"<b>{_E(head)}</b>\n{RULE}\n{_E(body)}\n\n🕒 <b>{eat_now()}</b>"
 
 
 def held(sec: float | None) -> str:
@@ -208,7 +216,8 @@ def close_info(m, ticket: str) -> dict:
                 reason=int(outs[-1].reason) if outs else None)
 
 
-REASONS = {3: "stop/target set by the bot", 4: "stop loss hit", 5: "take profit hit", 6: "stop out (margin)"}
+REASONS = {0: "closed by hand (desktop)", 1: "closed by hand (mobile)", 2: "closed by hand (web)",
+           3: "closed by the bot", 4: "stop loss hit", 5: "take profit hit", 6: "stop out (margin)"}
 
 
 def snapshot(m) -> tuple[dict, dict]:
@@ -334,7 +343,7 @@ def message(m, kind: str, t: str, x: dict) -> tuple[str, str, str]:
             rows.append(f"incl. swap {money(ci['swap'])}")
         rows.append(f"Held: {held(ci.get('secs'))}" + (f" · {REASONS[ci['reason']]}" if ci.get("reason") in REASONS else ""))
         html = card(pnl_icon(v), f"{title} · {'~' if approx else ''}{money(v)}", bot, rows, foot)
-    return head, f"{line}\n#{t} · {LABEL}", html
+    return head, f"{line}\n{eat_now()}\n#{t} · {LABEL}", html
 
 
 AB_ARMS = (360608, 360613)          # §3eu live A/B: full size vs the downside-vol size dial
@@ -400,7 +409,8 @@ def weekly(m) -> tuple[str, str, str]:
         h.append(f"{pnl_icon(real) if n else '▫️'} <b>{_E(name)}</b>\n"
                  f"      {n} closed ({w} won) · realised <b>{money(real)}</b> · open {money(fl)}")
     h += [_E(x) for x in lines[1 + len(rows):-1]]
-    h += ["", f"{pnl_icon(tot)} <b>TOTAL realised {money(tot)}</b>", f"💼 Equity <b>${float(acct.equity):,.2f}</b>"]
+    h += ["", f"{pnl_icon(tot)} <b>TOTAL realised {money(tot)}</b>", f"💼 Equity <b>${float(acct.equity):,.2f}</b>",
+          "", f"🕒 <b>{eat_now()}</b>"]
     return f"📊 WEEKLY P/L · {LABEL}", "\n".join(lines), "\n".join(h)
 
 

@@ -81,3 +81,4 @@ data/round6/
 # raw Switch M5 price pulls (rev15/rev16, round 6): data, not code (memory: data-not-in-git)
 data/rev15_switch/
 .pylib_report/
+data/v5_runs/tib_hmm_grid/_*.npz
