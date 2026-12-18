@@ -50,37 +50,31 @@ def load_5s() -> dict:
 
 
 @njit(cache=True)
-def tib_ends(close, vol, h0, span):
-    """Bar END indices (inclusive) of tick-imbalance bars. x = tick-rule sign x tick count."""
+def tib_ends(close, vol, a, span):
+    """Bar END indices (inclusive) of tick-imbalance bars (PREREG amendment 1): close the bar when
+    |sum of b*v| >= a * sigma, sigma = EWMA std of the per-5S signed flow b*v (tick-rule sign x ticks)."""
     n = len(close)
     ends = np.empty(n, np.int64)
     k = 0
-    a = 2.0 / (span + 1.0)
+    al = 2.0 / (span + 1.0)
     b_prev = 1.0
     theta = 0.0
-    cnt = 0
-    # initial expectations: E[T] in 5S bars, E|x| per 5S bar (set from h0 = E[T]*|E[x]|)
-    ET = 360.0
-    Ex = h0 / ET
-    lo, hi = h0 / 4.0, h0 * 4.0
+    var = 0.0
+    m = min(n, 5000)
+    for i in range(1, m):
+        var += vol[i] * vol[i]
+    var /= max(m - 1, 1)
     for i in range(1, n):
         d = close[i] - close[i - 1]
         b = 1.0 if d > 0 else (-1.0 if d < 0 else b_prev)
         b_prev = b
-        theta += b * vol[i]
-        cnt += 1
-        thr = ET * abs(Ex)
-        if thr < lo:
-            thr = lo
-        elif thr > hi:
-            thr = hi
-        if abs(theta) >= thr:
+        x = b * vol[i]
+        var = (1 - al) * var + al * x * x
+        theta += x
+        if abs(theta) >= a * np.sqrt(var):
             ends[k] = i
             k += 1
-            ET = (1 - a) * ET + a * cnt
-            Ex = (1 - a) * Ex + a * (theta / cnt)
             theta = 0.0
-            cnt = 0
     return ends[:k]
 
 
@@ -104,20 +98,20 @@ def time_bars(D: dict, secs: int) -> pd.DataFrame:
 
 
 def calibrate_h0(D: dict, target_s: float = 1800.0) -> float:
-    """Pick h0 so the first month of 2019 averages ~target_s seconds per TIB bar (bisection, log space)."""
+    """Pick `a` so Jan 2019 averages ~target_s trading-seconds per TIB bar (bisection)."""
     t0, t1 = pd.Timestamp("2019-01-02").timestamp(), pd.Timestamp("2019-02-01").timestamp()
     m = (D["time"] >= t0) & (D["time"] < t1)
     c, v = D["close"][m].astype(np.float64), D["vol"][m].astype(np.float64)
     secs = (t1 - t0) * 5 / 7
-    lo, hi = 10.0, 1e6
+    lo, hi = 1.0, 500.0
     for _ in range(40):
-        mid = np.sqrt(lo * hi)
-        nb = len(tib_ends(c, v, mid, 100.0))
+        mid = (lo + hi) / 2
+        nb = len(tib_ends(c, v, mid, 20000.0))
         if nb == 0 or secs / nb > target_s:
             hi = mid
         else:
             lo = mid
-    return float(np.sqrt(lo * hi))
+    return (lo + hi) / 2
 
 
 # ------------------------------------------------------------------ HMM (walk-forward, filtered)
@@ -294,13 +288,13 @@ def main():
     D = load_5s()
     L.append(f"5S bars loaded: {len(D['time']):,}  {pd.to_datetime(D['time'][0], unit='s')} .. {pd.to_datetime(D['time'][-1], unit='s')}")
     h0 = calibrate_h0(D)
-    ends = tib_ends(D["close"].astype(np.float64), D["vol"].astype(np.float64), h0, 100.0)
+    ends = tib_ends(D["close"].astype(np.float64), D["vol"].astype(np.float64), h0, 20000.0)
     tib = bars_from_ends(D, ends)
     span_s = (tib.index[-1] - tib.index[0]).total_seconds() * 5 / 7
     avg_s = span_s / len(tib)
     tb = time_bars(D, int(round(avg_s / 60.0)) * 60)
-    L.append(f"TIB h0 {h0:,.0f}: {len(tib):,} bars, avg {avg_s / 60:.1f} trading-min/bar | TIME bars {int(round(avg_s / 60))} min: {len(tb):,}")
-    dur = pd.Series(np.diff(tib.index.asi8) / 1e9 / 60)
+    L.append(f"TIB a {h0:.2f}: {len(tib):,} bars, avg {avg_s / 60:.1f} trading-min/bar | TIME bars {int(round(avg_s / 60))} min: {len(tb):,}")
+    dur = pd.Series(tib.index).diff().dt.total_seconds().dropna() / 60
     L.append(f"TIB duration minutes: median {dur.median():.1f}, p10 {dur.quantile(.1):.1f}, p90 {dur.quantile(.9):.1f}")
     print("\n".join(L), flush=True)
 

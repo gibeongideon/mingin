@@ -54,3 +54,13 @@ Materially new here: imbalance-triggered sampling (not activity bars), and the g
 - Net Sharpe > the matched-exposure mix's Sharpe.
 - Holdout 2024-07..2026-11: the best dev cell's net Sharpe > 0 and > its matched mix.
 - TIB claim: TIB beats TIME at the same k in dev AND holdout.
+
+## AMENDMENT 1 (2026-12-18, before any grid result was seen)
+The López de Prado EWMA threshold (E[T]·|E[b·v]|) collapsed on this data: |E[b·v]| shrinks toward zero, so
+4.9M bars averaged 0.6 min against a 30 min target (a known instability of the original rule). The
+run was stopped before the grid stage. Replacement (the same idea, stable): close the bar when
+|Σ b·v| ≥ a·σ, where σ = EWMA std of the per-5S signed flow b·v (span 20,000 5S slices ≈ 1 day).
+Under random signs the hitting time is ≈ a² slices; one-sided flow closes bars sooner, which is the
+TIB property. `a` is calibrated on Jan 2019 for a ~30 min average bar. Everything else is unchanged.
+The only output seen from the broken run: gate-conditioned next-bar returns of +0.10/−0.01bp
+(TIB) and −0.02/+0.04bp (TIME) on the collapsed bars — no grid or P&L numbers.
