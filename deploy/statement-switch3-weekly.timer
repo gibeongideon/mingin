@@ -1,0 +1,8 @@
+[Unit]
+Description=Weekly statement for Switch Book 40082928, Saturday 07:45 UTC (10:45 EAT)
+[Timer]
+OnCalendar=Sat 07:45:00
+Persistent=true
+AccuracySec=60s
+[Install]
+WantedBy=timers.target

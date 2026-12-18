@@ -1,0 +1,5 @@
+[Unit]
+Description=zigzag-fp-s (B + CB + taper + LIN prob sizing)
+[Service]
+Type=oneshot
+ExecStart=/home/trader/MT5/deploy/zigzag-fp-s.sh

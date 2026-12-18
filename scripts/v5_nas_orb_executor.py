@@ -368,7 +368,7 @@ class Runner:
 
 
 def main() -> int:
-    global MAGIC
+    global MAGIC, RISK_FRAC, MAX_NOTIONAL_X
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--port", type=int, default=18822)
     ap.add_argument("--symbol", default="USTECs")
@@ -379,8 +379,12 @@ def main() -> int:
                     help="monitoring account: report a tripped kill rule but do NOT block entries (2026-12-09, 40080430)")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--max-stale-s", type=float, default=10.0, help="no entry while the newest tick is older than this")
+    ap.add_argument("--risk", type=float, default=RISK_FRAC,
+                    help=f"balance fraction risked per trade (default {RISK_FRAC}; FundingPips plan 0.002)")
+    ap.add_argument("--max-notional-x", type=float, default=MAX_NOTIONAL_X,
+                    help=f"notional cap as x balance (default {MAX_NOTIONAL_X}; FundingPips plan 2.5 for 1:5 index margin)")
     a = ap.parse_args()
-    MAGIC = a.magic
+    MAGIC, RISK_FRAC, MAX_NOTIONAL_X = a.magic, a.risk, a.max_notional_x
     files = NasFiles(a.tag)
     if a.report:
         print(report(files.rows()))

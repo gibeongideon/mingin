@@ -128,7 +128,7 @@ def channels_all(e: dict) -> list:
     return out
 
 
-def notify(subj: str, body: str, short: str | None = None) -> bool:
+def notify(subj: str, body: str, short: str | None = None, html: str | None = None) -> bool:
     """Send via the first configured channel, or ALL of them if NOTIFY_ALL is set.
 
     *** WHY NOTIFY_ALL EXISTS. *** `channel()` is first-match-wins and telegram outranks every
@@ -146,6 +146,10 @@ def notify(subj: str, body: str, short: str | None = None) -> bool:
     is given; every mail channel always takes `body`. Both are built from the same state by the
     same builder, so they cannot disagree about what fired — which is the property the shared
     message modules exist to guarantee.
+
+    `html` (2026-12-18, user: alerts "look like" the statement card, green tick on a win, red on a
+    loss): an optional Telegram-HTML card. Telegram sends it instead of the code-fenced text;
+    a 400 (bad markup) falls back to the plain format. Mail channels never see it.
     """
     e = env()
     # *** NOTIFY_NO_TELEGRAM (user request, 2026-11-06). *** Telegram carries ONLY trade events
@@ -160,8 +164,8 @@ def notify(subj: str, body: str, short: str | None = None) -> bool:
             print("  (notify: telegram suppressed for this sender and no other channel configured)")
             return False
         if str(e.get("NOTIFY_ALL", "")).strip().lower() in ("1", "true", "yes"):
-            return any([_send_one(c, e, subj, _body_for(c, body, short)) for c in rest])
-        return _send_one(rest[0], e, subj, _body_for(rest[0], body, short))
+            return any([_send_one(c, e, subj, _body_for(c, body, short), html) for c in rest])
+        return _send_one(rest[0], e, subj, _body_for(rest[0], body, short), html)
     if str(e.get("NOTIFY_ALL", "")).strip().lower() in ("1", "true", "yes"):
         chans = channels_all(e)
         if len(chans) > 1:
@@ -172,10 +176,10 @@ def notify(subj: str, body: str, short: str | None = None) -> bool:
             # telegram started SUCCEEDING. Found 2026-11-01: while telegram was returning 400
             # on long messages the email went out fine, and silently stopped the moment the
             # length fix landed. Build the list first, then reduce.
-            sent = [_send_one(c, e, subj, _body_for(c, body, short)) for c in chans]
+            sent = [_send_one(c, e, subj, _body_for(c, body, short), html) for c in chans]
             return any(sent)
     ch = channel(e)
-    return _send_one(ch, e, subj, _body_for(ch, body, short))
+    return _send_one(ch, e, subj, _body_for(ch, body, short), html)
 
 
 def _body_for(ch: str, body: str, short: str | None) -> str:
@@ -228,13 +232,25 @@ def _telegram(e: dict, subj: str, body: str) -> tuple[int, str]:
     return code, resp
 
 
-def _send_one(ch: str, e: dict, subj: str, body: str) -> bool:
+def _telegram_html(e: dict, html: str) -> tuple[int, str]:
+    """One Telegram-HTML card (bold, italics, <code>); callers escape their dynamic text."""
+    url = f"https://api.telegram.org/bot{e['TELEGRAM_TOKEN']}/sendMessage"
+    payload = {"chat_id": e["TELEGRAM_CHAT_ID"], "text": html[:TG_LIMIT], "parse_mode": "HTML",
+               "disable_web_page_preview": True}
+    return _post(url, payload, {})
+
+
+def _send_one(ch: str, e: dict, subj: str, body: str, html: str | None = None) -> bool:
     """One channel. Never raises — a notifier that crashes takes its own timer down with it."""
     try:
         hdrs = {}
         if ch != "telegram":
             subj, body, hdrs = threaded(subj, body, e)
-        if ch == "telegram":
+        if ch == "telegram" and html:
+            code, resp = _telegram_html(e, html)
+            if not (200 <= code < 300):
+                code, resp = _telegram(e, subj, body)
+        elif ch == "telegram":
             code, resp = _telegram(e, subj, body)
         elif ch == "resend":
             code, resp = _post(

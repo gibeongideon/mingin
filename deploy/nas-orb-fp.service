@@ -1,0 +1,7 @@
+[Unit]
+Description=NAS100 ORB executor (V5_FINDINGS §3fd) - FundingPips-Trial 40000521513, magic 360648
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/trader/MT5
+ExecStart=/home/trader/MT5/deploy/nas-orb-fp.sh

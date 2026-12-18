@@ -1,0 +1,7 @@
+[Unit]
+Description=Weekly account statement image for Switch Book 40082928 (read-only) -> Telegram
+[Service]
+Type=oneshot
+WorkingDirectory=/home/trader/MT5
+ExecStart=/home/trader/MT5/deploy/statement-switch3-weekly.sh
+TimeoutStartSec=900
