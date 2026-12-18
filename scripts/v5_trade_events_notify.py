@@ -140,6 +140,77 @@ def money(x: float) -> str:
     return f"{'+' if x >= 0 else '-'}${abs(x):,.2f}"
 
 
+# ---- Telegram cards (user 2026-12-18: "make other alerts look like" the statement card; a win
+# closes with a green tick, a loss in red, with a clear message). Email keeps the plain body.
+from html import escape as _E  # noqa: E402
+
+RULE = "━━━━━━━━━━━━━━━"
+
+
+def pnl_icon(v: float) -> str:
+    return "✅" if v > 0.005 else "❌" if v < -0.005 else "⚪"
+
+
+def dot(v: float) -> str:
+    return "🟢" if v > 0.005 else "🔴" if v < -0.005 else "⚪"
+
+
+def card(icon: str, title: str, bot: str, rows: list[str], foot: str) -> str:
+    return "\n".join([f"{icon} <b>{title}</b>", RULE, f"🤖 <b>{_E(bot)}</b>", *rows, "", f"<i>{_E(foot)}</i>"])
+
+
+def plain_html(head: str, body: str) -> str:
+    return f"<b>{_E(head)}</b>\n{RULE}\n{_E(body)}"
+
+
+def held(sec: float | None) -> str:
+    if sec is None or sec < 0:
+        return "?"
+    mins = int(sec // 60)
+    d, h, mi = mins // 1440, mins % 1440 // 60, mins % 60
+    return f"{d}d {h}h" if d else f"{h}h {mi}m" if h else f"{mi}m"
+
+
+def balance_of(m) -> float:
+    try:
+        return float(m.account_info().balance)
+    except Exception:                                                # noqa: BLE001
+        return 0.0
+
+
+def risk_rows(m, x: dict) -> list[str]:
+    """Stop-loss line plus the $ (and % of balance) at risk to it, from tick value/size."""
+    if not x.get("sl"):
+        return ["Stop loss: <b>none</b>"]
+    rows = [f"Stop loss: <b>{x['sl']:,.2f}</b>"]
+    try:
+        si = m.symbol_info(x["symbol"])
+        r = abs(x["price"] - x["sl"]) / float(si.trade_tick_size) * float(si.trade_tick_value) * x["volume"]
+        b = balance_of(m)
+        locked = (x["type"] % 2 == 0 and x["sl"] >= x["price"]) or (x["type"] % 2 == 1 and x["sl"] <= x["price"])
+        rows.append(f"{'Locked profit' if locked else 'Risk to stop'}: <b>${r:,.2f}</b>"
+                    + (f" ({r / b:.2%} of balance)" if b > 0 else ""))
+    except Exception:                                                # noqa: BLE001
+        pass
+    return rows
+
+
+def close_info(m, ticket: str) -> dict:
+    deals = m.history_deals_get(position=int(ticket)) or []
+    if not deals:
+        return {}
+    outs = [d for d in deals if int(d.entry) in (1, 2, 3)]          # OUT, INOUT, OUT_BY
+    ins = [d for d in deals if int(d.entry) == 0]
+    return dict(pnl=sum(float(d.profit) + float(d.swap) + float(d.commission) for d in deals),
+                swap=sum(float(d.swap) for d in deals),
+                exit_px=float(outs[-1].price) if outs else None,
+                secs=(int(outs[-1].time) - int(ins[0].time)) if outs and ins else None,
+                reason=int(outs[-1].reason) if outs else None)
+
+
+REASONS = {3: "stop/target set by the bot", 4: "stop loss hit", 5: "take profit hit", 6: "stop out (margin)"}
+
+
 def snapshot(m) -> tuple[dict, dict]:
     orders = {str(o.ticket): dict(magic=int(o.magic), symbol=o.symbol, type=int(o.type),
                                   volume=float(o.volume_initial), price=float(o.price_open),
@@ -201,38 +272,69 @@ def close_details(m, ticket: str) -> tuple[float | None, float | None]:
     return pnl, (float(outs[-1].price) if outs else None)
 
 
-def message(m, kind: str, t: str, x: dict) -> tuple[str, str]:
+def message(m, kind: str, t: str, x: dict) -> tuple[str, str, str]:
+    """(head, plain body for email, Telegram HTML card)."""
     # .get, not [] — a CLOSED event is replayed from the PREVIOUS snapshot, so a magic dropped
     # from --bots between runs would otherwise crash the whole feed on its last close.
     bot = BOTS.get(x["magic"], f"magic {x['magic']}")
-    side = "BUY" if x["type"] == 0 else "SELL"
+    side = "BUY" if x["type"] % 2 == 0 else "SELL"
+    arrow = "⬆️ BUY" if side == "BUY" else "⬇️ SELL"
     sl = f" · SL {x['sl']:,.2f}" if x.get("sl") else ""
+    foot = f"#{t} · {LABEL}"
+    sym = f"<b>{_E(x['symbol'])}</b>"
     if kind == "TRADABLE":
+        ot = ORDER_TYPES.get(x["type"], str(x["type"]))
         head = f"🟡 TRADABLE · {bot}"
-        line = f"{ORDER_TYPES.get(x['type'], x['type'])} {x['symbol']} {x['volume']} @ {x['price']:,.2f}{sl}"
+        line = f"{ot} {x['symbol']} {x['volume']} @ {x['price']:,.2f}{sl}"
+        html = card("⏳", "PENDING ORDER PLACED", bot,
+                    [f"{_E(ot)} {sym} {x['volume']} lot", f"Triggers at: <b>{x['price']:,.2f}</b>"] + risk_rows(m, x), foot)
     elif kind == "TRADED":
         head = f"🟢 TRADED · {bot}"
-        line = (f"{side} {x['symbol']} {x['volume']} @ {x['price']:,.2f}{sl}"
-                + arm_note(x["magic"]))
+        note = arm_note(x["magic"])
+        line = f"{side} {x['symbol']} {x['volume']} @ {x['price']:,.2f}{sl}" + note
+        html = card("🚀", "NEW TRADE OPENED", bot,
+                    [f"{arrow} {sym} {x['volume']} lot @ <b>{x['price']:,.2f}</b>"] + risk_rows(m, x)
+                    + ([f"<i>{_E(note.strip())}</i>"] if note else []), foot)
     elif kind == "RESIZED":
         head = f"🔵 TRADED (resized) · {bot}"
-        line = (f"{side} {x['symbol']} {x['old_volume']} → {x['volume']} (entry {x['price']:,.2f})"
-                + arm_note(x["magic"]))
+        note = arm_note(x["magic"])
+        line = f"{side} {x['symbol']} {x['old_volume']} → {x['volume']} (entry {x['price']:,.2f})" + note
+        what = "ADDED TO POSITION" if x["volume"] > x["old_volume"] else "POSITION REDUCED"
+        html = card("🔄", what, bot,
+                    [f"{arrow} {sym}: {x['old_volume']} → <b>{x['volume']}</b> lot",
+                     f"Entry: {x['price']:,.2f}"] + risk_rows(m, x)
+                    + ([f"<i>{_E(note.strip())}</i>"] if note else []), foot)
     elif kind == "PROFIT":
         head = f"💰 +${x['level']:,.0f} REACHED · {bot}"
+        hint = ("You may raise the SL (bot only ever raises it, never lowers)" if SL_HINT
+                else "Lock ladder active: +$100→+$50, +$200→+$80, +$300→+$120, then 2.5×ATR trail"
+                if "lock" in bot.lower() and "no lock" not in bot.lower()
+                else "Report only: no lock; the bot trails the stop 3×ATR behind the high")
         line = (f"{side} {x['symbol']} {x['volume']} @ {x['price']:,.2f} · floating {money(x['profit'])}"
-                f" · SL {x['sl']:,.2f}\n"
-                + ("You may raise the SL (bot only ever raises it, never lowers)" if SL_HINT
-                   else "Lock ladder active: +$100→+$50, +$200→+$80, +$300→+$120, then 2.5×ATR trail"
-                   if "lock" in bot.lower() and "no lock" not in bot.lower()
-                   else "Report only: no lock; the bot trails the stop 3×ATR behind the high"))
+                f" · SL {x['sl']:,.2f}\n" + hint)
+        html = card("💰", f"PROFIT MILESTONE +${x['level']:,.0f}", bot,
+                    [f"{arrow} {sym} {x['volume']} lot @ {x['price']:,.2f}",
+                     f"Floating: <b>{money(x['profit'])}</b> 🟢"] + risk_rows(m, x) + [f"<i>{_E(hint)}</i>"], foot)
     else:
-        pnl, exit_px = close_details(m, t)
-        head = f"🔴 CLOSED · {bot}"
+        ci = close_info(m, t)
+        pnl, exit_px = ci.get("pnl"), ci.get("exit_px")
+        approx = pnl is None
+        v = x["profit"] if approx else pnl
+        verdict = "WIN" if v > 0.005 else "LOSS" if v < -0.005 else "FLAT"
+        head = f"{pnl_icon(v)} CLOSED {verdict} · {bot}"
         ex = f" → {exit_px:,.2f}" if exit_px else ""
-        pl = money(pnl) if pnl is not None else f"~{money(x['profit'])} (last seen)"
+        pl = money(pnl) if not approx else f"~{money(x['profit'])} (last seen)"
         line = f"{side} {x['symbol']} {x['volume']} · {x['price']:,.2f}{ex} · P&L {pl}"
-    return head, f"{line}\n#{t} · {LABEL}"
+        title = {"WIN": "CLOSED IN PROFIT", "LOSS": "CLOSED AT A LOSS", "FLAT": "CLOSED FLAT"}[verdict]
+        b = balance_of(m)
+        rows = [f"{arrow} {sym} {x['volume']} lot",
+                f"Entry {x['price']:,.2f} → Exit <b>{exit_px:,.2f}</b>" if exit_px else f"Entry {x['price']:,.2f}",
+                f"Result: <b>{'~' if approx else ''}{money(v)}</b> {dot(v)}" + (f" ({v / b:+.2%} of balance)" if b > 0 else "")]
+        if ci.get("swap"):
+            rows.append(f"incl. swap {money(ci['swap'])}")
+        rows.append(f"Held: {held(ci.get('secs'))}" + (f" · {REASONS[ci['reason']]}" if ci.get("reason") in REASONS else ""))
+        html = card(pnl_icon(v), f"{title} · {'~' if approx else ''}{money(v)}", bot, rows, foot)
+    return head, f"{line}\n#{t} · {LABEL}", html
 
 
 AB_ARMS = (360608, 360613)          # §3eu live A/B: full size vs the downside-vol size dial
@@ -249,7 +351,7 @@ def ab_started() -> datetime | None:
         return None
 
 
-def weekly(m) -> tuple[str, str]:
+def weekly(m) -> tuple[str, str, str]:
     """Realised P/L per bot over the last 7 days.
 
     *** THE MAGIC-ON-CLOSE TRAP. *** This used to filter deals by `d.magic == magic`, which is
@@ -293,7 +395,13 @@ def weekly(m) -> tuple[str, str]:
         if ramping:
             lines.append(f"   (A/B started {started:%d %b}; earlier arm-B trades are not paired)")
     lines.append(f"TOTAL realised {money(tot)} · equity ${float(acct.equity):,.2f}")
-    return f"📊 WEEKLY P/L · {LABEL}", "\n".join(lines)
+    h = [f"📊 <b>WEEKLY P/L</b> · {_E(LABEL)}", RULE, f"<i>Week to {now:%a %d %b %Y} (last 7 days)</i>", ""]
+    for name, real, n, w, fl in rows:
+        h.append(f"{pnl_icon(real) if n else '▫️'} <b>{_E(name)}</b>\n"
+                 f"      {n} closed ({w} won) · realised <b>{money(real)}</b> · open {money(fl)}")
+    h += [_E(x) for x in lines[1 + len(rows):-1]]
+    h += ["", f"{pnl_icon(tot)} <b>TOTAL realised {money(tot)}</b>", f"💼 Equity <b>${float(acct.equity):,.2f}</b>"]
+    return f"📊 WEEKLY P/L · {LABEL}", "\n".join(lines), "\n".join(h)
 
 
 def initial_balance(m, fallback: float) -> float:
@@ -364,15 +472,16 @@ def main() -> int:
         return 1
     # NO m.shutdown() anywhere: bridge 18815 is shared.
     if a.weekly:
-        subj, body = weekly(m)
+        subj, body, html = weekly(m)
         if not a.no_prop and STATE.exists():
             from src.v5.prop_watch import weekly_line  # noqa: PLC0415
             prop = json.loads(STATE.read_text()).get("prop")
             if prop:
                 body += "\n" + weekly_line(prop, daily=a.daily_dd / 100)
+                html += "\n" + _E(weekly_line(prop, daily=a.daily_dd / 100))
         print(subj + "\n" + body)
         if not a.dry:
-            notify(subj, body, f"{subj}\n{body}")
+            notify(subj, body, f"{subj}\n{body}", html=html)
         return 0
     orders, positions = snapshot(m)
     prev = json.loads(STATE.read_text()) if STATE.exists() else None
@@ -381,10 +490,10 @@ def main() -> int:
         print(f"first run: recording {len(orders)} order(s), {len(positions)} position(s) silently")
     else:
         for kind, t, x in diff(prev, orders, positions) + milestones(prev, positions):
-            head, body = message(m, kind, t, x)
+            head, body, html = message(m, kind, t, x)
             print(head, "|", body.replace("\n", " | "))
             if not a.dry:
-                notify(head, body, f"{head}\n{body}")
+                notify(head, body, f"{head}\n{body}", html=html)
     zz_bar = (prev or {}).get("zz_bar")
     zf = ZZ_STATE_BY_PORT.get(a.port)
     if zf and (ROOT / "data" / "v5_runs" / zf).exists():
@@ -394,7 +503,8 @@ def main() -> int:
             head, body = alert
             print(head, "|", body.replace("\n", " | "))
             if not a.dry:
-                notify(head, f"{body}\n{LABEL}", f"{head}\n{body}\n{LABEL}")
+                notify(head, f"{body}\n{LABEL}", f"{head}\n{body}\n{LABEL}",
+                       html=plain_html(head, f"{body}\n{LABEL}"))
         if zz.get("executed") is not False:          # a dry-run state must not consume the bar
             zz_bar = zz.get("last_bar", zz_bar)
     if not a.dry:

@@ -40,7 +40,7 @@ import matplotlib.ticker  # noqa: E402,F401
 plt.rcParams["text.parse_math"] = False   # "$" in money strings is not mathtext
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
-NAMES = {360629: "Book XAU+BTC", 360632: "NAS100 ORB", 360645: "Gold reversal (removed 12-18)", 0: "Manual"}
+NAMES = {360629: "Book XAU+BTC", 360632: "NAS100 ORB", 360645: "Gold reversal 16:00 NY", 0: "Manual"}
 BG, CARD, EDGE, TXT, MUTED = "#15171c", "#1d2026", "#2c3038", "#e8eaed", "#8a919c"
 GREEN, RED, BLUE, AMBER = "#22c55e", "#ef4444", "#6d7cff", "#f5b041"
 
