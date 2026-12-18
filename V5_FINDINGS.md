@@ -10063,6 +10063,11 @@ Live model frozen (HistGB, 10 features, LONG, p crosses 0.60, TP2A/SL4A/240m), O
   - Switch RAW 40082929, magic 360637, `deploy/scalp-basket-switch4.*`, `v5_scalp_executor.py --tf M5`.
   - Models are trained on data before the holdout only. Risk is 0.5% per trade.
   - Review at 300 trades (`data/v5_runs/scalp_panel/FORWARD.md`).
+- **2026-12-18 forward-audit correction:** the backtest's flat census spread hid the rollover.
+  - 24% of basket trades fall at NY 16:50–18:10 (server 23:50–01:10), the best gross (+5.3bp; BRENT +14bp at the reopen).
+  - Live fills there cost a mean 10.2bp vs 1.1bp elsewhere, so the window is −4.9bp net per trade.
+  - Blocked basket SR 0.71 (holdout 0.19); with BRENT dropped as well, 0.85 (holdout 0.14). **The 1.09 / EARNS A SLOT result above does not hold at real costs.** XAUEUR alone carries the remainder.
+  - Live now: `--block-server 23:50-01:10`, BRENT removed. Details in FORWARD.md.
 
 ## §3fr Near-TP runner (remove TP near the target, lock just below, trail aggressively) — 0/48, closed (2026-12-15)
 Prereg `data/v5_runs/tp_runner/PREREG.md`, `scripts/v5_tp_runner.py`, report `data/v5_runs/tp_runner/report.txt`.

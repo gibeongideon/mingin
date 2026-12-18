@@ -215,6 +215,16 @@ def connect(port: int):
     raise SystemExit(f"bridge {port} init failed: {last}")
 
 
+def _in_block(srv_now, spec) -> bool:
+    """spec 'HH:MM-HH:MM' in SERVER time (may wrap midnight). 2026-12-18 forward audit: basket fills from server
+    23:55 to 01:00 cost a mean 10.2bp vs 1.1bp otherwise; the §3fq backtest charged a flat census spread there."""
+    if not spec:
+        return False
+    a_, b_ = ((int(x[:2]) * 60 + int(x[3:5])) for x in spec.split("-"))
+    m = srv_now.hour * 60 + srv_now.minute
+    return (a_ <= m < b_) if a_ <= b_ else (m >= a_ or m < b_)
+
+
 def run(a) -> int:
     import joblib  # noqa: PLC0415
     files = Files(a.tag)
@@ -344,6 +354,9 @@ def run(a) -> int:
         print(f"  KILL RULE ACTIVE: {halt} -> no new entries"); st["halt"] = halt
     elif fire and pos:
         print("  already in a trade (one at a time) -> skip")
+    elif fire and _in_block(srv_now, getattr(a, "block_server", None)):
+        print(f"  ROLLOVER BLOCK: server {srv_now:%H:%M} inside {a.block_server} -> no new entry")
+        record(event="blocked", note=f"rollover block {a.block_server} p={p_now:.3f}")
     elif fire:
         Aa = float(A[-1])
         contract = float(si.trade_contract_size)
@@ -410,6 +423,8 @@ def main() -> int:
                     help="monitoring account: report a tripped kill rule but do NOT block entries (2026-12-09, 40080430)")
     ap.add_argument("--trail-k", type=float, default=0.0,
                     help="§3fk forward-test arm: no TP, SL trails at peak - K x ATR(entry) (0 = live fixed TP2A/SL4A)")
+    ap.add_argument("--block-server", default=None, metavar="HH:MM-HH:MM",
+                    help="no NEW entries while server time is inside this window (wraps midnight); exits still run")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--train", action="store_true")
     ap.add_argument("--drift", action="store_true", help="read-only PSI drift report: live features vs training set")

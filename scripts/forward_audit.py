@@ -38,6 +38,9 @@ R_ARMS = [
     ("Scalper (Switch4)", RUNS / "scalp_bot" / "scalp_switch4_log.csv", 360631, 0.034, None, "§3fc +2.88bp ~ +0.034R (approx)"),
     ("Scalper (Switch2 40082926)", RUNS / "scalp_bot" / "scalp_switch2_log.csv", 360634, 0.034, None, "§3fc +2.88bp ~ +0.034R (approx)"),
     ("Scalper TRAIL 3A (Switch)", RUNS / "scalp_bot" / "scalp_switch-trail_log.csv", 360635, 0.09, None, "§3fk 2023-26 +7.6bp ~ +0.09R (approx; 2012-22 ~0)"),
+    # added 2026-12-18
+    ("NAS100 ORB (Switch4 2929)", RUNS / "nas_orb_switch4_log.csv", 360646, 0.097, 2.28, "§3fd holdout +0.097R sd 2.28"),
+    ("NAS100 ORB (FundingPips)", RUNS / "nas_orb_fp_log.csv", 360648, 0.097, 2.28, "§3fd holdout +0.097R sd 2.28"),
 ]
 # name, port, magic: ZigZag's own edge is NOT established (RANK: SR [-0.30, +0.70]), so its expectation is 0
 BP_ARMS = [
@@ -45,8 +48,19 @@ BP_ARMS = [
     ("ZigZag B (Switch2)", 18821, 360627), ("ZigZag V (Switch2)", 18821, 360628),
     ("ZigZag B (Switch4)", 18823, 360630),
     ("ZigZag (Darwinex)", 18817, 360606), ("ZigZag C (Darwinex)", 18817, 360610),
+    # added 2026-12-18. ZigZag S = §3fp near-miss stack; still no established edge -> expect 0.
+    ("ZigZag S (Switch2)", 18821, 360636), ("ZigZag S (FundingPips)", 18816, 360647),
+    # arms WITH a backtest edge in net bp: (name, port, magic, mean bp, sd bp, source)
+    ("Rev15 A exit 16:50 (Switch4)", 18823, 360642, 0.15, 11.0, "REVERSAL15 2024+ +0.15bp raw, sd ~11"),
+    ("Rev15 B exit 16:30 (Switch4)", 18823, 360643, 0.85, 11.0, "REVERSAL15 2024+ B = A + 0.7bp, sd ~11"),
+    ("Rev15 B3 book leg (Switch3)", 18822, 360645, 0.70, 11.0, "REVERSAL15 B3 classic: B - 0.15bp, sd ~11"),
+    ("OIL 09:00 fade (Switch4)", 18823, 360644, 2.87, 50.0, "REVERSAL15 5d WTI 2024+ net +2.87bp, sd ~50"),
+    ("Scalp BASKET (Switch4)", 18823, 360637, 1.0, None, "§3fq holdout ~+1bp avg (0.02-6.3 per instrument)"),
+    ("Scalp BASKET (Switch 40080430)", 18815, 360638, 1.0, None, "§3fq holdout ~+1bp avg"),
 ]
-AB = [("ZigZag V vs B (Switch2)", 360628, 360627)]
+ZZ_PRIOR_SD_BP = 120.0
+AB = [("ZigZag V vs B (Switch2)", 360628, 360627), ("ZigZag S vs V (Switch2)", 360636, 360628),
+      ("Rev15 B vs A (Switch4)", 360643, 360642)]
 Z = 1.96 + 0.84
 
 
@@ -115,7 +129,8 @@ def audit() -> list[dict]:
     for name, path, magic, mu, sd, src in R_ARMS:
         rows.append(dict(arm=name, magic=magic, unit="R", src=src, **verdict(r_from_csv(path), mu, sd)))
     cache: dict[int, dict] = {}
-    for name, port, magic in BP_ARMS:
+    for arm in BP_ARMS:
+        name, port, magic = arm[:3]
         if port not in cache:
             try:
                 cache[port] = deals_by_magic(port)
@@ -123,14 +138,19 @@ def audit() -> list[dict]:
                 print(f"  (port {port}: {type(exc).__name__}: {exc})")
                 cache[port] = {}
         x = cache[port].get(magic, [])
-        v = verdict(x, 0.0, None)
+        if len(arm) == 6:                                   # backtest edge known: same rule as the R arms
+            rows.append(dict(arm=name, magic=magic, unit="bp", src=arm[5], **verdict(x, arm[3], arm[4])))
+            continue
+        # Below 10 trades use a prior sd (the live ZigZag arms run ~76-161bp, median ~120) so 2 lucky
+        # trades cannot read KEEP (2026-12-18: ZigZag S showed t +3.04 on n = 2 with live sd 24bp).
+        v = verdict(x, 0.0, ZZ_PRIOR_SD_BP)
         v["need"] = None
         if v["n"]:
             v["verdict"] = ("KEEP (live edge t > 2)" if v["t"] > 2 else
                             "KILL (live t < -2.5)" if v["t"] < -2.5 else "UNDECIDED (no backtest edge to confirm)")
         rows.append(dict(arm=name, magic=magic, unit="bp", src="edge not established (expect 0)", **v))
     for name, a, b in AB:
-        port = next(p for n, p, mg in BP_ARMS if mg == a)
+        port = next(arm[1] for arm in BP_ARMS if arm[2] == a)
         xa, xb = cache.get(port, {}).get(a, []), cache.get(port, {}).get(b, [])
         if len(xa) > 1 and len(xb) > 1:
             d = np.mean(xa) - np.mean(xb)
@@ -138,7 +158,7 @@ def audit() -> list[dict]:
             t = d / se if se > 0 else float("nan")
             rows.append(dict(arm=name, magic=f"{a}-{b}", unit="bp", src="Welch t of mean difference", n=len(xa) + len(xb),
                              mean=float(d), sd=float("nan"), t=float(t), t_bt=float("nan"), need=None,
-                             verdict="A/B: " + ("V better" if t > 2 else "B better" if t < -2 else "no difference yet")))
+                             verdict="A/B: " + ("first better" if t > 2 else "second better" if t < -2 else "no difference yet")))
     return rows
 
 
