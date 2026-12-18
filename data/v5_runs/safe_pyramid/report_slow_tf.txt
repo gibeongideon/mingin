@@ -1,0 +1,9 @@
+EXPLORATORY (not pre-registered): same safe engine (r0 1%, guard 2%) on slower bars, OANDA 2015-26
+M60   LONG       pyrs  5132 mean -0.190% hit 12.0% win +2.93% loss -0.62% worst -3.73% payoff 4.75 | CAGR -59.2% | pass5 30.4% pass8 23.8% fail 75.9% days8 6.0
+M60   STRUCT k3  pyrs  5424 mean -0.256% hit 10.2% win +2.97% loss -0.62% worst -4.28% payoff 4.77 | CAGR -71.0% | pass5 26.9% pass8 19.2% fail 80.5% days8 6.0
+M60   STRUCT k6  pyrs  5342 mean -0.227% hit 10.8% win +3.04% loss -0.62% worst -3.11% payoff 4.89 | CAGR -66.4% | pass5 27.8% pass8 21.2% fail 78.3% days8 6.0
+M60   RANDOM x20 mean median -0.248% [-0.278%,-0.227%] CAGR med -69.8% pass8 med 19.5% fail med 80.0%
+M240  LONG       pyrs  1209 mean -0.055% hit 17.1% win +2.94% loss -0.67% worst -1.22% payoff 4.36 | CAGR -7.7% | pass5 36.0% pass8 23.6% fail 34.0% days8 15.5
+M240  STRUCT k3  pyrs  1210 mean -0.088% hit 16.3% win +2.84% loss -0.66% worst -1.25% payoff 4.32 | CAGR -10.3% | pass5 36.9% pass8 23.0% fail 32.0% days8 17.0
+M240  STRUCT k6  pyrs  1249 mean -0.132% hit 14.4% win +3.05% loss -0.67% worst -1.12% payoff 4.57 | CAGR -14.7% | pass5 32.7% pass8 20.9% fail 34.5% days8 16.0
+M240  RANDOM x20 mean median -0.170% [-0.215%,-0.136%] CAGR med -18.0% pass8 med 20.5% fail med 34.7%

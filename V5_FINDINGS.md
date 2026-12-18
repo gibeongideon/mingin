@@ -10320,3 +10320,34 @@ All rules re-implemented from the page text, OANDA M5 mid, server = NY+7.
 - **Switch's own Islamic account is not usable:** eligibility is 48 listed countries, swap-free only for a position's first 10 days, then an unpublished flat fee.
 - The FundingPips server clock is UTC+2 = NY+7, same as Switch, so the NAS ORB timing is unchanged.
 
+
+### §3fz — Safe continuous structure pyramid for FundingPips: the shape works, the money does not (2026-12-18, `scripts/v5_safe_pyramid.py`, reports `data/v5_runs/safe_pyramid/`)
+
+**Ask (user):** a "more safe pyramid with SL" on FundingPips; "lose less when you lose, win much when you win"; continuous (always in a trade); direction from the CURRENT short-timeframe structure, not a history model.
+
+**Engine.** Risk-budget pyramid in both directions. The first leg risks r0 = 1% at a 3-ATR broker SL. Same-lot adds every +1.5 ATR are allowed only if every leg's common stop can be raised so the WHOLE pyramid still risks at most r0. All legs trail 3 ATR. The bot has a 2% daily stop, and a new pyramid opens as soon as the last one is flat.
+
+Direction comes from fractal swing structure (k = 3 or 6, known k bars late): close above the last swing high = up, below the last swing low = down. Costs are 0.8bp per leg plus FundingPips swap.
+
+**Engine validation.** On a path-consistent random walk with no costs, single legs average +0.01% to +0.06% and win 34–38%, as theory says. Adds show a small optimistic bias (+0.05% to +0.18% per pyramid), which the random control shares.
+
+**Pre-registered primary: STRUCT k3 on M15** must beat ALL 20 random-direction seeds on BOTH sources. **FAIL:** it beats 1/20 on OANDA 2015–26 and 8/20 on Switch Apr–Dec 2026.
+
+| cell (M15) | mean / pyramid | hit | avg win | avg loss | payoff | CAGR | pass +8% in 60d |
+|---|---|---|---|---|---|---|---|
+| OANDA LONG | −0.18% | 10.5% | +3.68% | −0.63% | 5.8 | −87% | 22% |
+| OANDA STRUCT k3 | −0.28% | 8.6% | +3.53% | −0.64% | 5.6 | −94% | 17% |
+| OANDA RANDOM x20 (median) | −0.26% | | | | | | 16% |
+| Switch STRUCT k3 | −0.22% | 9.1% | +4.04% | −0.65% | 6.2 | −89% | 21% |
+
+- **M5 is worse** (−98% CAGR); the flip-exit variants and k6 are no better.
+- **Exploratory, slower bars (OANDA):** H1 LONG −59% CAGR; H4 LONG −7.7%, STRUCT k3 −10.3%, random −18%. Nothing is positive.
+
+**Read:**
+- The "lose small, win big" SHAPE is easy: payoff 5–7×, average loss about −0.65%, worst about −1% to −4% including gaps.
+- But the hit rate falls to 7–17% to pay for it, and expectancy stays negative. RR is a dial, not an edge: the same law as the lot-progression and profit-lock studies.
+- Short-timeframe gold mean-reverts at wick scale, so trailing stops pay for it, and continuous re-entry multiplies that cost (3–5 pyramids a day).
+- Structure direction carries nothing beyond a coin flip. This is the 4th confirmation, after the SMC BOS (H4) and ICT/SMC sweeps.
+- The live FundingPips trial reaching +10% (4% same-lot pyramid, 2026-12-16..17) was leverage on a gold up-leg, not evidence for the engine.
+
+**Verdict:** do not deploy a continuous short-timeframe pyramid on any prop account. The FundingPips plan stays the validated book (+NAS) in `FUNDINGPIPS-SWAPFREE.md`.

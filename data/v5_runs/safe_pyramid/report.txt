@@ -1,0 +1,43 @@
+SAFE CONTINUOUS STRUCTURE PYRAMID — r0 1%, SL 3 ATR, same-lot adds every +1.5 ATR within the
+risk budget, 3-ATR trail, bot daily stop 2%. Pre-registration in the script header.
+
+== OANDA M5: 841,371 bars 2015-01-02..2026-11-13
+cell                 pyrs    mean    hit  avgWin  avgLoss   worst    best payoff  yr ret |  pass5  pass8  failD  failM days8
+LONG                14167 -0.282%   9.2%  +3.59%   -0.67% -10.24% +62.54%   5.33  -97.3% |  14.0%  11.8%   8.7%  79.5%     3
+STRUCT k3           13254 -0.361%   7.1%  +3.66%   -0.67%  -7.78% +68.67%   5.46  -98.6% |   9.4%   8.7%   8.2%  83.1%     2
+STRUCT k3 +flip     14691 -0.349%   6.9%  +3.21%   -0.61%  -7.78% +68.67%   5.25  -98.9% |   7.6%   6.4%   8.7%  84.9%     3
+STRUCT k6           13212 -0.330%   7.5%  +3.88%   -0.67%  -7.78% +81.35%   5.80  -98.0% |  10.7%   9.0%   9.7%  81.3%     3
+STRUCT k6 +flip     14291 -0.317%   7.2%  +3.71%   -0.63%  -7.78% +82.27%   5.89  -98.3% |  10.2%   8.9%   8.2%  82.9%     3
+RANDOM x20         mean pyramid P&L median -0.343% [min -0.373% max -0.307%]; pass8 median 7.8%, failD median 8.6%
+beats-random count (of 20): LONG 20, STRUCT k3 2, STRUCT k3 +flip 6, STRUCT k6 15, STRUCT k6 +flip 17
+
+== OANDA M15: 280,592 bars 2015-01-02..2026-11-13
+cell                 pyrs    mean    hit  avgWin  avgLoss   worst    best payoff  yr ret |  pass5  pass8  failD  failM days8
+LONG                11576 -0.182%  10.5%  +3.68%   -0.63%  -4.14% +49.32%   5.80  -86.7% |  26.3%  22.3%   7.7%  70.0%     3
+STRUCT k3           11379 -0.278%   8.6%  +3.53%   -0.64%  -3.03% +47.74%   5.55  -94.2% |  19.0%  16.6%   7.4%  76.0%     3
+STRUCT k3 +flip     12826 -0.249%   8.4%  +3.37%   -0.58%  -3.03% +42.42%   5.80  -94.4% |  20.4%  16.3%   8.2%  75.5%     2
+STRUCT k6           11340 -0.261%   8.6%  +3.70%   -0.63%  -3.77% +47.74%   5.83  -93.2% |  21.7%  16.4%   7.6%  76.0%     3
+STRUCT k6 +flip     12218 -0.246%   8.4%  +3.57%   -0.60%  -3.77% +47.74%   5.99  -93.5% |  21.0%  17.6%   6.7%  75.7%     3
+RANDOM x20         mean pyramid P&L median -0.258% [min -0.294% max -0.229%]; pass8 median 16.3%, failD median 8.9%
+beats-random count (of 20): LONG 20, STRUCT k3 1, STRUCT k3 +flip 15, STRUCT k6 8, STRUCT k6 +flip 16
+
+== SWITCH M5: 50,000 bars 2026-04-06..2026-12-16
+cell                 pyrs    mean    hit  avgWin  avgLoss   worst    best payoff  yr ret |  pass5  pass8  failD  failM days8
+LONG                  809 -0.365%   8.5%  +3.05%   -0.68%  -2.69% +28.67%   4.46  -98.8% |  10.7%  10.7%   0.0%  89.3%     3
+STRUCT k3             744 -0.335%   6.3%  +4.74%   -0.68%  -1.15% +53.67%   6.99  -98.0% |  14.3%  14.3%   3.6%  82.1%     3
+STRUCT k3 +flip       872 -0.308%   8.4%  +3.27%   -0.63%  -1.00% +56.75%   5.15  -98.4% |  10.7%   7.1%   7.1%  85.7%     4
+STRUCT k6             772 -0.278%   8.3%  +4.21%   -0.68%  -1.10% +53.67%   6.17  -96.7% |  14.3%  10.7%   3.6%  85.7%     2
+STRUCT k6 +flip       842 -0.220%  10.1%  +3.68%   -0.66%  -1.10% +53.67%   5.60  -95.2% |  17.9%  10.7%   7.1%  82.1%     2
+RANDOM x20         mean pyramid P&L median -0.236% [min -0.395% max -0.081%]; pass8 median 17.9%, failD median 3.6%
+beats-random count (of 20): LONG 2, STRUCT k3 3, STRUCT k3 +flip 5, STRUCT k6 7, STRUCT k6 +flip 12
+
+== SWITCH M15: 16,682 bars 2026-04-06..2026-12-16
+cell                 pyrs    mean    hit  avgWin  avgLoss   worst    best payoff  yr ret |  pass5  pass8  failD  failM days8
+LONG                  663 -0.251%   9.7%  +3.51%   -0.65%  -3.11% +32.17%   5.38  -92.6% |  25.0%  21.4%   3.6%  75.0%     2
+STRUCT k3             658 -0.223%   9.1%  +4.04%   -0.65%  -1.64% +19.13%   6.21  -88.9% |  28.6%  21.4%   0.0%  78.6%     2
+STRUCT k3 +flip       736 -0.167%   9.5%  +3.94%   -0.60%  -1.05% +22.06%   6.58  -85.0% |  21.4%  21.4%   0.0%  78.6%     2
+STRUCT k6             644 -0.270%   7.5%  +4.29%   -0.64%  -1.64% +16.85%   6.74  -93.0% |  28.6%  21.4%   0.0%  78.6%     2
+STRUCT k6 +flip       683 -0.234%   7.3%  +4.49%   -0.61%  -1.64% +22.06%   7.40  -91.7% |  32.1%  25.0%   0.0%  75.0%     2
+RANDOM x20         mean pyramid P&L median -0.188% [min -0.297% max -0.047%]; pass8 median 25.0%, failD median 0.0%
+beats-random count (of 20): LONG 4, STRUCT k3 8, STRUCT k3 +flip 11, STRUCT k6 4, STRUCT k6 +flip 6
+

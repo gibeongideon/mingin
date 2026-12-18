@@ -52,7 +52,7 @@ NAMES = {
     360605: "Book XAU", 360606: "ZigZag", 360607: "Trail-runner",
     360613: "ZigZag V", 360614: "PDH day-trade", 360626: "Scalp gold",
     360627: "ZigZag B", 360628: "ZigZag V", 360629: "Book XAU+BTC", 360630: "ZigZag B",
-    360631: "Scalp gold", 360632: "NAS100 ORB", 360634: "Scalper", 360636: "ZigZag S",
+    360631: "Scalp gold", 360632: "NAS100 ORB", 360646: "NAS100 ORB (2929)", 360634: "Scalper", 360636: "ZigZag S",
     360637: "Scalp BASKET", 360638: "Scalp BASKET",
     360596: "Swap observe (futures probe)", 360602: "XAU advisor executor", 360610: "ZigZag C",
     360633: "NAS100 ORB", 360635: "Scalp + trail", 360639: "PYRAMID contest (experimental)", 360640: "PYRAMID contest Pepperstone", 360641: "PYRAMID enter-now FP trial", 360642: "NY-15h reversal A (exit 16:50)", 360643: "NY-15h reversal B (exit 16:30)", 360644: "OIL 09:00 open fade (fwd test)", 360645: "NY-15h reversal B on 40082928 (portfolio leg)",
