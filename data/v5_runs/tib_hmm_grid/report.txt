@@ -1,0 +1,17 @@
+TIB + HMM-gated ATR grid on gold — pre-registered (data/v5_runs/tib_hmm_grid/PREREG.md)
+
+5S bars loaded: 28,777,497  2018-07-01 22:00:05 .. 2026-11-13 06:47:35
+TIB a 12.55: 162,029 bars, avg 19.4 trading-min/bar | TIME bars 19 min: 158,011
+TIB duration minutes: median 6.4, p10 0.8, p90 44.7
+TIB gate: long 21.0%, short 26.0%, off 53.0% of bars
+   next-bar return after LONG gate -0.13bp, after SHORT gate +0.30bp, off +0.02bp
+TIME gate: long 14.2%, short 14.3%, off 71.5% of bars
+   next-bar return after LONG gate +0.16bp, after SHORT gate +0.03bp, off +0.04bp
+
+cell          dev SR null med      p  avg expo  mix SR |  hold SR hold mix hold B&H | CAGR dev maxDD dev
+TIB k0.5       -3.43    -2.49  1.000    -0.066   -0.80 |    -2.44    -1.01    +0.70 |   -27.2%    -87.4%
+TIB k1.0       -2.26    -1.45  1.000    -0.018   -0.80 |    -1.37    -1.01    +0.70 |    -4.7%    -27.1%
+TIME k0.5      +0.25    -0.43  0.055    -0.002   -0.78 |    +0.57    +0.66    +0.66 |    +1.6%    -19.1%
+TIME k1.0      -0.35    -0.45  0.388    -0.001   -0.78 |    -0.29    +0.66    +0.66 |    -1.0%     -7.2%
+
+Family max-stat gate p (4 cells, 200 shifted-gate draws): 0.164

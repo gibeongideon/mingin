@@ -10351,3 +10351,27 @@ Direction comes from fractal swing structure (k = 3 or 6, known k bars late): cl
 - The live FundingPips trial reaching +10% (4% same-lot pyramid, 2026-12-16..17) was leverage on a gold up-leg, not evidence for the engine.
 
 **Verdict:** do not deploy a continuous short-timeframe pyramid on any prop account. The FundingPips plan stays the validated book (+NAS) in `FUNDINGPIPS-SWAPFREE.md`.
+
+### §3ga — Friend's bot: Tick Imbalance Bars + HMM regime gate (posterior > 0.8) + ATR grid on gold: FAIL, and TIBs make it worse (2026-12-18, `scripts/v5_tib_hmm_grid.py`, PREREG `data/v5_runs/tib_hmm_grid/PREREG.md`)
+
+**Setup.** OANDA XAUUSD 5-second bars 2018-07..2026-11 (28.8M). TIB proxy: signed tick count per 5S slice. Amendment 1 (written before any grid result) replaced López de Prado's EWMA threshold, which collapsed to 0.6-min bars, with |Σ b·v| ≥ a·σ (a = 12.55). That gives 162k bars, avg 19 min, median 6.4. TIME control: 19-min bars.
+
+The regime model is a walk-forward 3-state Gaussian HMM on (return, log range): monthly refit on 6,000 bars, FILTERED posterior only. Long grid if P(bull) > 0.8, short if P(bear) > 0.8. Grid: 5 levels at k·ATR, TP one spacing, basket stop at 6 spacings, 1% basket risk. Costs: 0.65bp/leg plus swap; pessimistic bar order. Dev 2019-01..2024-06, holdout 2024-07..2026-11.
+
+| cell | dev SR | shifted-gate null median | p | avg exposure | holdout SR | holdout B&H | dev CAGR | dev maxDD |
+|---|---|---|---|---|---|---|---|---|
+| TIB k0.5 | −3.43 | −2.49 | 1.000 | −0.07 | −2.44 | +0.70 | −27.2% | −87.4% |
+| TIB k1.0 | −2.26 | −1.45 | 1.000 | −0.02 | −1.37 | +0.70 | −4.7% | −27.1% |
+| TIME k0.5 | +0.25 | −0.43 | 0.055 | −0.00 | +0.57 | +0.66 | +1.6% | −19.1% |
+| TIME k1.0 | −0.35 | −0.45 | 0.388 | −0.00 | −0.29 | +0.66 | −1.0% | −7.2% |
+
+**Family max-stat p 0.164: FAIL.** TIB is far WORSE than TIME at both spacings, so the TIB claim fails too.
+
+**Why:**
+- On TIBs, the HMM's "bull" state is followed by −0.13bp and its "bear" state by +0.30bp. Bars closed by one-sided flow mean-revert, so a regime read from them points the wrong way, and the grid trades into it.
+- On time bars the gate is a coin flip (+0.16 / +0.03bp).
+- The one near-miss (TIME k0.5, p 0.055) makes +1.6%/yr at a 19% drawdown, and its holdout Sharpe is below holding gold.
+
+The grid's average exposure is ~0, so the §3df exposure law holds: no exposure, no drift, only costs. This is the 3rd HMM-gate failure (after §3dz and §3u) and the 2nd information-bar failure (after §3ag).
+
+**Limits:** true per-tick signs were unavailable (5S proxy). A flat HMM approximates the HHMM. The grid rules are ours, because the friend's exact rules are unknown.
