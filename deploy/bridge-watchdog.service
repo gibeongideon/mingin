@@ -1,0 +1,7 @@
+[Unit]
+Description=MT5 bridge watchdog - restart a dead terminal + bridge, Telegram ActionNeeded (scripts/bridge_watchdog.py)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/trader/MT5
+ExecStart=/bin/bash -c '/home/trader/miniconda3/envs/envmt5/bin/python scripts/bridge_watchdog.py >> data/v5_runs/bridge_watchdog.log 2>&1'

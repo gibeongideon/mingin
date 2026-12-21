@@ -11,5 +11,5 @@ mkdir -p data/v5_runs
 exec 9>/tmp/zigzag-trail-darwinex.lock
 flock -n 9 || { echo "$(date -u +%FT%TZ) previous run still going, skipping" >> "$LOG"; exit 0; }
 echo "===== $(date -u +%FT%TZ) =====" >> "$LOG"
-$PY scripts/v5_zigzag_ftmo.py --config configs/v5_zigzag_trail_darwinex.json --live --execute >> "$LOG" 2>&1
+flock -w 1500 /tmp/zigzag-global.lock timeout 900 $PY scripts/v5_zigzag_ftmo.py --config configs/v5_zigzag_trail_darwinex.json --live --execute >> "$LOG" 2>&1
 echo "exit=$?" >> "$LOG"

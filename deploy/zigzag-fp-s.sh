@@ -11,6 +11,6 @@ mkdir -p data/v5_runs
 exec 9>/tmp/zigzag-fp-s.lock
 flock -n 9 || { echo "$(date -u +%FT%TZ) previous run still going, skipping" >> "$LOG"; exit 0; }
 echo "===== $(date -u +%FT%TZ) =====" >> "$LOG"
-$PY scripts/v5_zigzag_ftmo.py --config configs/v5_zigzag_fp_s.json --live --execute >> "$LOG" 2>&1
+flock -w 1500 /tmp/zigzag-global.lock timeout 900 $PY scripts/v5_zigzag_ftmo.py --config configs/v5_zigzag_fp_s.json --live --execute >> "$LOG" 2>&1
 echo "exit=$?" >> "$LOG"
 if [ "$(wc -l < "$LOG")" -gt 20000 ]; then tail -8000 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"; fi
