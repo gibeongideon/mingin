@@ -8,12 +8,12 @@ partitioned in `RESEARCH-REGIMES.md`).
 
 **Read first:**
 
-- `V5_FINDINGS.md` — the settled ledger (§1 … §3fp). Read its **MANDATORY CONTROLS** before trusting any number.
+- `V5_FINDINGS.md` — the settled ledger (§1 … §3gl). Read its **MANDATORY CONTROLS** before trusting any number.
 - `RESEARCH-REGIMES.md` — which conclusions hold under a drawdown wall (P) vs pure Sharpe (U).
 - `researchpepers/*-FINDINGS.md` — external papers we replicated, one file per paper.
 - `BlogPOST.md` — the plain-English story.
 
-*Last updated 2026-12-13.*
+*Last updated 2026-12-22.*
 
 ---
 
@@ -36,6 +36,9 @@ partitioned in `RESEARCH-REGIMES.md`).
 | 6 | **ZigZag overlay stack** (circuit breaker + downside-vol taper + prob sizing) beats random timing | CME p 0.007, Switch p 0.067 — near miss on the pre-registered bar; forward-testing as arm S | §3dz, §3eu, §3eh, §3fp |
 | 7 | **Financing is the largest live lever.** Swap costs −3.79%/yr; BTC carry −40%/yr | −0.29 Sharpe; swap-free gold lifts the XAU sleeve 0.886 → 1.090 | §3q, §3ag, §3cr |
 | 8 | **`risk_frac` is a pure dial.** Sharpe invariant ≈1.02 from 0.25% to 4% risk; tail risk is not | 1%→2% doubles CAGR, P(−10% DD) ×24 | `xau-riskfrac-sizing-table` |
+| 9 | **Live = backtest.** Trade-by-trade replay on the broker's own bars: NAS ORB 11/11 sessions, REV_B within 1.5bp, book MTM −$827 live vs −$888 replay, ZigZag same exit hour 12/13 | no implementation drift | §3gj |
+| 10 | **The current portfolio** = book + NAS ORB + gold 16:00 reversal (REV_B), equal risk, with Switch carry | Sharpe **2.18** (2016–26), 2024+ ≈1.4; BTC weekend P&L omitted by the backtest, so slightly conservative (2.40 → 2.47 without carry) | §3fx, §3gk, §3gl |
+| 11 | **Accuracy screen: how good must a forecast be?** IC needed for +0.10 portfolio Sharpe | ZigZag trade R 0.05, REV_B 0.058, XAU next day 0.07, BTC 0.20 (dead: spread on every dial change) | §3gk |
 
 **The single-asset ceiling is real:** XAU alone tops out at ~1.05–1.10. Every attempt to push one
 asset further — 40+ overlay configs, regime gates, ML detectors, intraday timing, new data types —
@@ -59,7 +62,7 @@ position = forecast × 10% vol-target / EWM vol (half-life 42 H4 bars), buffer 0
 
 ---
 
-## 3. What is live (all DEMO, VPS `68.183.91.240`, as of 2026-12-13)
+## 3. What is live (all DEMO, VPS `68.183.91.240`, as of 2026-12-22)
 
 Since 2026-12-03 only **Switch Markets** and **Darwinex** demo accounts run; FTMO, FundingPips and
 Goat terminals are stopped. No Switch demo has an account-level drawdown limit (ZigZag keeps its
@@ -67,18 +70,19 @@ validated ATR circuit breaker). Hand trades (magic 0) belong to the user and are
 
 | Account (bridge) | Role | Magic → strategy |
 |---|---|---|
-| Switch **40080430** (18815, `s` symbols) | strategy-monitoring account: all best strategies side by side | 360595 XAU+BTC book · 360614 PDH gold buy stop · 360626 ML scalper · 360635 scalper TRAIL arm · 360601 ZigZag A · 360633 NAS100 ORB60 |
-| Switch **40082926** (18821, raw, no suffix) | ZigZag A/B/S test + scalper | 360627 ZigZag B · 360628 ZigZag V (+ vol taper) · **360636 ZigZag S (V + LIN prob sizing, live 2026-12-13)** · 360634 scalper |
-| Switch **40082928** (18822, `s`) | the production book, no hand trades | 360629 XAU+BTC book · 360632 NAS100 ORB60 |
-| Switch **40082929** (18823, raw) | scalper + ZigZag | 360631 scalper · 360630 ZigZag B |
+| Switch **40080430** (18815, `s` symbols) | strategy-monitoring account: all best strategies side by side | 360595 XAU+BTC book · 360614 PDH gold buy stop · 360626 ML scalper · 360635 scalper TRAIL arm · 360638 scalp basket · 360601 ZigZag A · 360633 NAS100 ORB60 |
+| Switch **40082926** (18821, raw, no suffix) | ZigZag B/V/S test + scalper | 360627 ZigZag B · 360628 ZigZag V (+ vol taper) · 360636 ZigZag S (V + LIN prob sizing) · 360634 scalper |
+| Switch **40082928** (18822, `s`) | the production portfolio, no hand trades | 360629 XAU+BTC book · 360632 NAS100 ORB60 (0.3% risk) · 360645 gold 16:00 reversal B (0.86 lot, exit 16:30) · **360649 ZigZag S at quarter weight (0.30% risk, live 2026-12-22)** |
+| Switch **40082929** (18823, raw) | scalpers, ZigZag, forward tests | 360631 scalper · 360637 scalp basket · 360630 ZigZag B · 360642/360643 NY-15h reversal A/B · 360644 oil 09:00 open fade · 360646 NAS100 ORB |
 | Darwinex 3000112593 (18817) | ZigZag | 360606 ZigZag · 360610 ZigZag C |
 
-**Support jobs:** `zigzag-trail-watch` (every minute), `trade-events-*` Telegram alerts + weekly P/L
+**Support jobs:** `bridge-watchdog` (restarts a wedged terminal), the 2-slot ZigZag queue `deploy/zz_slot.sh` (caps peak RAM on the 4 GB VPS), `zigzag-trail-watch` (every minute), weekly statement PNG for 40082928, `leaderboard` (weekly), `trade-events-*` Telegram alerts + weekly P/L
 per account, `desk-brief` (daily), `scalp-drift-weekly` (PSI feature drift, Saturdays), `xau-advisor`
 and digests (information only), FF-calendar / FRED / futures-roll fetchers.
 
 **Stopped (do not re-enable unasked):** Trail-runner, Advisor executors, FundingPips/FTMO/Goat bots,
-ZigZag C on Switch (360613, killed by the forward audit 2026-12-09).
+Pepperstone, the pyramid contest bots, the trail scalper (stopped 2026-12-21 for RAM), ZigZag C on Switch
+(360613, killed by the forward audit 2026-12-09).
 
 **Judging live arms:** `/forward-audit` turns each arm into KEEP / KILL / UNDECIDED with trades still
 needed. Live record so far is small: the scalpers are −3.7R over 18 trades (backtest expectation is
@@ -134,12 +138,16 @@ failures come down to five recurring reasons:
 | **Meta-labeling, DQN/RL, LLM H4 trader** | ≤ always-long; DQN = random | (a) every learner rediscovers "be long" |
 | **LSTM + MADL loss** (paper) | no loss beats buy & hold | (e) sign() has zero gradient, so it never trains; (a) others collapse to always long |
 | **Regime / direction classifiers** | 79/80 negative as P&L; 5.9σ AUC lift gave −0.70 Sharpe | AUC is payoff-blind: accuracy on small moves, losses on big ones |
+| **ZigZag meta-models**: two-detector P(top)×P(bottom) map, recency-weighted training, TabPFN v2 / HistGB / logistic on the trade list | 0/13, 0/7; trade-list AUC 0.47–0.50 | the trade list carries no win/loss information any model class reaches (§3gf, §3gh, §3gi) |
+| **Vol forecasting for ZigZag** | even PERFECT future-vol foresight: −0.44..+0.15 Sharpe | closed by the oracle before any model (§3gg) |
+| **Pooled crypto sizing dial** (HistGB, 5 coins, weekly) | BTC IC +0.044 (t 0.9); sleeve t −1.17; book 2.29 → 2.24 | needs IC ≈0.20 because the BTC spread is paid on every dial change (§3gl) |
 
 ### Factors, data, sizing and book construction
 
 | Tried | Result | Why it failed |
 |---|---|---|
 | **Factors/data:**<br>• value, BAB, skew, seasonality<br>• COT<br>• IV/VRP<br>• real yields, DXY<br>• volume zones<br>• TV ratings<br>• XS-momentum | 0 keepers in ~1,100 trials | (a) contrarian readings have the wrong sign on a drift asset; the identity excess(L)+excess(S) = −2×drift |
+| **ZigZag variants**: probe-at-0.55 pyramid, 720-cell best search, tops/shorts, random 1:4R on M1 | 0/6; live arm S is #2/720; shorts lose; 1:4R hit 20% at every size | the 0.55 fizzles lose more than the cheaper entry saves; random brackets net −spread (§3gc–§3ge) |
 | **Martingale, lot progressions, grids** (*Dynamic Grid Trading*) | ruin 71–97%; DGT loses to a matched constant-mix | (c) win/loss signs are serially independent (z +0.88), so a progression is leverage |
 | **Shorts / long-short on gold** | lose on every signal tested | (a) shorting a drifting asset pays the drift |
 | **Wider books** (weak sleeves) | 1.67 → 1.04 | weak sleeves dilute more than they diversify |
@@ -153,7 +161,7 @@ failures come down to five recurring reasons:
 |---|---|---|
 | **NAS100 ORB60** (live) | discovery net +0.85, family p 0.005; book 1.47 → 1.89 | holdout year only +0.35; forward test with −60R kill |
 | **ML gold scalper** (live, 4 arms) | +4.50bp 2023–26, +3.30bp in 2026 | edge absent 2012–22; PSI drift watched weekly |
-| **ZigZag S overlay stack** (live) | random-timing p 0.007 CME / 0.067 Switch | the Switch p misses 0.05; live S-vs-V A/B |
+| **ZigZag S overlay stack** (live, also 1/4 weight on the book account) | random-timing p 0.007 CME / 0.067 Switch; adds book Sharpe 2.15 → 2.25 (corr +0.08) | the Switch p misses 0.05; book-lift paired t +0.93, not significant |
 | **PDH gold buy stop** (live) | §3ex net +0.76 at level fill | entry slippage kill rule (> 2bp over 40 fills) |
 | **BTC trend sleeve** | §3fa pooled t +2.74, 5/5 coins beat holding | carry cost at retail venues |
 | **Swap-free gold** | +0.20 Sharpe on the XAU sleeve | availability per venue |
@@ -192,6 +200,10 @@ execution.**
 | 6 | **Prospective intraday data capture** | Switch keeps only 100k M1 bars and ~1 month of ticks; every tight-stop study needs finer bars | A daily M1 + tick archiver on the VPS (like the FF-calendar archiver), feeding tick-imbalance-bar studies later |
 | 7 | **Different venues for proven-but-blocked effects** | ORB "Stocks in Play" replicates in direction but needs per-share commissions; the ETH breakout needs ≤0.05% cost | Price a direct-market-access stock broker and a low-fee crypto venue; only proceed if executable retail |
 | 8 | **Forward-test the best combination** (done as a backtest in §3dm: 1.391, t 2.37, fails 2× cost) | The only mix to clear t ≥ 2; its fate is one unmeasured number, live stop slippage | Read the fill probe 360599's slippage log; build a BTC-ORB demo executor; re-run `v5_combo_survivors.py` with the measured costs |
+
+**Open now:**
+- **GDELT news (§ pending, `data/v5_runs/gdelt_news/PREREG.md`).** Machine-coded world-news tone/conflict + Fed/inflation/war/tariff headline slugs vs gold next day and REV_B; Stage B = LLM tagging of the saved slugs on a cloud model, only if Stage A shows any signal.
+- **Before any new forecasting model, run the accuracy screen** (`scripts/accuracy_screen.py`): if the target needs IC > ~0.05, don't build it.
 
 **Not worth more time** (closed on mechanism):
 - entry-timing detectors;
@@ -276,6 +288,12 @@ Recent research scripts:
 | `validate_book.py`, `validate_book_benchmarks.py`, `skill_vs_beta.py` | §3fg–§3fi |
 | `nonxau_hunt.py`, `calendar_hunt.py`, `crypto_hunt.py` | §3fl–§3fn |
 | `v5_zigzag_m15_cadence.py`, `v5_zigzag_edge_stack.py` | §3fo, §3fp |
+| `orb_own_open.py`, `orb_hk_switch.py`, `fetch_histdata.py`, `spread_sampler.py` | §3gb |
+| `v5_zigzag_probe_pyramid.py`, `random_1to4_m1.py`, `v5_zigzag_best_search.py` | §3gc–§3ge |
+| `v5_zigzag_two_detector.py`, `v5_zigzag_vol_oracle.py`, `v5_zigzag_recency.py`, `v5_zigzag_tabpfn.py` | §3gf–§3gi |
+| live parity replay (`data/v5_runs/live_parity/report.md`) | §3gj |
+| `accuracy_screen.py`, `crypto_dial.py` | §3gk, §3gl |
+| `gdelt_news_pull.py`, `gdelt_news_test.py` | GDELT news test (running) |
 
 **Claude skills** (`.claude/skills/`): `/idea-intake` (first step for any idea), `/quant-validate`,
 `/sleeve-test`, `/skill-vs-beta`, `/prop-sim`, `/intraday-backtest`, `/forward-audit`, `/book-desk`,
@@ -290,6 +308,8 @@ Recent research scripts:
 - **`np.float64` must never cross the rpyc bridge.** Cast to `float` at the boundary.
 
 **Time and history**
+- **HistData timestamps are New York wall clock WITH DST**, not fixed EST (fixed in `fetch_histdata.parse()`; it once voided a source check).
+- **Check the weekday before calling missing bars an outage** (the "12-19 gap" was a Saturday).
 - **Clocks:** the Switch server is New York + 7h all year (16:30 server = 9:30 ET). Three gates once died because host time was used instead of server time.
 - **Switch caps history:** M1 holds only 100,000 bars (~3 months). Plan intraday studies prospectively, since broker tick retention is ~1 month.
 
