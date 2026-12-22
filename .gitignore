@@ -86,3 +86,4 @@ data/v5_runs/tib_hmm_grid/_*.npz
 # 2026-12-21 ORB own-open round: free HistData M1 + per-study caches
 data/histdata/
 data/v5_runs/orb_own_open/cache/
+data/v5_runs/zigzag_recency/*.parquet

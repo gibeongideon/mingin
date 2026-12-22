@@ -10460,3 +10460,37 @@ The grid's average exposure is ~0, so the §3df exposure law holds: no exposure,
 - **Idea 6, bear-regime top shorts** added to the long: CME t +0.37 (disc −0.49), Switch −1.20.
 - **Conclusion:** the top detector carries no usable information for this long book: not as an exit, a size dial, a short entry, or an ML input. The two detectors are two views of the same price path; combining them adds no independent information.
 - **Do not reopen:** P(top)-based exits/tightening, two-detector maps or meta-models, confirmation timing on P_bot/P_top slopes, silver confirmation.
+
+## §3gg Volatility forecasting for the ZigZag: CLOSED by the oracle; even PERFECT foresight of future vol does not lift it (2026-12-22, prereg `data/v5_runs/zigzag_vol_oracle/PREREG.md`, `scripts/v5_zigzag_vol_oracle.py`, report `report.txt`)
+- **Why:** user asked to "try volatility forecasting" after the AI-models discussion. Book side already oracle-closed (§3cg, §3ab); the ZigZag side never was.
+- **Perfect-foresight cells vs live arm S** (CME 2012-26 / Switch 2018-26):
+
+| oracle | CME dSharpe (t) | Switch dSharpe (t) |
+|---|---|---|
+| O1 size ∝ trailing/forward 48h vol | −0.17 (−1.89) | −0.07 (−0.63) |
+| O2 taper reads FORWARD 120h downside vol | +0.15 (+1.56) | +0.08 (+0.64) |
+| O3 stop/trail from FORWARD 24h true range | −0.44 (−2.06) | −0.24 (−0.90) |
+
+- **Gate (dSharpe ≥ +0.20, t ≥ 2.5, both sources): CLOSED.** No forecast model was fitted; a forecast captures only part of an oracle that is already below the bar.
+- **Why it fails:** the ZigZag's money comes from rare big runs that happen in HIGH coming volatility; de-risking into them (O1) or widening stops for them (O3) cuts exactly those. The taper's value is the DOWNSIDE regime, and the live trailing version already captures most of what perfect foresight would (+0.69 → +0.84 is the whole remaining prize).
+- **Do not reopen:** vol forecasting (HAR/GARCH/ML/foundation models) for ZigZag sizing or stops. Together with §3cg (book), volatility forecasting is closed for every live system.
+
+## §3gh Recent-data learning for the ZigZag detector: shorter memory, recency weights, a short+long blend, and short- vs week-horizon inputs all lose to the live 20k window; 0/7 (2026-12-22, prereg `data/v5_runs/zigzag_recency/PREREG.md` + Amendment 1, `scripts/v5_zigzag_recency.py`, reports `report_{cme,switch}.txt`)
+- **Why:** user asked whether models should learn from recent data ("the last few days or hours has a stronger effect than last week, or combinations").
+- **Harness:** gold-only walk-forward HistGB, purge TOL+1, the same scored bars for every arm (CME 2013-09 → 2026-11, 77,956 bars; Switch 2020-02 → 2026-12, 40,542 bars). Short windows refit every 100 bars (favouring them); the others every 500. Each arm's probabilities then drive the live trading rule.
+
+| arm | AUC CME / Switch | halves both > W20K? | prec@0.60 | trading t vs W20K CME / Switch |
+|---|---|---|---|---|
+| W20K (live window) | 0.726 / 0.734 | — | 0.628 / 0.637 | — |
+| EXPAND | **0.734 / 0.740** | yes | 0.637 / 0.661 | −0.26 / +0.23 |
+| W1000 (~6 wk) | 0.652 / 0.664 | no | 0.483 / 0.504 | −1.40 / −0.12 |
+| W500 (~3 wk) | 0.635 / 0.648 | no | 0.470 / 0.488 | −1.49 / +0.25 |
+| RW2000 (recency weights) | 0.712 / 0.720 | no | 0.594 / 0.606 | −0.40 / +0.11 |
+| BLEND (W20K + W1000) | 0.698 / 0.709 | no | 0.537 / 0.559 | −0.81 / +0.40 |
+| F_SHORT (≤10-bar inputs) | 0.721 / 0.730 | no | 0.632 / 0.641 | −1.67 / −1.05 |
+| F_WEEK (+ 1-2 week inputs) | 0.719 / 0.729 | no | 0.594 / 0.616 | −0.27 / +0.53 |
+
+- **The window law holds a third time, now down to 3 weeks:** less memory = monotonically worse detection (AUC −0.09, precision −16pp at 500 bars). Short-memory models fire 3× as often at coin-flip precision. Recency weighting and blending in a short model only dilute the long model.
+- **Inputs:** the 20-50 bar features matter (F_SHORT loses 0.005 AUC and most of the money); week-horizon inputs add nothing (AUC −0.005).
+- **Expanding window** is again the best detector (+0.008 AUC, both halves, both sources, as §3cu) but does not trade better (t −0.26 / +0.23). It stays the "honest classifier upgrade with no P&L expectation".
+- **Do not reopen:** short/rolling-recent training windows, recency weights, short+long blends, horizon-of-input sweeps on this detector. Same law as [[recency-weighting-destroys-predictive-power]] and §3cu.

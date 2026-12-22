@@ -1,0 +1,11 @@
+ZIGZAG RECENT-DATA LEARNING, SWITCH gold-only H1, scored 2020-02-03 -> 2026-12-11 (40,542 bars); base rate 0.3372, base 48h fwd +11.70bp
+    arm    auc  auc_h1  auc_h2  fires_pct  prec60  fwd48_vs_base  trades  sharpe  t_vs_W20K  pass
+   W20K 0.7342  0.7296  0.7391     8.3543  0.6366        -3.2950    1280  0.5500     0.0000 False
+ EXPAND 0.7397  0.7336  0.7458     7.4491  0.6613         1.2475    1225  0.5987     0.2256 False
+  W1000 0.6643  0.6549  0.6733    23.5978  0.5039        -3.2907    1726  0.5153    -0.1155 False
+   W500 0.6478  0.6392  0.6563    25.3441  0.4883        -0.4389    1718  0.6293     0.2485 False
+ RW2000 0.7203  0.7156  0.7249    10.4780  0.6057        -7.1270    1373  0.5790     0.1135 False
+  BLEND 0.7094  0.7020  0.7167    17.8112  0.5585        -4.1683    1608  0.6581     0.4006 False
+F_SHORT 0.7299  0.7266  0.7333     6.1738  0.6412         0.4058    1112  0.2274    -1.0475 False
+ F_WEEK 0.7290  0.7245  0.7340    10.9738  0.6161        -3.7140    1391  0.6733     0.5265 False
+(prec60 = precision when P >= 0.60; fwd48_vs_base = 48h return of fired bars minus all bars, bp; sharpe = the live trading rule driven by that arm's probabilities over the scored span)

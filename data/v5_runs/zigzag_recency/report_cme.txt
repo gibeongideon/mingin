@@ -1,0 +1,11 @@
+ZIGZAG RECENT-DATA LEARNING, CME gold-only H1, scored 2013-09-10 -> 2026-11-06 (77,956 bars); base rate 0.3357, base 48h fwd +5.90bp
+    arm    auc  auc_h1  auc_h2  fires_pct  prec60  fwd48_vs_base  trades  sharpe  t_vs_W20K  pass
+   W20K 0.7259  0.7224  0.7294     7.2862  0.6276        -2.0659    2229  0.5199     0.0000 False
+ EXPAND 0.7340  0.7277  0.7402     7.5927  0.6366        -1.1956    2223  0.4694    -0.2592 False
+  W1000 0.6518  0.6436  0.6597    23.2349  0.4831        -1.7879    3379  0.1934    -1.3988 False
+   W500 0.6354  0.6278  0.6429    25.0706  0.4698         0.3647    3348  0.1592    -1.4867 False
+ RW2000 0.7115  0.7086  0.7144     8.8473  0.5940        -5.3322    2384  0.4345    -0.4046 False
+  BLEND 0.6980  0.6915  0.7044    16.8287  0.5371        -2.7811    3080  0.3446    -0.8098 False
+F_SHORT 0.7209  0.7163  0.7254     4.5834  0.6322        -1.0511    1728  0.1354    -1.6671 False
+ F_WEEK 0.7187  0.7142  0.7232    10.0210  0.5936        -1.1938    2507  0.4712    -0.2728 False
+(prec60 = precision when P >= 0.60; fwd48_vs_base = 48h return of fired bars minus all bars, bp; sharpe = the live trading rule driven by that arm's probabilities over the scored span)

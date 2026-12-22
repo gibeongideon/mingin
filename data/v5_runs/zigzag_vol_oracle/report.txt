@@ -1,0 +1,13 @@
+ZIGZAG VOLATILITY ORACLE (perfect foresight; control #5 gate dSharpe >= +0.20 and t >= 2.5 in both sources)
+
+CME: incumbent Sharpe +0.69 (2185 trades)
+  O1 size 1/fwd vol        Sharpe +0.52  dSharpe -0.17  matched-vol t -1.89
+  O2 taper fwd downside    Sharpe +0.84  dSharpe +0.15  matched-vol t +1.56
+  O3 stop fwd range        Sharpe +0.25  dSharpe -0.44  matched-vol t -2.06  (2182 trades)
+
+SWITCH: incumbent Sharpe +0.78 (1396 trades)
+  O1 size 1/fwd vol        Sharpe +0.72  dSharpe -0.07  matched-vol t -0.63
+  O2 taper fwd downside    Sharpe +0.86  dSharpe +0.08  matched-vol t +0.64
+  O3 stop fwd range        Sharpe +0.54  dSharpe -0.24  matched-vol t -0.90  (1426 trades)
+
+ORACLE GATE: CLOSED - even perfect vol foresight does not lift the ZigZag enough; no forecast model is built
