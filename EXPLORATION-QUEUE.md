@@ -157,3 +157,33 @@ including the boring ones, so a future session does not re-run them.
 
 | **28** | structural exit | **CLOSED §3bn** | a wide trail recovers most of the bracket's -1.43bp drag (to -0.31bp) but never beats holding; the limit of an infinite trail IS holding |
 | **33** | trailing stop after +0.3% | **CLOSED §3bn** | detector+trail EV-hold +0.57bp, inside the pre-registered 4.3% exit ceiling, on a family whose gross excess is already negative |
+
+---
+
+## External-repo sweep, 2026-12-22 (user: "look for repos we have not checked, check their ideas, create a to-do list")
+
+Sources read: nautechsystems/nautilus_trader (README), plus curated lists (awesome-systematic-trading, awesome-quant,
+awesome-quant-ai, awesome-trading-agents, Awesome LLM Quantitative Trading Papers) for Qlib/RD-Agent, pysystemtrade,
+hftbacktest, FinRL, freqtrade/FreqAI, QuantaAlpha-style LLM factor mining. Each idea checked against V5_FINDINGS,
+memory and this queue before listing. **Most of what these repos offer is tooling, not edge.** The honest value is in
+execution realism and validation, which is where this repo's binding constraints are.
+
+### TO DO (ordered by expected value; each gets a PREREG before any result)
+
+| # | idea (source) | why it is new here | test / kill criterion |
+|---|---|---|---|
+| E1 | **DONE 2026-12-22 §3gj: all 4 sleeves match, no bias** — **Backtest↔live parity replay** (Nautilus: one codebase for backtest and live) | Forward audits compare R distributions; no one has replayed the backtest on the SAME broker bars for the SAME dates and matched trade-by-trade | For 360629 book, 360632 NAS ORB, 360645 REV_B, ZigZag S/V: replay on the live account's own bars, match each live trade (entry/exit time, price), report implementation shortfall in R and any missed/extra trades. Kill: none (it is an audit). Flag if shortfall > 10% of backtest EV |
+| E2 | **Tick/5-second re-verification of bar fills** (Nautilus/hftbacktest: event-driven fills) | Live strategies are backtested on M5/H1 bars with a fixed spread; OANDA 5S gold and now-fixed HistData M1 NAS allow an intrabar re-run | Re-run PDH stop, scalper and NAS ORB at 5S/M1 with per-tick spread; pass if net EV within the bar-backtest's CI; otherwise the bar backtest is overstated |
+| E3 | **CPCV + PBO on the live strategies** (mlfinlab / AFML ch.12) | Live strategies are judged on single walk-forwards; DSR is "vacuous" here (memory). CPCV gives a distribution of OOS Sharpe across many purged train/test paths | Book, NAS ORB, ZigZag S: report CPCV Sharpe distribution and PBO. Informational; a PBO > 0.5 on a live arm → re-examine it |
+| E4 | **Novelty / abstention gate** (FreqAI "dissimilarity index", conformal = queue #26, #27) | §3r gated on the raw probability; never on how UNUSUAL today's features are vs the training window | ZigZag S: half size when the kNN/Mahalanobis distance of the signal bar's features to the training window is in its top 20%. Same-count random-halving control, both sources, ≥95th pct + matched-vol t ≥ 1.65 |
+| E5 | **Integer-lot dynamic optimisation** (pysystemtrade, Carver's "dynamic optimisation") | Small/prop accounts round the ideal book to min lots (cent acct vmin 1.0; Goat/FP sizes); rounding error has been noted but never optimised | Simulate the ideal book vs naive rounding vs Carver's greedy integer optimisation at 10K/25K/100K account sizes; report tracking error and Sharpe gap. Useful before the FundingPips deployment |
+| E6 | **Sample-uniqueness weights for overlapping ZigZag labels** (AFML ch.4 = queue #3) | Labels at ±3 bars overlap; training treats them as independent | Detector AUC/precision only (control #8 caveat: AUC is not P&L). Low priority |
+
+### NO-GO (already closed here, with the citation)
+- **TradingAgents, ai-hedge-fund, LLM-agent traders** — §3ff (Sharpe 8 = 3 months, no costs), Claude H4 trader (memory).
+- **RD-Agent / QuantaAlpha / LLM factor mining** — the null kills mined formulas: trial lab 675 trials 0 survive (§3dd), 21,300-trigger max-stat null; Alpha101 stopped at intake (§3ff). Reopen only with a NEW DATA type, not new formulas.
+- **Qlib Alpha158/360 cross-sectional equity models** — XS momentum did not replicate; stock CFD spread kills intraday (§3dh); not our universe.
+- **FinRL / RL agents** — DQN = random (memory rl-dqn-trader-disproven).
+- **freqtrade / FreqAI adaptive retraining on recent data** — §3gh (shorter memory monotonically worse); hyperopt = the overfitting the controls exist to stop.
+- **hftbacktest market making / queue position** — not retail-accessible on CFDs (no order book, no rebates).
+- **Kronos/TimesFM-style foundation models for direction** — §3ew; for volatility — oracle closed §3gg.

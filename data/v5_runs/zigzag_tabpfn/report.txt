@@ -1,0 +1,15 @@
+ZIGZAG TRADE-LIST META-MODEL: TabPFN vs HistGB vs logistic (walk-forward by year, target = trade wins)
+
+CME: 2185 trades, test 1658 trades from 2015, win rate 38.9%
+  tabpfn  OOS AUC 0.4924 (z -0.53)  Spearman(pred, R) -0.001
+  hgb     OOS AUC 0.5046 (z +0.31)  Spearman(pred, R) +0.018
+  logreg  OOS AUC 0.4910 (z -0.62)  Spearman(pred, R) -0.015
+  sizing (half when TabPFN low, 28% halved): Sharpe +0.67 vs incumbent +0.71, matched-vol t -0.58, random-halving control pct 40  (R of halved trades +0.048 vs kept +0.042)
+
+SWITCH: 1396 trades, test 1127 trades from 2020, win rate 38.2%
+  tabpfn  OOS AUC 0.4728 (z -1.55)  Spearman(pred, R) -0.053
+  hgb     OOS AUC 0.4951 (z -0.28)  Spearman(pred, R) -0.022
+  logreg  OOS AUC 0.4980 (z -0.12)  Spearman(pred, R) +0.004
+  sizing (half when TabPFN low, 33% halved): Sharpe +0.82 vs incumbent +0.87, matched-vol t -0.60, random-halving control pct 47  (R of halved trades +0.058 vs kept +0.044)
+
+VERDICT: FAIL (TabPFN must pass AUC z>=2, control >=95th, t>=1.65 in both sources)

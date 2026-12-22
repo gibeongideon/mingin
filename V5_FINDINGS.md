@@ -10494,3 +10494,110 @@ The grid's average exposure is ~0, so the §3df exposure law holds: no exposure,
 - **Inputs:** the 20-50 bar features matter (F_SHORT loses 0.005 AUC and most of the money); week-horizon inputs add nothing (AUC −0.005).
 - **Expanding window** is again the best detector (+0.008 AUC, both halves, both sources, as §3cu) but does not trade better (t −0.26 / +0.23). It stays the "honest classifier upgrade with no P&L expectation".
 - **Do not reopen:** short/rolling-recent training windows, recency weights, short+long blends, horizon-of-input sweeps on this detector. Same law as [[recency-weighting-destroys-predictive-power]] and §3cu.
+
+## §3gi TabPFN (and HistGB, logistic) as a meta-model on the ZigZag trade list: no information, AUC ≤ 0.50 in both sources. FAIL (2026-12-22, prereg `data/v5_runs/zigzag_tabpfn/PREREG.md`, `scripts/v5_zigzag_tabpfn.py`, report `report.txt`)
+
+**Setup**
+- Target: does the incumbent trade win. Walk-forward by year.
+- Features: the live detector's features + week features + P(bottom), P(top), taper, day move in ATR, NY hour, weekday.
+- TabPFN is the ungated **v2** weights, CPU. v2.5+ need a licence account, which we did not register.
+
+**Results (out-of-sample)**
+
+| Source | Trades (test) | TabPFN AUC | HistGB AUC | Logistic AUC |
+|---|---|---|---|---|
+| CME | 1,658 | 0.492 (z −0.53) | 0.505 | 0.491 |
+| Switch | 1,127 | 0.473 (z −1.55) | 0.495 | 0.498 |
+
+**Sizing rule: half size when TabPFN is below its training 33rd percentile**
+- Sharpe falls: CME +0.71 → +0.67 (t −0.58), Switch +0.87 → +0.82 (t −0.60).
+- Random-halving control percentile: 40 and 47.
+- The halved trades earn MORE than the kept ones (+0.048 vs +0.042R, and +0.058 vs +0.044R).
+
+**Verdict:** the trade list carries no win/loss information that any model class can reach. This agrees with §3ge, §3gf and §3gh, and with "model class isn't the lever". Closed.
+
+## §3gj E1 live-vs-backtest parity, trade by trade, for every live sleeve: all four match within entry-timing noise; no bias (2026-12-22, `data/v5_runs/live_parity/report.md`, `nas_orb_match.csv`, `book_lev_match.csv`, `zigzag_match.csv`)
+
+**NAS ORB 360632**
+- 11/11 sessions agree on trade/no-trade, slot and OR high.
+- 4 trades: backtest 9.71R vs live 11.06R. The gap comes from the live exit at 15:55:21 vs the slot-76 close, plus one 5-minute-late entry.
+
+**REV_B 360645**
+- 2/2 match within ~1.5bp.
+
+**Book 360629**
+- Target leverage replayed as of each of the 115 runs: gold corr 0.951 (max diff 0.004); BTC corr 0.70 (Yahoo part-day bar).
+- Marked to market 12-03 → 12-22: live −$827 vs replayed lots −$888.
+- The book reads the fresh Switch H4 file via `XAU_H4_CSV`, not the stale `XAUUSD_H4_long.csv` (last bar 2026-10-28).
+- Its ~6% gold / 3.5% BTC exposure is the weak-trend signal plus a 9% drawdown, not a sizing bug.
+
+**ZigZag S/V**
+- 13 closed trades: same exit hour 12/13; R +0.646 live vs +0.671 backtest.
+- Hourly-run fills sit ±$15 from the bar open, mean +$0.34 (= modelled spread).
+
+**The missing 12-19 gold bars:** 12-19 was a Saturday.
+
+**Lesson:** check the weekday before calling a gap an outage. `date -d` takes one second.
+
+## §3gk Accuracy screen (degraded oracle): what information coefficient must a forecast reach before it lifts the book +0.10 Sharpe? Only per-trade targets come close; BTC sizing is the worst (2026-12-22, prereg `data/v5_runs/accuracy_screen/PREREG.md`, `scripts/accuracy_screen.py`, `report.txt`, `screen.csv`)
+
+**Method**
+- The noisy oracle = rank-normal true outcome + Gaussian noise at a set IC. It drives a sizing dial (1 ± 0.5·clip(z)).
+- 200 draws per IC; dial turnover costs charged.
+- Baseline A+NAS+REV_B with carry: Sharpe 2.18 (2016-01 .. 2026-10). My A vs `NB.book` corr 1.0000.
+
+**IC\* = the IC needed for +0.10 Sharpe**
+- Portfolio Sharpe for T1–T7; standalone Sharpe for ZigZag.
+- A 0.05 IC ≈ 51.7% sign hit rate.
+
+| Target | IC* | Class |
+|---|---|---|
+| ZigZag trade R (CME) | 0.047 | PROMISING |
+| ZigZag trade R (Switch) | 0.053 | MARGINAL |
+| REV_B next trade | 0.058 | MARGINAL |
+| XAU next day | 0.070 | MARGINAL |
+| NAS next trade | 0.109 | DEAD |
+| XAU next week | 0.134 | DEAD |
+| All-4 next month (allocation) | 0.142 | DEAD |
+| BTC next week | 0.205 | DEAD |
+| BTC next day | 0.209 | DEAD |
+
+**What the screen says**
+- **A zero-skill dial is not free.** It costs −0.02..−0.13 portfolio Sharpe from added variance alone. On BTC it costs −0.06 (weekly) and −0.27 (daily), because Switch's ~$36 spread is paid on every dial change.
+- **The only targets worth modelling are per-trade ones** (ZigZag, REV_B) and XAU next-day. On those, the ZigZag meta-label has already been tried with 4 model classes and got IC ≈ 0 (§3gf, §3gi).
+- **Rule:** run this screen before any new forecasting model. If a target's IC\* is above ~0.05, don't build it.
+
+## §3gl Crypto sizing dial (pooled HistGB on BTC/ETH/LTC/SOL/AVAX, weekly dial on the BTC sleeve): FAIL on every bar. Side finding: the book backtest omits BTC weekend P&L and so UNDERSTATES the book (2026-12-22, prereg `data/v5_runs/crypto_dial/PREREG.md`, `scripts/crypto_dial.py`, `report.txt`)
+
+**Out-of-sample BTC IC (Sunday decisions, n 415)**
+
+| Model | IC | t | Note |
+|---|---|---|---|
+| HistGB pooled | +0.044 | +0.90 | per-year −0.18..+0.21 |
+| Ridge | −0.008 | | |
+| HistGB, BTC-only | −0.022 | | |
+
+- Pooled training beats BTC-only (as before), but the IC is far below the 0.205 that §3gk says this target needs.
+
+**Dialled BTC sleeve vs undialled (Sharpe 1.004)**
+
+| Model | Dialled Sharpe | Matched-vol t | Shuffle percentile |
+|---|---|---|---|
+| HistGB | +0.923 | −1.17 | 36 |
+| Ridge | +0.976 | −0.43 | 58 |
+| HistGB, BTC-only | +0.881 | −1.44 | 22 |
+
+- Book (2019-01 .. 2026-11): 2.290 → 2.238 / 2.255 / 2.225.
+- 0/4 pass bars. Closed.
+
+**Integrity finding: the book backtest drops BTC weekend P&L**
+- `v5_basket_challenge._load_asset` drops Sat/Sun from every D1 net stream (`net[net.index.dayofweek < 5]`). For BTC that throws away real P&L the live book carries: weekends earned +21.3% vs +85.0% on weekdays (2019+).
+- Folding weekends into Monday, no carry:
+
+| Window | BTC sleeve | A+NAS+REV_B | 2024+ |
+|---|---|---|---|
+| 2016+ | 1.13 → 1.30 | 2.40 → 2.47 | 1.61 → 1.67 |
+| 2019+ | 1.06 → 1.20 | 2.31 → 2.37 | 1.56 → 1.63 |
+
+- So the published book numbers are slightly CONSERVATIVE. The live book trades weekends, as it should.
+- Accounting only: no live change, and nothing in the sizing changes (the vol estimate already uses all days).

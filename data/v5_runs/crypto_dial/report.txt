@@ -1,0 +1,30 @@
+====================================================================================================
+CRYPTO SIZING DIAL (pooled HistGB, 5 coins), walk-forward 2019..2026; features 19
+  panel: BTC 2015-01..2026-12, ETH 2018-03..2026-06, LTC 2015-01..2026-07, SOL 2020-08..2026-07, AVA 2021-01..2026-07
+  2019: train 3,171 rows (BTC 1,440), test BTC 365
+  2020: train 4,266 rows (BTC 1,805), test BTC 366
+  2021: train 5,503 rows (BTC 2,171), test BTC 365
+  2022: train 7,304 rows (BTC 2,536), test BTC 365
+  2023: train 9,129 rows (BTC 2,901), test BTC 365
+  2024: train 10,954 rows (BTC 3,266), test BTC 366
+  2025: train 12,784 rows (BTC 3,632), test BTC 365
+  2026: train 14,609 rows (BTC 3,997), test BTC 356
+
+  1. OOS IC on BTC (Spearman, Sunday decisions = non-overlapping 7-day targets)
+     hgb          IC +0.0440  t +0.90  n 415   by year 2019:-0.00 2020:-0.11 2021:-0.18 2022:+0.05 2023:+0.10 2024:+0.01 2025:+0.11 2026:+0.21
+     ridge        IC -0.0079  t -0.16  n 415   by year 2019:-0.33 2020:+0.04 2021:-0.05 2022:-0.25 2023:+0.06 2024:-0.07 2025:-0.04 2026:+0.04
+     hgb_btconly  IC -0.0223  t -0.45  n 415   by year 2019:-0.19 2020:+0.07 2021:-0.13 2022:-0.09 2023:+0.12 2024:-0.15 2025:+0.01 2026:-0.12
+     pooled all-coin IC (hgb): AVA -0.045 BTC +0.044 ETH +0.029 LTC +0.051 SOL +0.105
+
+  2. BTC sleeve 2019-01-01..2026-12-22, calendar days incl. weekends (Sharpe x sqrt365)
+     undialled: Sharpe +1.004  | weekday-only P&L Sharpe +1.028  | weekend P&L total +21.26% vs weekday +84.96%  (book backtest DROPS the weekend part)
+     hgb          dialled Sharpe +0.923 (d -0.081)  matched-vol t -1.17  random-shuffle pct 36  mean dial 1.180  2024+ +0.32 vs +0.26
+     ridge        dialled Sharpe +0.976 (d -0.028)  matched-vol t -0.43  random-shuffle pct 58  mean dial 1.226  2024+ +0.28 vs +0.26
+     hgb_btconly  dialled Sharpe +0.881 (d -0.123)  matched-vol t -1.44  random-shuffle pct 22  mean dial 1.141  2024+ +0.23 vs +0.26
+
+  4. Book A+NAS+REV_B 2019-01..2026-11-12 (BTC weekends folded into Monday): base Sharpe +2.290, 2024+ +1.545
+     hgb          Sharpe +2.238 (d -0.052)  2024+ +1.535  paired mv t -1.16
+     ridge        Sharpe +2.255 (d -0.036)  2024+ +1.503  paired mv t -0.72
+     hgb_btconly  Sharpe +2.225 (d -0.065)  2024+ +1.504  paired mv t -1.37
+
+  PASS needs: hgb IC>0 t>=2.0, sleeve mv t>=+1.65, shuffle pct>=95, book lift>0 and 2024+ not lower.
