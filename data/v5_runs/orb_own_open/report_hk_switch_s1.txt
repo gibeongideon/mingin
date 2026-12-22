@@ -1,0 +1,9 @@
+HANG SENG RE-TEST, step S1: source check Switch raw HKG33 vs HistData HKXHKD (discovery span only)
+  HistData : full sessions 4/3942 (0%) -> FILLED: 3714 sessions with >=60/78 bars
+  Switch   : full sessions 364/370 (98%)
+  span 2025-06-24 -> 2025-11-14: 97 common sessions
+  traded on HistData 44, on Switch 44, on both 39
+  trigger agreement (traded / not traded same day): 90%   (bar >= 80%)
+  per-session R correlation on shared trades: 1.00   (bar >= 0.70)
+  5-min in-session return correlation (non-zero bars, n=6150): 0.94   (diagnostic)
+S1 VERDICT: PASS - HistData HK33_HK discovery result reinstated

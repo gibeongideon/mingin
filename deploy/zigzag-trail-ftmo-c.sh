@@ -22,5 +22,5 @@ mkdir -p data/v5_runs
 exec 9>/tmp/zigzag-trail-ftmo-c.lock
 flock -n 9 || { echo "$(date -u +%FT%TZ) previous run still going, skipping" >> "$LOG"; exit 0; }
 echo "===== $(date -u +%FT%TZ) =====" >> "$LOG"
-flock -w 1500 /tmp/zigzag-global.lock timeout 900 $PY scripts/v5_zigzag_ftmo.py --config configs/v5_zigzag_trail_ftmo_c.json --live --execute >> "$LOG" 2>&1
+/home/trader/MT5/deploy/zz_slot.sh timeout 900 $PY scripts/v5_zigzag_ftmo.py --config configs/v5_zigzag_trail_ftmo_c.json --live --execute >> "$LOG" 2>&1
 echo "exit=$?" >> "$LOG"

@@ -1,0 +1,28 @@
+ORB OWN-OPEN ROUND (DISCOVERY < 2025-11-14), frozen cell OR60_atr1_EOD_v0, Switch classic spread, run 2026-12-22 04:18 UTC
+
+C1 source check (HistData NSXUSD vs OANDA NAS100 @NY, 3459 common sessions, full sessions 3705/4118 (90%)):
+   net SR OANDA +1.19 vs HistData +1.13; per-session R corr 0.96 on 1902 shared trades -> PASS
+  HK33_NY: only 1 sessions
+
+Session construction:
+  JP225_TOKYO: full sessions 2925/4284 (68%)
+  AU200_SYDNEY: full sessions 3746/5652 (66%)
+  HK33_HK: full sessions 4/3942 (0%) -> FILLED: 3714 sessions with >=60/78 bars
+  FR40_PARIS: full sessions 3912/4092 (96%)
+  EU50_PARIS: full sessions 1245/2091 (60%) -> FILLED: 2071 sessions with >=60/78 bars
+  FR40_NY: full sessions 3688/4073 (91%)
+  EU50_NY: full sessions 794/2091 (38%) -> FILLED: 1956 sessions with >=60/78 bars
+
+  [own-open family K=7] family max-stat: best NET cell JP225_TOKYO t -0.57 -> p 0.999; best GROSS t +3.83 (HK33_HK) -> p 0.002  (null 95% 2.48)
+
+cell           start          n   hit    EV R   drift  cost R  SRgross  SRnet   SR2x     H1     H2 corrNAS  verdict
+JP225_TOKYO    2012-03-01  1353   23%  +0.172  -0.040   0.212    +0.75  -0.18  -1.10  -0.07  -0.31   -0.02  
+FR40_PARIS     2010-11-15  1911   24%  +0.109  +0.057   0.280    +0.53  -0.83  -2.17  -0.78  -0.88   +0.01  
+HK33_HK        2011-03-07  1370   28%  +0.264  -0.051   0.477    +1.03  -0.84  -2.64  -1.03  -0.62   -0.02  
+AU200_SYDNEY   2004-05-07  1734   23%  +0.158  +0.009   0.352    +0.71  -0.87  -2.41  -0.44  -1.30   -0.01  
+FR40_NY        2010-11-15  1790   27%  +0.079  +0.170   0.289    +0.43  -1.13  -2.64  -1.30  -0.98   +0.21  
+EU50_PARIS     2010-11-15  1052   20%  -0.003  -0.060   0.389    -0.01  -1.82  -3.54  -1.08  -2.87   -0.00  
+EU50_NY        2010-11-15   988   26%  +0.049  +0.186   0.397    +0.27  -1.89  -3.90  -1.26  -2.55   +0.27  
+NAS100 ref     2003-03-21  3083   27%  +0.211  +0.087   0.046    +1.08  +0.85  +0.61  +0.32  +1.36
+
+FAMILY VERDICT: p 0.999 -> FAIL: no cell beats the 8-way null

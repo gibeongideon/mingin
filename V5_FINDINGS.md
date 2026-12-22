@@ -10380,3 +10380,28 @@ The regime model is a walk-forward 3-state Gaussian HMM on (return, log range): 
 The grid's average exposure is ~0, so the §3df exposure law holds: no exposure, no drift, only costs. This is the 3rd HMM-gate failure (after §3dz and §3u) and the 2nd information-bar failure (after §3ag).
 
 **Limits:** true per-tick signs were unavailable (5S proxy). A flat HMM approximates the HHMM. The grid rules are ours, because the friend's exact rules are unknown.
+
+## §3gb NAS-ORB behaviour elsewhere: the frozen live cell at each market's OWN cash open. The timing is real gross in Tokyo, Sydney, Hong Kong and Paris; no venue Switch offers is cheap enough (2026-12-21/22, prereg `data/v5_runs/orb_own_open/PREREG.md` + Amendments 1-3, `scripts/orb_own_open.py`, `scripts/orb_hk_switch.py`, `scripts/fetch_histdata.py`, `scripts/spread_sampler.py`, reports `data/v5_runs/orb_own_open/report.txt`, `report_hk_switch_s1.txt`)
+- **Why:** the user saw the NAS ORB win 8 of 9 live trades (5 sessions) and asked to find the same behaviour elsewhere. §3fd-E had run the frozen cell only at the NY and London opens. JP225 and AU200 had never run at their own open; FR40, EU50 and HK33 never at all.
+- **Data:** OANDA M5 for JP225 and AU200. Free HistData M1→M5 for FR40, EU50 (ends 2019-02), HK33 and NSX. Switch raw HKG33 M5 (2025-06-24+, capped by terminal maxbars 100,000) as a third source.
+- **CORRECTION 2026-12-22 (Amendment 3): the first run's C1 failure was a clock bug of mine.** HistData stamps are New York wall-clock time WITH daylight saving; the fetcher converted them as fixed EST, so every summer bar was an hour late (OANDA NAS 5-min return corr Jul 2023: 0.01 as converted, 0.90 shifted; Jan 2024: 0.97). After the fix, **C1 PASSES: per-session R corr 0.96 on 1,902 shared trades, net SR +1.19 vs +1.13.** The HistData cells are valid. The rows below are the corrected re-run of the unchanged design; the first table is superseded.
+- **Family (K=7; HK33@NY has no night-session bars): best NET t −0.57, p 0.999 → FAIL. 0/7.** Best GROSS t +3.83 (HK33_HK), p 0.002.
+
+| cell | trades | hit | EV R | drift R | cost R | SR gross | SR net | Switch classic bp | break-even bp | bp for net SR 0.5 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| HK33 @HK 09:30 | 1370 | 28% | +0.264 | −0.051 | 0.477 | +1.03 | −0.84 | 6.59 | 3.63 | 1.87 |
+| JP225 @Tokyo 09:00 | 1353 | 23% | +0.172 | −0.040 | 0.212 | +0.75 | −0.18 | 2.47 | 2.00 | 0.66 |
+| FR40 @Paris 09:00 | 1911 | 24% | +0.109 | +0.057 | 0.280 | +0.53 | −0.83 | 3.04 | 1.19 | 0.07 |
+| AU200 @Sydney 10:00 | 1734 | 23% | +0.158 | +0.009 | 0.352 | +0.71 | −0.87 | 3.41 | 1.53 | 0.45 |
+| FR40 @NY | 1790 | 27% | +0.079 | +0.170 | 0.289 | +0.43 | −1.13 | 3.04 | (beta) | — |
+| EU50 @Paris (no holdout) | 1052 | 20% | −0.003 | −0.060 | 0.389 | −0.01 | −1.82 | 4.37 | — | — |
+| EU50 @NY (no holdout) | 988 | 26% | +0.049 | +0.186 | 0.397 | +0.27 | −1.89 | 4.37 | (beta) | — |
+| NAS100 @NY (reference) | 3083 | 27% | +0.211 | +0.087 | 0.046 | +1.08 | +0.85 | 0.64 | — | — |
+
+- **What is real:** at the Asian own opens the breakout beats a random long at the same slot (EV − drift +0.15..+0.32R); FR40@Paris only +0.05R. Correlation to the NAS ORB is ~0. European indices at the NY open are beta (EV < drift), as DE30@NY in §3fd-E.
+- **Raw-account venue test (Amendment 2):** a 26 h spread sampler (`spread_sampler.py`, 1-min, raw 40082929 vs classic 40080430, inside each market's own session) measured raw spreads JPN225 1.63bp (classic 3.26), AUS200 2.25 (3.38), HKG33 2.52 (7.01); the futures contract JP225.H7 is ~11bp. The raw account adds a commission: measured $0.70/lot on USTEC (0.25bp); unmeasured on the other indices, so two cases: (a) 0.25bp of notional, (b) flat $0.70/lot ≈ 2.45bp on HKG33.
+- **Hang Seng on Switch raw:** S1 source check Switch HKG33 vs HistData on the 97 pre-holdout sessions both have: R corr 1.00 on 39 shared trades, trigger agreement 90% → PASS. Discovery at raw cost: spread only 2.52bp net SR +0.32 (t +1.19); (a) 2.77bp +0.25 (t +0.92, 2× cost −0.54); (b) 4.97bp −0.38. It fails the cell bar (2× cost SR > 0) even in the best commission case, so the holdout was NOT opened.
+- **Why NAS is unique:** USTEC costs 0.64bp = 0.046R per trade. Every other index costs 0.21–0.48R, because the 60-min range is a smaller multiple of the spread.
+- **Holdout (2025-11-14+) still SEALED.** Opening it needs a venue at or below the "net SR 0.5" column: HK33 ≤1.9bp all-in, JP225 ≤0.66bp. No Switch account reaches that.
+- **Do not reopen:** the same rule on these indices at Switch classic or raw costs; European indices at the NY open; FR40@Paris (its edge over drift is +0.05R).
+- **Trap (generalises):** HistData timestamps = NY local time with DST. Any HistData data converted with a fixed −5h is wrong half the year.
