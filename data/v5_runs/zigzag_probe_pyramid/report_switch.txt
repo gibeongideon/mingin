@@ -1,0 +1,23 @@
+ZigZag PROBE PYRAMID, SWITCH gold H1, 2018-01-01 -> 2026-12-11 22:00:00
+base (B + breaker, 0.25%): 1396 trades, Sharpe +0.52, expectancy +0.042R
+
+PREMISE CHECK (probe at 0.55):
+  main trades with a probe on the SAME bar (P jumped straight past 0.60): 801
+  main trades with an EARLIER probe: 595, median 2 bars earlier
+  main entry minus earlier probe entry: mean +0.249 ATR (t +5.87); positive = the probe bought cheaper
+  probes that went on to a 0.60 fire: n 1396, expectancy +0.076R
+  probes that never did:               n 502, expectancy -0.154R
+
+CELLS vs base (matched-vol paired t; base maxDD 6.76%)
+  cell  probes  probe_R   SR   dSR     t  t_h1  t_h2  SR_2x  base_2x  maxDD
+A25_55    1898    0.015 0.47 -0.05 -1.08  0.20 -1.89   0.23      0.3   9.53
+A50_55    1898    0.015 0.43 -0.09 -1.15  0.21 -2.01   0.18      0.3  12.35
+PRE_55    1898    0.015 0.44 -0.08 -1.13  0.21 -1.98   0.19      0.3   8.19
+A25_50    2167    0.025 0.51 -0.01 -0.10  0.17 -0.32   0.26      0.3   8.59
+A50_50    2167    0.025 0.50 -0.02 -0.19  0.19 -0.47   0.24      0.3  10.68
+PRE_50    2167    0.025 0.50 -0.02 -0.17  0.18 -0.43   0.24      0.3   7.12
+family reality check (6 cells): max t -0.10, p 0.672
+
+RANDOM-PROBE CONTROL for best cell A25_50 (Sharpe +0.51, 2167 probes): random probes median +0.55, 95th +0.60, percentile of real 13
+
+VERDICT SWITCH: FAIL

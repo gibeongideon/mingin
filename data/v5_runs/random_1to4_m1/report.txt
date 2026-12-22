@@ -1,0 +1,11 @@
+RANDOM ENTRIES, 1:4 R bracket, OANDA gold M1 2015-01-01 -> 2026-11-13, 20,000 entries per cell, cost 0.85bp (Goat $0.34), both-touched-in-one-bar = loss
+
+     stop $stop med    hit net BE hit  gross R      t  cost R   net R      t long net short net  2015-20  2021-26  ambig med min
+   1 ATR       0.43  19.8%      27.2%   -0.015  -1.09   0.358  -0.373 -26.34   -0.374    -0.373   -0.418   -0.329   0.1%       5
+   2 ATR       0.87  20.1%      23.6%   -0.001  -0.10   0.180  -0.182 -12.77   -0.192    -0.171   -0.189   -0.174   0.0%      19
+   3 ATR       1.30  19.6%      22.4%   -0.027  -1.88   0.120  -0.147 -10.39   -0.106    -0.187   -0.160   -0.134   0.1%      41
+   5 ATR       2.15  20.3%      21.4%   +0.009  +0.65   0.072  -0.063  -4.41   -0.052    -0.073   -0.063   -0.063   0.0%     110
+  10 ATR       4.28  19.8%      20.7%   +0.025  +1.75   0.036  -0.011  -0.81   +0.062    -0.083   -0.017   -0.006   0.0%     366
+
+hit = share reaching +4R; net BE hit = the hit rate needed to break even after cost.
+VERDICT: 0/5 cells pass - random entry earns ~0 gross and loses the spread

@@ -1,0 +1,61 @@
+ZIGZAG BEST-VERSION SEARCH + WIN-RATE FRONTIER (prereg data/v5_runs/zigzag_best_search/PREREG.md)
+PART A: 720-cell joint grid. CME disc 2012-2020 | OOS CME 2021-26, Switch 2021-26 (spread CME $0.25, Switch $0.34)
+  regression: B+breaker (no overlay) Sharpe CME full +0.56 (known 0.56 at $0.25), Switch full +0.44 (known 0.52 at $0.25; here $0.34)
+  rank agreement: Spearman(CME disc, CME OOS) +0.36, (CME disc, Switch OOS) +0.41
+
+  cell (thr, stop, TP, hold, breaker, overlay)  CMEdisc  CMEoos  SWoos  SWfull rank
+  thr 0.60 stop 3 TP 4.3 hold 60 CB OV            +0.80   +0.55  +1.00   +0.81    1
+  thr 0.60 stop 3 TP 4.3 hold 120 CB OV           +0.79   +0.52  +0.96   +0.78    2
+  thr 0.60 stop 3 TP 4.3 hold 240 CB OV           +0.79   +0.52  +0.96   +0.78    2
+  thr 0.60 stop 3 TP none hold 60 CB OV           +0.76   +0.54  +0.98   +0.76    4
+  thr 0.60 stop 3 TP none hold 120 CB OV          +0.74   +0.50  +0.91   +0.72    6
+  thr 0.60 stop 3 TP none hold 240 CB OV          +0.74   +0.50  +0.91   +0.72    6
+  thr 0.55 stop 4 TP none hold 120 CB OV          +0.73   +0.78  +0.50   +0.61    7
+  thr 0.55 stop 4 TP none hold 60 CB OV           +0.68   +0.76  +0.46   +0.57    8
+  thr 0.60 stop 3 TP 4.3 hold 60 CB --            +0.68   +0.42  +0.68   +0.47    9
+  thr 0.55 stop 4 TP none hold 240 CB OV          +0.68   +0.78  +0.52   +0.60   10
+  INCUMBENT thr 0.60 stop 3 TP 4.3 hold 120 CB OV    +0.79   +0.52  +0.96   +0.78    2
+  top-10 by CME OOS instead (hindsight, for reference): thr 0.70 stop 5 TP none hold 60 CB -- +0.99/+0.73; thr 0.70 stop 5 TP 4.3 hold 60 CB -- +0.93/+0.73; thr 0.70 stop 4 TP 2.0 hold 120 CB -- +0.93/+0.66
+
+  max-of-grid random-timing null (CME disc, 200 shifts): median +0.42, 95th +0.70; pick +0.80 -> p 0.020
+  pick vs incumbent OOS (matched-vol paired t): CME +0.69, Switch +0.33; pick at 2x spread OOS: CME +0.42, Switch +0.76
+PART A VERDICT: FAIL - keep the incumbent
+
+PART B: win-rate frontier, fixed bracket (no trail), breaker on, ZERO spread; random = same bracket on random bars
+  src     thr    TP   SL trades/yr   win% random win%   lift EV gross R EV at Goat R
+  cme    0.80  0.10   10       4.4 100.0%       98.6%  +1.4pp     +0.010       -0.006
+  cme    0.70  0.10   10      43.3  98.9%       98.8%  +0.1pp     +0.001       -0.006
+  cme    0.60  0.10   10     230.7  98.7%       98.8%  -0.1pp     -0.001       -0.009
+  cme    0.80  0.10    3       4.4  98.5%       95.9%  +2.6pp     +0.017       -0.014
+  cme    0.80  0.10    5       4.4  98.5%       97.8%  +0.6pp     +0.004       +0.004
+  cme    0.70  0.10    5      43.6  98.0%       97.7%  +0.3pp     +0.000       -0.006
+  cme    0.80  1.00    3       4.4  83.1%       74.4%  +8.7pp     +0.109       +0.088
+  cme    0.80  1.00    5       4.4  90.8%       82.7%  +8.1pp     +0.090       +0.090
+  cme    0.80  0.50    5       4.4  93.8%       90.7%  +3.1pp     +0.032       +0.032
+
+  switch 0.80  0.25   10      10.0 100.0%       97.1%  +2.9pp     +0.025       +0.012
+  switch 0.80  0.10   10      10.0 100.0%       99.0%  +1.0pp     +0.010       +0.009
+  switch 0.80  0.10    5      10.0 100.0%       98.0%  +2.0pp     +0.020       +0.019
+  switch 0.70  0.10   10      53.6  99.0%       98.9%  +0.1pp     +0.004       -0.006
+  switch 0.80  0.25    5      10.0  98.9%       95.4%  +3.5pp     +0.038       +0.024
+  switch 0.60  0.10   10     253.2  98.5%       98.9%  -0.4pp     -0.002       -0.011
+  switch 0.80  1.00    3       9.8  78.4%       75.4%  +3.0pp     +0.045       +0.034
+  switch 0.80  0.25    3      10.0  94.4%       92.0%  +2.4pp     +0.022       -0.004
+
+  TP/SL in ATR of the signal bar; first block per source = top win rates, then the cells with the most lift over random.
+
+PART C: SELL THE TOPS (mirror top-detector P(top), short, swap 0)
+  rank agreement: Spearman(CME disc, CME OOS) +0.21, (CME disc, Switch OOS) +0.02
+  cells with Sharpe > 0: CME disc 108/180, CME OOS 24/180, Switch OOS 72/180
+  cell                                  CMEdisc  CMEoos  SWoos  SWfull
+  thr 0.60 stop 5 TP none hold 120        +0.37   -0.65  -0.66   -0.58
+  thr 0.60 stop 5 TP none hold 240        +0.32   -0.57  -0.65   -0.65
+  thr 0.60 stop 4 TP 2.0 hold 240         +0.31   -0.53  -0.75   -0.73
+  thr 0.60 stop 4 TP 2.0 hold 120         +0.31   -0.52  -0.74   -0.73
+  thr 0.70 stop 5 TP none hold 120        +0.31   -0.54  -0.01   -0.02
+  max-of-grid random-timing null (CME disc): median +0.53, 95th +0.80; pick thr 0.60 stop 5 TP none hold 120 +0.37 -> p 0.835
+  CME    OOS 2021+: short pick Sharpe -0.65 vs random-timing shorts median -0.54 (95th -0.22, p 0.69); 2x spread -0.74
+         C2 long+short -0.09 (66% shorts) vs incumbent long-only +0.52: matched-vol t -1.31
+  SWITCH OOS 2021+: short pick Sharpe -0.66 vs random-timing shorts median -0.72 (95th -0.33, p 0.39); 2x spread -0.79
+         C2 long+short +0.01 (55% shorts) vs incumbent long-only +0.96: matched-vol t -2.47
+PART C VERDICT: C1 short-only FAIL; C2 long+short FAIL

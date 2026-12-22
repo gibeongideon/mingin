@@ -1,0 +1,47 @@
+ZIGZAG TWO-DETECTOR ROUND (prereg data/v5_runs/zigzag_two_detector/PREREG.md); incumbent = live arm S
+CME: incumbent Sharpe full +0.69 (best_search engine +0.69), OOS +0.52, 2185 trades
+SWITCH: incumbent Sharpe full +0.78 (best_search engine +0.78), OOS +0.96, 1396 trades
+
+IDEA 1: P(top) as an EXIT / TIGHTEN for the long
+  EXIT_0.60    cme    OOS +0.30 vs +0.52  t_oos -0.48  t_disc +0.20  full +0.65  control pct  92  trades 2252 (base 2185) 
+  EXIT_0.60    switch OOS +0.60 vs +0.96  t_oos -0.83  t_disc -0.30  full +0.49  control pct  70  trades 1457 (base 1396) 
+  EXIT_0.70    cme    OOS +0.31 vs +0.52  t_oos -0.65  t_disc +0.09  full +0.63  control pct  38  trades 2206 (base 2185) 
+  EXIT_0.70    switch OOS +1.04 vs +0.96  t_oos +0.45  t_disc -0.82  full +0.76  control pct  68  trades 1412 (base 1396) 
+  EXIT_0.80    cme    OOS +0.55 vs +0.52  t_oos +0.22  t_disc -0.81  full +0.67  control pct  28  trades 2185 (base 2185) 
+  EXIT_0.80    switch OOS +0.96 vs +0.96  t_oos +0.21  t_disc -0.63  full +0.77  control pct  47  trades 1400 (base 1396) 
+  TIGHT_0.60   cme    OOS +0.16 vs +0.52  t_oos -0.94  t_disc +0.14  full +0.58  control pct  56  trades 2248 (base 2185) 
+  TIGHT_0.60   switch OOS +0.50 vs +0.96  t_oos -1.19  t_disc -0.15  full +0.45  control pct  46  trades 1456 (base 1396) 
+  TIGHT_0.70   cme    OOS +0.43 vs +0.52  t_oos -0.43  t_disc -0.06  full +0.65  control pct  36  trades 2205 (base 2185) 
+  TIGHT_0.70   switch OOS +1.04 vs +0.96  t_oos +0.53  t_disc -0.72  full +0.77  control pct  83  trades 1411 (base 1396) 
+  TIGHT_0.80   cme    OOS +0.56 vs +0.52  t_oos +0.64  t_disc -0.78  full +0.68  control pct  35  trades 2185 (base 2185) 
+  TIGHT_0.80   switch OOS +0.97 vs +0.96  t_oos +0.25  t_disc -0.65  full +0.77  control pct  40  trades 1400 (base 1396) 
+
+IDEA 2: the P(bottom) x P(top) map (24-bar forward excess over drift, bp)
+  replication Spearman: CME disc vs CME OOS -0.22 (16 cells), CME disc vs Switch OOS -0.45 (17 cells)  -> ML gate CLOSED
+  cell                                CME disc      n  CME oos   SW oos
+  Pbot 0.6-0.7 x Ptop 0.2-0.4             +6.0    626     -8.3    -10.6
+  Pbot 0.0-0.2 x Ptop 0.5-0.6             +3.1   5295     +1.5     +1.0
+  Pbot 0.2-0.4 x Ptop 0.4-0.5             +2.7   3334     -0.3     -3.3
+  Pbot 0.4-0.5 x Ptop 0.4-0.5             +2.4    241    -13.2     -3.0
+  Pbot 0.2-0.4 x Ptop 0.5-0.6             -3.3   1823     -0.8     +4.0
+  Pbot 0.0-0.2 x Ptop 0.7-1.0            -11.7    304     -5.2    -27.4
+  Pbot 0.7-1.0 x Ptop 0.0-0.2            -12.7    355     -3.4     +2.7
+  ML logreg: AUC in-sample 0.5133; OOS CME 0.4979, Switch 0.4994 (P(bottom) alone on the same target: CME 0.4985, Switch 0.4995)
+  ML hgb   : AUC in-sample 0.5372; OOS CME 0.4983, Switch 0.4989 (P(bottom) alone on the same target: CME 0.4985, Switch 0.4995)
+  ML_hgb       cme    OOS +0.43 vs +0.52  t_oos -0.29  t_disc +0.70  full +0.77  control pct 100  trades 2984 
+  ML_hgb       switch OOS +0.40 vs +0.96  t_oos -1.75  t_disc -0.66  full +0.30  control pct   9  trades 1868 
+
+IDEAS 3-5: half size on a condition (same trades; control = same number halved at random)
+  I3_top0.50   cme    OOS +0.48 vs +0.52  t_oos -1.08  t_disc +0.59  full +0.69  control pct  56  halved 3% 
+  I3_top0.60   cme    OOS +0.52 vs +0.52  t_oos +0.12  t_disc -0.81  full +0.67  control pct  10  halved 1% 
+  I4_confirm   cme    OOS +0.38 vs +0.52  t_oos -1.03  t_disc +0.36  full +0.67  control pct  50  halved 39% 
+  I3_top0.50   switch OOS +1.03 vs +0.96  t_oos +2.50  t_disc +2.02  full +0.85  control pct 100  halved 2% <- PASS
+  I3_top0.60   switch OOS +0.96 vs +0.96  t_oos +0.56  t_disc +1.01  full +0.79  control pct  64  halved 1% 
+  I4_confirm   switch OOS +0.96 vs +0.96  t_oos +0.06  t_disc -0.91  full +0.73  control pct  39  halved 35% 
+  I5_silver    cme    OOS +0.55 vs +0.52  t_oos +0.21  t_disc -0.91  full +0.67  control pct  46  halved 49% 
+
+IDEA 6: top shorts only in a bear regime (close < 200d SMA and 50d EMA falling), added to the long
+  I6_bearshort cme    OOS +0.61 vs +0.52  t_oos +0.37  t_disc -0.49  full +0.67  control pct  42  shorts 24% of trades, bear 35% of bars 
+  I6_bearshort switch OOS +0.78 vs +0.96  t_oos -1.20  t_disc -0.77  full +0.62  control pct  18  shorts 11% of trades, bear 22% of bars 
+
+VERDICT: pass in both sources: none; pass in one source (LEAD at most): ['I3_top0.50']

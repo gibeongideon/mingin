@@ -1,0 +1,23 @@
+ZigZag PROBE PYRAMID, CME gold H1, 2012-01-01 -> 2026-11-06 21:00:00
+base (B + breaker, 0.25%): 2185 trades, Sharpe +0.56, expectancy +0.040R
+
+PREMISE CHECK (probe at 0.55):
+  main trades with a probe on the SAME bar (P jumped straight past 0.60): 1332
+  main trades with an EARLIER probe: 852, median 1 bars earlier
+  main entry minus earlier probe entry: mean +0.205 ATR (t +6.75); positive = the probe bought cheaper
+  probes that went on to a 0.60 fire: n 2184, expectancy +0.069R
+  probes that never did:               n 835, expectancy -0.071R
+
+CELLS vs base (matched-vol paired t; base maxDD 5.16%)
+  cell  probes  probe_R   SR   dSR     t  t_h1  t_h2  SR_2x  base_2x  maxDD
+A25_55    3019    0.030 0.56  0.00  0.03 -0.41  0.47   0.34     0.36   6.96
+A50_55    3019    0.030 0.55 -0.00 -0.08 -0.47  0.37   0.33     0.36   9.12
+PRE_55    3019    0.030 0.56 -0.00 -0.05 -0.45  0.40   0.33     0.36   6.00
+A25_50    3626    0.024 0.55 -0.00 -0.08 -0.79  0.71   0.32     0.36   6.77
+A50_50    3626    0.024 0.54 -0.02 -0.22 -0.86  0.58   0.29     0.36   8.75
+PRE_50    3626    0.024 0.54 -0.01 -0.18 -0.85  0.61   0.30     0.36   5.77
+family reality check (6 cells): max t +0.03, p 0.615
+
+RANDOM-PROBE CONTROL for best cell A25_55 (Sharpe +0.56, 3019 probes): random probes median +0.51, 95th +0.56, percentile of real 92
+
+VERDICT CME: FAIL

@@ -10405,3 +10405,58 @@ The grid's average exposure is ~0, so the §3df exposure law holds: no exposure,
 - **Holdout (2025-11-14+) still SEALED.** Opening it needs a venue at or below the "net SR 0.5" column: HK33 ≤1.9bp all-in, JP225 ≤0.66bp. No Switch account reaches that.
 - **Do not reopen:** the same rule on these indices at Switch classic or raw costs; European indices at the NY open; FR40@Paris (its edge over drift is +0.05R).
 - **Trap (generalises):** HistData timestamps = NY local time with DST. Any HistData data converted with a fixed −5h is wrong half the year.
+
+## §3gc ZigZag "probe at 0.55, add at 0.60" pyramid: the user's premise is TRUE (the 0.55 bar is 0.2-0.25 ATR cheaper), but the 0.55 crossings that never reach 0.60 lose more than that saves. 0/6 both sources (2026-12-22, prereg `data/v5_runs/zigzag_probe_pyramid/PREREG.md`, `scripts/v5_zigzag_probe_pyramid.py`, reports `report_{cme,switch}.txt`)
+- **Why:** the user saw the live ZigZag show 55%+ an hour or two before it fires at 60%+, and asked for a small probe at 0.55 with the 0.60 fire as the add.
+- **Design:** base = variant B + same-day breaker, unchanged (same event set). The probe opens at P ≥ T while flat, at k × risk with the same exits. 6 cells: T 0.55/0.50 × {+0.25, +0.50, preallocated 0.30 probe + 0.70 main}. Controls: matched-vol paired t, family reality check, 500 random-probe runs, 2× spread.
+- **Premise check (T 0.55):**
+
+| | CME 2012-26 | Switch 2018-26 |
+|---|---|---|
+| base trades / Sharpe / expectancy | 2185 / +0.56 / +0.040R | 1396 / +0.52 / +0.042R |
+| main fires with P jumping straight past 0.60 (no earlier probe) | 1332 (61%) | 801 (57%) |
+| main fires with an earlier probe | 852, median 1 bar earlier | 595, median 2 bars earlier |
+| main entry − probe entry | **+0.205 ATR (t +6.75)** | **+0.249 ATR (t +5.87)** |
+| probes that went on to a 0.60 fire | +0.069R | +0.076R |
+| probes that never did | **−0.071R (n 835)** | **−0.154R (n 502)** |
+
+- **Cells:** best matched-vol t CME +0.03 (A25_55), Switch −0.10 (A25_50). Family p 0.615 / 0.672. The 0.55 cells are WORSE on Switch (t −1.08..−1.15, second half −1.9..−2.0). Real probes sit at the 92nd (CME) and 13th (Switch) percentile of random small longs: no timing beyond "a little more gold". Max DD rises 5.2→6.0-9.1% CME, 6.8→8.2-12.4% Switch.
+- **The arithmetic:** the cheaper entry is worth about 0.2 ATR / 3 ATR stop ≈ +0.07R, but only on the ~40% of fires that had an earlier probe. About a third of 0.55 crossings fizzle, and they lose 0.07-0.15R each. Net ≈ 0 on CME, negative on Switch. Whether a crossing will reach 0.60 is not knowable at 0.55; that is exactly what the 0.60 threshold measures.
+- **Same family as:** §3fo (earlier entries), §3ee (threshold 0.50), [[xau-scalein-is-leverage]].
+- **Do not reopen:** probe/scale-in at a lower ZigZag probability, at any size, including the preallocated (risk-neutral) form.
+
+## §3gd Random entries with a 1:4 R bracket on gold M1: hit rate is 20% at every stop size, gross ≈ 0, net = −spread. 0/5 (2026-12-22, prereg `data/v5_runs/random_1to4_m1/PREREG.md`, `scripts/random_1to4_m1.py`, report `report.txt`)
+- **Why:** user asked for "a tight 1:4R with random entries on the 1M timeframe, either +4 or −1".
+- **Design:** OANDA M1 2015-2026-11, 20,000 random entries per cell (random direction), stop k × ATR14(M1), target 4× stop, Goat $0.34 spread (0.85bp), both-touched bar = loss (≤0.1% of trades).
+
+| stop | median $ | hit +4R | hit needed after cost | gross R | net R (t) | 2015-20 / 2021-26 | median minutes |
+|---|---|---|---|---|---|---|---|
+| 1 ATR | 0.43 | 19.8% | 27.2% | −0.015 | **−0.373 (−26.3)** | −0.42 / −0.33 | 5 |
+| 2 ATR | 0.87 | 20.1% | 23.6% | −0.001 | −0.182 (−12.8) | −0.19 / −0.17 | 19 |
+| 3 ATR | 1.30 | 19.6% | 22.4% | −0.027 | −0.147 (−10.4) | −0.16 / −0.13 | 41 |
+| 5 ATR | 2.15 | 20.3% | 21.4% | +0.009 | −0.063 (−4.4) | −0.06 / −0.06 | 110 |
+| 10 ATR | 4.28 | 19.8% | 20.7% | +0.025 | −0.011 (−0.8) | −0.02 / −0.01 | 366 |
+
+- **The law (exact, not empirical):** with random timing the price is close to a martingale, so P(+4R first) ≈ 1/(1+4) = 20% at every size, and gross ≈ 0. The spread is a fixed $ amount, so cost_R = spread / stop: 36% of the risk at the tightest stop. Tighter brackets only make the loss faster.
+- The only positive number (10 ATR longs +0.06R) is gold's upward drift, i.e. holding gold, not the bracket.
+- **Do not reopen:** fixed-RR brackets with random or rule-free entry, at any RR or stop size. A bracket shapes the payoff (rare big wins); it never creates an edge. Same law as [[zigzag-hit-rate-is-geometry]], [[safe-structure-pyramid-disproven]], [[intraday-breakeven-table]].
+
+## §3ge ZigZag joint best-version search (720 cells), win-rate frontier, and selling the tops: the LIVE arm S is already the best version; tops lose (2026-12-22, prereg `data/v5_runs/zigzag_best_search/PREREG.md` + Amendment 1, `scripts/v5_zigzag_best_search.py`, report `report.txt`, `grid.csv`, `winrate.csv`, `grid_short.csv`)
+- **Part A, 720 cells** (thr × stop/trail × TP × hold × breaker × taper+LIN), picked on CME 2012-2020, out of sample CME/Switch 2021-26. Regression: B+breaker CME 0.558 = known 0.56.
+  - The discovery top 6 are all thr 0.60 / 3 ATR / breaker / overlay, differing only in hold and TP. **The incumbent (live arm S, 360636) ranks #2 of 720**; #1 is the same with hold 60 (+0.80 vs +0.79).
+  - Max-of-grid random-timing null: median +0.42, 95th +0.70; pick +0.80 → **p 0.020**. Within the breaker+overlay family, the detector's timing beats shifted probabilities even after picking the best of 720.
+  - Pick vs incumbent OOS: matched-vol t +0.69 CME, +0.33 Switch → no better. **FAIL → keep the incumbent.** OOS Sharpe of the incumbent: CME +0.52, Switch +0.96.
+  - Rank agreement discovery → OOS is only +0.36 / +0.41; hindsight-best OOS cells (thr 0.70, 5 ATR, no breaker) were mid-table in discovery.
+- **Part B, win-rate frontier at zero cost** (fixed bracket, no trail, breaker on): 98-100% wins are reachable with TP 0.1-0.25 ATR / SL 5-10 ATR, but the same bracket on random bars wins 97-99%. The largest real detector lift: P ≥ 0.80, TP 1.0 ATR, SL 3-5 ATR: CME 83-91% vs random 74-83% (+8pp, EV +0.09-0.11R), Switch 78% vs 75% (+3pp, EV +0.03-0.05R). About 4-10 trades/yr.
+- **Part C, sell the tops** (mirror top-detector, 180 cells): discovery pick +0.37 is BELOW the random-timing null median (+0.53), p 0.835. OOS 2021+ the pick is −0.65 CME / −0.66 Switch, no better than random-timing shorts (p 0.69 / 0.39). Only 24/180 cells positive OOS on CME. Long+short vs long-only: CME −0.09 vs +0.52 (t −1.31), Switch +0.01 vs +0.96 (**t −2.47**). Adding top shorts destroys the long book.
+- **Do not reopen:** ZigZag parameter grids (the live config is the arg-max), top-detector short entries at any exit.
+
+## §3gf Two-detector round: P(top) as an exit, the P(bottom) × P(top) map + ML, and ideas 3-6: 0/13 in both sources; the map does not replicate and ML is AUC 0.50 (2026-12-22, prereg `data/v5_runs/zigzag_two_detector/PREREG.md`, `scripts/v5_zigzag_two_detector.py`, report `report.txt`)
+- **Base** = live arm S (§3ge #2 of 720): CME full +0.69 / OOS 2021+ +0.52; Switch +0.78 / +0.96. Controls: P(top) circularly shifted (exit, shorts, ML) or the same number of trades halved at random (sizing).
+- **Idea 1, P(top) exit / tighten (6 cells):** no cell beats the incumbent OOS in both sources. Best OOS t: TIGHT_0.80 CME +0.64, TIGHT_0.70 Switch +0.53, each with the opposite sign in discovery. EXIT/TIGHT at 0.60 hurt in both sources (−0.48..−1.19). None beats its shifted-P(top) control at the 95th percentile. Early exits cut winners, as in §3fr.
+- **Idea 2, the map:** 24-bar excess over drift by (P_bot, P_top) bin. Replication Spearman CME discovery vs CME OOS **−0.22**, vs Switch OOS **−0.45** (cells with n ≥ 200) → the ML gate is CLOSED. The best discovery cell (P_bot 0.6-0.7 × P_top 0.2-0.4, +6.0bp) is −8.3 / −10.6bp OOS.
+- **ML on both detectors** (trained CME 2012-20, applied unchanged): logistic AUC OOS 0.4979 CME / 0.4994 Switch, HistGB 0.4983 / 0.4989; in-sample 0.513 / 0.537 = overfit. As an entry: CME OOS +0.43 vs +0.52, Switch +0.40 vs +0.96 (t −1.75).
+- **Ideas 3-5 (half size on a condition):** I3 P(top) ≥ 0.50 at entry passes on Switch (t_oos +2.50, disc +2.02, control 100th pct) but halves only 2% of trades (~28) and is **negative on CME** (t −1.08). 1 pass in 25 source-cells is what chance gives → noise, not a lead. I4 "confirmed turn" (P_bot rising, P_top falling): t −1.03 / +0.06. I5 silver agreement (CME 2018+): t +0.21, discovery −0.91.
+- **Idea 6, bear-regime top shorts** added to the long: CME t +0.37 (disc −0.49), Switch −1.20.
+- **Conclusion:** the top detector carries no usable information for this long book: not as an exit, a size dial, a short entry, or an ML input. The two detectors are two views of the same price path; combining them adds no independent information.
+- **Do not reopen:** P(top)-based exits/tightening, two-detector maps or meta-models, confirmation timing on P_bot/P_top slopes, silver confirmation.
