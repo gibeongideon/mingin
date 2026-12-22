@@ -1,0 +1,5 @@
+[Unit]
+Description=zigzag-switch3-s (arm S at quarter weight on BOOK account 40082928, magic 360649)
+[Service]
+Type=oneshot
+ExecStart=/home/trader/MT5/deploy/zigzag-switch3-s.sh
