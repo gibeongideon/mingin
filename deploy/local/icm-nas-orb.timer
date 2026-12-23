@@ -1,0 +1,10 @@
+# Same schedule as the VPS NAS ORB timers: every 5 min 15 s after each M5 close, UTC 13-21 Mon-Fri (NY 09:30-16:00 both DST regimes).
+# This machine runs on EAT, so the calendar is pinned to UTC explicitly.
+[Unit]
+Description=IC NAS100 ORB every 5 min in the NY session
+[Timer]
+OnCalendar=Mon..Fri *-*-* 13..21:00/5:15 UTC
+Persistent=false
+AccuracySec=2s
+[Install]
+WantedBy=timers.target

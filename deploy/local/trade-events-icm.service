@@ -1,0 +1,5 @@
+[Unit]
+Description=Telegram trade events for IC Markets 53208145 (local bridge 18812)
+[Service]
+Type=oneshot
+ExecStart=/home/rock/Desktop/2026_Projects/Trader36/MT5/deploy/local/trade-events-icm.sh

@@ -1,0 +1,7 @@
+[Unit]
+Description=IC ZigZag S hourly (2.5 min after each H1 close, as on the VPS)
+[Timer]
+OnCalendar=*-*-* *:02:30
+Persistent=true
+[Install]
+WantedBy=timers.target

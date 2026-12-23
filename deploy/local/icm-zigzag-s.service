@@ -1,0 +1,5 @@
+[Unit]
+Description=ZigZag S on IC Markets demo 53208145 (LOCAL bridge 18812, magic 360655)
+[Service]
+Type=oneshot
+ExecStart=/home/rock/Desktop/2026_Projects/Trader36/MT5/deploy/local/icm-zigzag-s.sh

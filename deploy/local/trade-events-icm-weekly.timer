@@ -1,0 +1,7 @@
+[Unit]
+Description=IC weekly report, Saturday 07:35 UTC (beside the VPS weekly reports)
+[Timer]
+OnCalendar=Sat *-*-* 07:35:00 UTC
+Persistent=true
+[Install]
+WantedBy=timers.target

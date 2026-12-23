@@ -72,6 +72,7 @@ validated ATR circuit breaker). Hand trades (magic 0) belong to the user and are
 |---|---|---|
 | Switch **40080430** (18815, `s` symbols) | strategy-monitoring account: all best strategies side by side | 360595 XAU+BTC book · 360614 PDH gold buy stop · 360626 ML scalper · 360635 scalper TRAIL arm · 360638 scalp basket · 360601 ZigZag A · 360633 NAS100 ORB60 |
 | Switch **40082926** (18821, raw, no suffix) | CURATED book + best (from 2026-12-23): strategies are promoted or dropped on evidence through the year | 360650 book XAU+BTC · 360651 NAS100 ORB · 360652 gold 16h reversal B (0.86 lot) · 360636 ZigZag S (0.30%) · 360634 ML scalper (0.5% risk). ZigZag B/V retired 12-23 |
+| IC Markets **53208145** (LOCAL desktop bridge 18812, no suffix; restricted on the VPS) | cheapest venue measured: gold ~$0.155/oz all-in, USTEC 0.37bp no commission | 360653 ML scalper (0.5%) · 360654 NAS100 ORB (0.30%) · 360655 ZigZag S (0.30%); `deploy/local/icm-*`, user timers on the desktop |
 | Switch **40082928** (18822, `s`) | the production portfolio, no hand trades | 360629 XAU+BTC book · 360632 NAS100 ORB60 (0.3% risk) · 360645 gold 16:00 reversal B (0.86 lot, exit 16:30) · **360649 ZigZag S at quarter weight (0.30% risk, live 2026-12-22)** |
 | Switch **40082929** (18823, raw) | scalpers, ZigZag, forward tests | 360631 scalper · 360637 scalp basket · 360630 ZigZag B · 360642/360643 NY-15h reversal A/B · 360644 oil 09:00 open fade · 360646 NAS100 ORB |
 | Darwinex 3000112593 (18817) | ZigZag | 360606 ZigZag · 360610 ZigZag C |

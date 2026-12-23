@@ -1,0 +1,5 @@
+[Unit]
+Description=NAS100 ORB on IC Markets demo 53208145 (LOCAL bridge 18812, magic 360654)
+[Service]
+Type=oneshot
+ExecStart=/home/rock/Desktop/2026_Projects/Trader36/MT5/deploy/local/icm-nas-orb.sh

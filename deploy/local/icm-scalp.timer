@@ -1,0 +1,7 @@
+[Unit]
+Description=IC scalper every minute (30 s after each M1 close)
+[Timer]
+OnCalendar=*-*-* *:*:30
+AccuracySec=1s
+[Install]
+WantedBy=timers.target
