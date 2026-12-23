@@ -1,0 +1,10 @@
+[Unit]
+Description=NY-15:00 reversal ARM B on 40082926, only NY 15:55-17:05 (+18:05-18:15 catch-up after the gold reopen)
+[Timer]
+OnCalendar=Mon..Fri 15:55..59:25 America/New_York
+OnCalendar=Mon..Fri 16:*:25 America/New_York
+OnCalendar=Mon..Fri 17:00..05:25 America/New_York
+OnCalendar=Mon..Fri 18:05..15:25 America/New_York
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

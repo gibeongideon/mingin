@@ -1,0 +1,12 @@
+# NAS100 ORB on 40082926: same schedule as nas-orb-switch3 (15 s after each M5 close), 5 s later so the two jobs don't start together.
+[Unit]
+Description=NAS100 ORB executor every 5 min in the NY session (Switch 40082926, magic 360651)
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 13..21:00/5:20
+Persistent=false
+AccuracySec=2s
+Unit=nas-orb-switch2.service
+
+[Install]
+WantedBy=timers.target

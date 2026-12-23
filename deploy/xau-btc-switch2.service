@@ -1,0 +1,5 @@
+[Unit]
+Description=XAU+BTC book on Switch 40082926 (curated book + best account, raw), magic 360650
+[Service]
+Type=oneshot
+ExecStart=/home/trader/MT5/deploy/xau-btc-switch2.sh

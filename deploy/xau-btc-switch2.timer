@@ -1,0 +1,7 @@
+[Unit]
+Description=book switch2 4-hourly (3 min after switch3, 6 min after switch)
+[Timer]
+OnCalendar=0/4:56:00
+Persistent=true
+[Install]
+WantedBy=timers.target

@@ -10601,3 +10601,37 @@ The grid's average exposure is ~0, so the §3df exposure law holds: no exposure,
 
 - So the published book numbers are slightly CONSERVATIVE. The live book trades weekends, as it should.
 - Accounting only: no live change, and nothing in the sizing changes (the vol estimate already uses all days).
+
+## §3gm GDELT world news, Stage A (machine-coded events): FAIL. 0/20 cells pass; the one |t| 2.29 cell is chance (family p 0.409) (2026-12-22, prereg `data/v5_runs/gdelt_news/PREREG.md` written before the pull, `scripts/gdelt_news_pull.py`, `scripts/gdelt_news_test.py`, `data/v5_runs/gdelt_news/report.txt`)
+
+**Data:** GDELT v2 raw export files, one per hour, 2017-01-01..2026-12-22. 85,594 hourly files (coverage 92.5-100% per year; 48 of 3,643 days had < 50% of hours), 120.8M events. The DOC 2.0 API was rate-limited for this IP on every try, so the raw files were used. Features are 60-window surprise z-scores of conflict share, Goldstein, tone, US tone, Middle East and Russia/Ukraine conflict, and Fed/inflation/war/tariff counts from URL slugs, each built from a window that closes BEFORE the trade decision.
+
+**Targets:** X = the book's XAU sleeve (window ending 21:00 UTC the day before); R = REV_B on its trade days (window ending 19:00 UTC the same day); G = gold next-day return (information only). Discovery 2017-03..2021, OOS 2022..2026-11.
+
+| Test | X (XAU sleeve) | R (REV_B) | Bar |
+|---|---|---|---|
+| Frozen ridge OOS IC | −0.012 (t −0.41) | +0.018 (t +0.57) | IC* 0.070 / 0.058 (§3gk) |
+| Portfolio dial OOS Sharpe | 1.554 → 1.517 (t −0.62) | 1.554 → 1.596 (t +0.46) | t ≥ +1.65 |
+| 2024+ Sharpe | 1.387 → 1.353 | 1.387 → 1.369 | not lower |
+
+- **Univariate:** the largest OOS cell is US tone → XAU, IC −0.064 (t −2.3). Discovery had the same sign (−0.023), but this is the maximum of 30 cells. The family block-permutation null over the 20 tradeable cells gives p 0.409, so it is what chance produces.
+- **Stage B trigger:** the prereg rule ("any OOS |t| ≥ 2") fires on that one cell. It fires mechanically, not as evidence; with p 0.409 the prior for LLM tagging is weak. The 244,302 saved finance/geopolitics headline slugs (`data/gdelt/slugs/`, git-ignored) are ready if Stage B is ever run.
+- **Verdict:** world-news tone, conflict and topic counts carry no IC near the IC* the accuracy screen requires. GDELT is closed at the machine-coded level. No live change.
+
+## §3gn Index spreads, Switch raw vs classic, full sampler report; USTEC raw is 0.11bp cheaper per round trip, worth ~0.15%/yr to the NAS ORB (2026-12-22, `scripts/spread_sampler.py --report`, 1-min samples inside each market's session, raw 40082929 vs classic 40080430)
+
+| Index | Classic bp | Raw bp | Raw saving |
+|---|---|---|---|
+| USTEC | 0.657 | 0.292 | 0.37 before commission |
+| DE40 | 0.770 | 0.385 | 0.39 |
+| ESP35 | 0.831 | 0.312 | 0.52 |
+| F40 | 2.897 | 1.690 | 1.21 |
+| JPN225 | 3.111 | 1.474 | 1.64 |
+| AUS200 | 3.378 | 2.252 | 1.13 |
+| STOXX50 | 5.018 | 3.399 | 1.62 |
+| HKG33 | 7.014 (p90 14.8) | 2.518 (p90 10.3) | 4.50 |
+
+- Raw-only listings are expensive: the dated futures EU50.H7 / FRA40.F7 4.8bp, JP225.H7 11.4bp, NL25 13.4bp.
+- **The raw commission was measured from the live NAS ORB deal on 40082929 (360646):** $2.52 on 3.6 lots of USTEC at 27,540, charged once at entry = $0.70/lot per round trip = 0.254bp of notional.
+- **USTEC all-in:** raw 0.29 + 0.25 = 0.55bp vs classic 0.66bp. Raw is 0.11bp cheaper per round trip, about $1.10 per trade of $100K notional. At ~133 NAS ORB trades/yr near 1x notional that is ~$150/yr on 100K (~0.15%/yr): real but small, and not a reason to move the book account.
+- One 26 h window; spreads were tight (p90 within 0.04bp of the median on USTEC/DE40). No live change.

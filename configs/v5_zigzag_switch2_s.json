@@ -15,8 +15,8 @@
   "sl_pct": 0.005,
   "max_hold_bars": 120,
   "_params_note": "The WALK-FORWARD-SELECTED cell, not the full-sample best. Re-running \u00a73x's selection (trailing 3y, re-picked each January) gives 2023/2024/2025 = (0.6, 0.6%, 0.5%, 24) and 2026 = (0.6, 0.6%, 0.5%, 48). Threshold 0.6 / TP 0.6% / SL 0.5% is stable across four consecutive years; only max-hold flips. The full-sample best (0.5, 0.6%, 0.5%, 48) scored SR -0.441 and is deliberately NOT used.",
-  "risk_frac": 0.0025,
-  "_risk_note": "0.25% of equity per trade. Deliberately small: the strategy is expected to lose, so this is sized to make the losses observable rather than material. With SL at 0.5% of price, one trade risks ~$250 on 100K. Backtest activity was 84-176 active days/year, so expect roughly 60-100 trades/year.",
+  "risk_frac": 0.003,
+  "_risk_note": "2026-12-23: 0.0025 -> 0.003 when 40082926 became the curated book + best account (book 360650 + NAS 360651 + REV_B 360652 + this + scalper 360634). Same quarter-weight sizing as 360649 on 40082928: QUARTER WEIGHT = 1/4 of total account risk, book+NAS+REV_B = 3/4. Deployed sleeve vols (backtest): book 9% target, NAS 0.3%/trade x R sd 2.28 x sqrt(133/yr) = 7.9%, REV_B 0.86 lot (~3.1x notional) x 9.2bp/trade sd x sqrt(212/yr) = 4.2%; composite ~12.6%/yr. 1/4 weight => ZigZag vol = 12.6/3 = 4.2%. At risk_frac 0.0025 the incumbent runs 3.4-3.7%/yr (best_search, 2018+), so 0.003. Book-level backtest of the combination: Switch 2018-26 Sharpe 2.15 -> 2.25, 2024+ 1.37 -> 1.79, paired t +0.93 (NOT significant); CME 2.18 -> 2.28, t +1.07.",
   "expected_behaviour": {
     "trades_per_year": "60-100 (backtest showed 84-176 active days/yr)",
     "win_rate": "the detector is 71% precise at flagging bottoms, but the TRADE win rate is far lower \u2014 TP is +0.6% and SL is -0.5%, so precision at flagging a pivot does not translate into a favourable payoff",

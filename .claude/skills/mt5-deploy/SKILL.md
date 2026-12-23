@@ -18,7 +18,7 @@ Every account has one Wine prefix, one Xvfb display and one rpyc port.
 |---|---|---|---|---|
 | .mt5d | :102 | 18815 | Switch 40080430 | book 360595, PDH 360614, ZigZag A/C, scalper 360626 |
 | .mt5f | :104 | 18817 | Darwinex | |
-| .mt5j | :108 | 18821 | Switch 40082926 (raw, NO suffix) | ZigZag B 360627, V 360628 |
+| .mt5j | :108 | 18821 | Switch 40082926 (raw, NO suffix) | CURATED book + best (2026-12-23): book 360650 (reads the switch3 H4 file), NAS ORB 360651, REV_B 360652 (0.86 lot), ZigZag S 360636 (0.30%), scalper 360634 (0.5%). ZigZag B/V retired. Never pull deep history through 18821 (wedged it 11 min). |
 | .mt5k | :109 | 18822 | Switch 40082928 (classic "s" suffix) | pure book 360629, NAS100 ORB 360632 (USTECs, 0.3% risk, from 2026-12-07), REV_B 360645 (0.86 lot), ZigZag S quarter 360649 (0.30% risk, from 2026-12-22) |
 | .mt5l | :110 | 18823 | Switch 40082929 (raw) | scalper 360631, ZigZag B 360630 |
 

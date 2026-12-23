@@ -33,6 +33,7 @@ RUNS = ROOT / "data" / "v5_runs"
 R_ARMS = [
     ("PDH gold (Switch)", RUNS / "pdh_switch_log.csv", 360614, 0.039, 0.574, "§3ex backtest +0.039R sd 0.574"),
     ("NAS100 ORB (Switch3)", RUNS / "nas_orb_switch3_log.csv", 360632, 0.097, 2.28, "§3fd holdout +0.097R sd 2.28"),
+    ("NAS100 ORB (Switch2 curated)", RUNS / "nas_orb_switch2_log.csv", 360651, 0.097, 2.28, "§3fd holdout +0.097R sd 2.28"),   # added 2026-12-23
     ("NAS100 ORB (Switch 40080430)", RUNS / "nas_orb_switch_log.csv", 360633, 0.097, 2.28, "§3fd holdout +0.097R sd 2.28"),
     ("Scalper (Switch)", RUNS / "scalp_bot" / "scalp_switch_log.csv", 360626, 0.034, None, "§3fc +2.88bp ~ +0.034R (approx)"),
     ("Scalper (Switch4)", RUNS / "scalp_bot" / "scalp_switch4_log.csv", 360631, 0.034, None, "§3fc +2.88bp ~ +0.034R (approx)"),
@@ -55,6 +56,7 @@ BP_ARMS = [
     ("Rev15 A exit 16:50 (Switch4)", 18823, 360642, 0.15, 11.0, "REVERSAL15 2024+ +0.15bp raw, sd ~11"),
     ("Rev15 B exit 16:30 (Switch4)", 18823, 360643, 0.85, 11.0, "REVERSAL15 2024+ B = A + 0.7bp, sd ~11"),
     ("Rev15 B3 book leg (Switch3)", 18822, 360645, 0.70, 11.0, "REVERSAL15 B3 classic: B - 0.15bp, sd ~11"),
+    ("Rev15 B2 curated leg (Switch2 raw)", 18821, 360652, 0.85, 11.0, "REVERSAL15 B raw: A + 0.7bp, sd ~11"),   # added 2026-12-23
     ("OIL 09:00 fade (Switch4)", 18823, 360644, 2.87, 50.0, "REVERSAL15 5d WTI 2024+ net +2.87bp, sd ~50"),
     ("Scalp BASKET (Switch4)", 18823, 360637, 1.0, None, "§3fq holdout ~+1bp avg (0.02-6.3 per instrument)"),
     ("Scalp BASKET (Switch 40080430)", 18815, 360638, 1.0, None, "§3fq holdout ~+1bp avg"),

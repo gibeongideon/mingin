@@ -71,7 +71,7 @@ validated ATR circuit breaker). Hand trades (magic 0) belong to the user and are
 | Account (bridge) | Role | Magic → strategy |
 |---|---|---|
 | Switch **40080430** (18815, `s` symbols) | strategy-monitoring account: all best strategies side by side | 360595 XAU+BTC book · 360614 PDH gold buy stop · 360626 ML scalper · 360635 scalper TRAIL arm · 360638 scalp basket · 360601 ZigZag A · 360633 NAS100 ORB60 |
-| Switch **40082926** (18821, raw, no suffix) | ZigZag B/V/S test + scalper | 360627 ZigZag B · 360628 ZigZag V (+ vol taper) · 360636 ZigZag S (V + LIN prob sizing) · 360634 scalper |
+| Switch **40082926** (18821, raw, no suffix) | CURATED book + best (from 2026-12-23): strategies are promoted or dropped on evidence through the year | 360650 book XAU+BTC · 360651 NAS100 ORB · 360652 gold 16h reversal B (0.86 lot) · 360636 ZigZag S (0.30%) · 360634 ML scalper (0.5% risk). ZigZag B/V retired 12-23 |
 | Switch **40082928** (18822, `s`) | the production portfolio, no hand trades | 360629 XAU+BTC book · 360632 NAS100 ORB60 (0.3% risk) · 360645 gold 16:00 reversal B (0.86 lot, exit 16:30) · **360649 ZigZag S at quarter weight (0.30% risk, live 2026-12-22)** |
 | Switch **40082929** (18823, raw) | scalpers, ZigZag, forward tests | 360631 scalper · 360637 scalp basket · 360630 ZigZag B · 360642/360643 NY-15h reversal A/B · 360644 oil 09:00 open fade · 360646 NAS100 ORB |
 | Darwinex 3000112593 (18817) | ZigZag | 360606 ZigZag · 360610 ZigZag C |
@@ -202,7 +202,7 @@ execution.**
 | 8 | **Forward-test the best combination** (done as a backtest in §3dm: 1.391, t 2.37, fails 2× cost) | The only mix to clear t ≥ 2; its fate is one unmeasured number, live stop slippage | Read the fill probe 360599's slippage log; build a BTC-ORB demo executor; re-run `v5_combo_survivors.py` with the measured costs |
 
 **Open now:**
-- **GDELT news (§ pending, `data/v5_runs/gdelt_news/PREREG.md`).** Machine-coded world-news tone/conflict + Fed/inflation/war/tariff headline slugs vs gold next day and REV_B; Stage B = LLM tagging of the saved slugs on a cloud model, only if Stage A shows any signal.
+- **GDELT news: CLOSED at Stage A (§3gm).** 120.8M machine-coded events 2017-26: ridge OOS IC −0.012 (XAU) / +0.018 (REV_B) vs IC* 0.06-0.07, dial t −0.62 / +0.46, family p 0.409. Stage B (LLM tagging of 244K saved headline slugs) is optional, with a weak prior.
 - **Before any new forecasting model, run the accuracy screen** (`scripts/accuracy_screen.py`): if the target needs IC > ~0.05, don't build it.
 
 **Not worth more time** (closed on mechanism):
@@ -293,7 +293,7 @@ Recent research scripts:
 | `v5_zigzag_two_detector.py`, `v5_zigzag_vol_oracle.py`, `v5_zigzag_recency.py`, `v5_zigzag_tabpfn.py` | §3gf–§3gi |
 | live parity replay (`data/v5_runs/live_parity/report.md`) | §3gj |
 | `accuracy_screen.py`, `crypto_dial.py` | §3gk, §3gl |
-| `gdelt_news_pull.py`, `gdelt_news_test.py` | GDELT news test (running) |
+| `gdelt_news_pull.py`, `gdelt_news_test.py` | §3gm GDELT news Stage A (FAIL) |
 
 **Claude skills** (`.claude/skills/`): `/idea-intake` (first step for any idea), `/quant-validate`,
 `/sleeve-test`, `/skill-vs-beta`, `/prop-sim`, `/intraday-backtest`, `/forward-audit`, `/book-desk`,
