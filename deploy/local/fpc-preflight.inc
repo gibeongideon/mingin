@@ -7,3 +7,7 @@ fpc_preflight() {   # $1 = log file
     if [ $rc -ne 0 ]; then echo "$(date -u +%FT%TZ) preflight rc=$rc -> skip" >> "$1"; exit 0; fi
 }
 # FPC_DRY=1 in the environment = dry run (no orders). Set per bot below the source line.
+# *** NEVER LET A BOT LOG THE TERMINAL IN. *** src/core/mt5_connector.py loads .env (MT5_LOGIN=old FTMO demo + password)
+# and passes them to initialize(), which LOGS THE TERMINAL OUT of FundingPips and into that account (happened
+# 2026-12-25 02:12 EAT on a dry run). load_dotenv() never overrides variables that already exist, so these win:
+export MT5_LOGIN=0 MT5_PASSWORD= MT5_SERVER=

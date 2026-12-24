@@ -57,7 +57,7 @@ $PY scripts/refresh_d1_panel.py --aliases GOLD,BTC >> "$LOG" 2>&1
 # what removes the splice: XAUUSD_H4_long.csv's pre-2023 half correlates 0.18-0.40 with real
 # broker quotes, while this file is single-provenance back to 2003 and agrees with live at 0.9978.
 if ! $PY scripts/refresh_xau_h4.py --port 18812 --symbol XAUUSD --tf H4 \
-        --csv data/XAUUSD_H4_fpc.csv --bars 20000 >> "$LOG" 2>&1; then
+        --csv data/XAUUSD_H4_fpc.csv --bars 19500 >> "$LOG" 2>&1; then
   echo "  WARN: Switch H4 refresh failed — falling back to a freshness CHECK" >> "$LOG"
 fi
 export XAU_H4_CSV="$PWD/data/XAUUSD_H4_fpc.csv"

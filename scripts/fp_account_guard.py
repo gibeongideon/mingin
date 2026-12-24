@@ -12,8 +12,9 @@ Firm lines: 5% daily (from the higher of the day's opening balance and equity), 
 targets. The guard sits 1.5pp inside each loss line. The day anchor is max(balance, equity) at the first pass
 after server midnight (server = New York + 7h), the same rule the firm uses.
 
-  --check      exit 0 = trade allowed; 1 = blocked by a flag; 3 = wrong account / bridge down. Wrappers run
-               this first and skip their bot on any non-zero code.
+  --check      exit 0 = trade allowed; 1 = blocked by a flag; 3 = WRONG ACCOUNT logged in; 4 = bridge down /
+               terminal not logged in or not connected. Wrappers run this first and skip their bot on any
+               non-zero code; deploy/local/fpc-guard.sh restarts the terminal after 3 minutes of code 4.
   --enforce    evaluate the lines and act (needs --execute to send closes; otherwise prints what it would do).
 
 Positions with magic 0 (hand trades) are never touched.
@@ -105,15 +106,21 @@ def main() -> int:
     a = ap.parse_args()
 
     from mt5linux import MetaTrader5
-    mt5 = MetaTrader5(host="127.0.0.1", port=a.port)
-    if not mt5.initialize():
-        print(f"GUARD: bridge {a.port} init failed {mt5.last_error()}"); return 3
+    try:
+        mt5 = MetaTrader5(host="127.0.0.1", port=a.port)
+        ok = mt5.initialize()
+    except Exception as e:  # noqa: BLE001  (rpyc bridge not listening raises, it does not return False)
+        print(f"GUARD: bridge {a.port} unreachable: {e!r} -> no trading"); return 4
+    if not ok:
+        print(f"GUARD: bridge {a.port} init failed {mt5.last_error()} -> no trading"); return 4
     ai = mt5.account_info()
     ti = mt5.terminal_info()
-    if ai is None or int(ai.login) != a.login:
-        print(f"GUARD: WRONG ACCOUNT on {a.port}: {getattr(ai, 'login', None)} != {a.login} -> no trading"); return 3
+    if ai is None:
+        print("GUARD: terminal not logged in -> no trading"); return 4
+    if int(ai.login) != a.login:
+        print(f"GUARD: WRONG ACCOUNT on {a.port}: {ai.login} != {a.login} -> no trading"); return 3
     if ti is None or not ti.connected:
-        print("GUARD: terminal not connected -> no trading"); return 3
+        print("GUARD: terminal not connected -> no trading"); return 4
 
     sp = Path(a.state)
     st = load(sp)

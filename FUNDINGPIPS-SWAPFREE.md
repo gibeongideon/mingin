@@ -142,3 +142,30 @@ The aim was to lift the Switch portfolio (XAU + BTC book + NAS ORB + REV_B, Shar
 - FundingPips, [2 Step Standard Challenge](https://fundingpips.com/2-step-standard): add-on pricing (+10%).
 - Switch Markets, [Islamic trading account](https://www.switchmarkets.com/islamic-trading-account): eligibility list, 10-day limit.
 - Live measurements: FundingPips-Trial (bridge 18816) and Switch 40082928 (bridge 18822) symbol and swap data, 2026-12-17.
+
+## Live deployment (2026-12-25): REAL challenge, LOCAL desktop only
+
+The challenge runs on this desktop, never on the VPS (FundingPips rules; user instruction).
+
+| part | what |
+| --- | --- |
+| Account | FundingPips 2-Step Standard $100K, Phase 1, MT5, Swap Free + Swing, 5% daily. Gold swap DISABLED and BTC −18%/yr, verified live. |
+| Terminal | desktop `~/.mt5`, bridge 127.0.0.1:18812, dedicated to this account. The master password is saved in the terminal by the user; it is never in the repo. |
+| Book XAU+BTC | magic 360660, `configs/v5_xau_btc_fpc.json` (vol 0.047), `deploy/local/fpc-book.sh`, every 4h at :53 UTC plus 6 min after boot. Gold H4 from FundingPips' own feed (`data/XAUUSD_H4_fpc.csv`, 2014+). |
+| NAS100 ORB | magic 360661, NDX100, 0.19% risk, notional cap 2.5×, `deploy/local/fpc-nas.sh`, Mon–Fri 13–21 UTC every 5 min. |
+| ZigZag S (quarter weight) | magic 360662, `configs/v5_zigzag_fpc_s.json` (risk_frac 0.0015), `deploy/local/fpc-zigzag.sh`, hourly :02:45 plus 6 min after boot. FP-cost sim: pass 98% unchanged, P(maxDD>10K) 1.0% → 0.6%. |
+| Account guard + watchdog | `scripts/fp_account_guard.py` via `deploy/local/fpc-guard.sh` every minute: −3.5% day / −8% total / +8% target closes ALL bot magics and blocks the bots. Terminal down for 3 min → restarts `mt5-terminal.service` (at most every 15 min). Wrong account → alert only. |
+| Alerts | `deploy/local/trade-events-fpc.sh` every 2 min, weekly Sat 07:30 UTC (Telegram). |
+| Sleep | `fpc-nosleep.service` blocks sleep and lid-suspend. Keep the charger in. |
+
+**Traps already hit:**
+- `src/core/mt5_connector.py` loads `.env` (an old FTMO login) and LOGGED THE TERMINAL OUT of FundingPips during a dry run. Every wrapper exports `MT5_LOGIN=0 MT5_PASSWORD= MT5_SERVER=`. Do the same for any script run by hand.
+- Gold H4 history stops at 2014-09 (about 19,500 bars); asking for 20,000 fails.
+- The first H1 forex pull after login needs a few minutes of history download.
+
+**Operations:**
+- Dry run any bot: `FPC_DRY=1 deploy/local/fpc-<bot>.sh`.
+- Stop everything: `systemctl --user disable --now fpc-guard.timer fpc-book.timer fpc-nas.timer fpc-zigzag.timer trade-events-fpc.timer`.
+- Guard state: `data/v5_runs/fpc_guard_state.json`.
+- Phase 2 / Master: new login. Repoint the login in the guard (`--login`) and the configs, set the guard `--target 0.05`, reset all state files.
+- Do not hand-trade this account.
