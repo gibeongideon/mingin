@@ -40,7 +40,7 @@ TERMINALS = [
     ("mt5-terminal-switch2", ".mt5j", 18821, "Switch 40082926 (ZigZag)"),
     ("mt5-terminal-switch3", ".mt5k", 18822, "Switch 40082928 (BOOK)"),
     ("mt5-terminal-switch4", ".mt5l", 18823, "Switch 40082929 (raw)"),
-    ("mt5-terminal-fundingpips", ".mt5e", 18816, "FundingPips trial"),
+    # FundingPips trial (.mt5e / 18816) removed from the VPS 2026-12-25: the REAL FundingPips challenge runs LOCAL only.
     ("mt5-terminal-darwinex", ".mt5f", 18817, "Darwinex demo"),
     # ("mt5-terminal-pepper", ".mt5m", 18824, "Pepperstone demo"),  # 2026-12-21: no bot uses it and it is not logged in;
     #   left out so the watchdog does not spend RAM reviving it. Re-add if it gets a bot.

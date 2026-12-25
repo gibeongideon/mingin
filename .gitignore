@@ -99,3 +99,4 @@ data/v5_runs/ny_spread/
 # FundingPips challenge 21636283 (local) runtime data, 2026-12-25
 data/v5_runs/*fpc*
 data/XAUUSD_H4_fpc*
+data/news_cache_fpc.json

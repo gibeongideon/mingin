@@ -8,7 +8,7 @@ export NOTIFY_NO_TELEGRAM=1
 LOG=data/v5_runs/nas-orb-fpc.log
 exec 9>/tmp/fpc-nas.lock; flock -n 9 || exit 0
 echo "===== $(date -u +%FT%TZ) =====" >> "$LOG"
-fpc_preflight "$LOG"
+fpc_preflight "$LOG" "NAS100 ORB"
 $FPC_PY scripts/v5_nas_orb_executor.py --port 18812 --symbol NDX100 --magic 360661 --tag fpc \
     --risk 0.0019 --max-notional-x 2.5 $FPC_EXEC >> "$LOG" 2>&1
 echo "exit=$?" >> "$LOG"

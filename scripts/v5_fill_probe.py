@@ -87,7 +87,7 @@ def already_logged(event: str, ticket) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, default=18816)
+    ap.add_argument("--port", type=int, default=18815)  # was 18816 (FundingPips trial, removed from VPS 2026-12-25)
     ap.add_argument("--symbol", default="XAUUSD")
     ap.add_argument("--execute", action="store_true", help="actually place/cancel/close orders")
     a = ap.parse_args()

@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 OUT = ROOT / "data" / "v5_runs"
-VENUES = [(18812, "Maven"), (18815, "Switch"), (18816, "FundingPips"), (18817, "Darwinex")]
+VENUES = [(18812, "Maven"), (18815, "Switch"), (18817, "Darwinex")]
 TAG = re.compile(r"\[(sl|tp)\s+([0-9.]+)\]", re.I)
 DEAL_ENTRY_IN, CLOSING = 0, (1, 2, 3)
 

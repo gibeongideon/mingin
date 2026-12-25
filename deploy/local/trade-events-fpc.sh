@@ -8,7 +8,7 @@ LOG=data/v5_runs/trade-events-fpc.log
 exec 9>/tmp/trade-events-fpc.lock
 flock -n 9 || exit 0
 echo "===== $(date -u +%FT%TZ) $*" >> "$LOG"
-$PY scripts/fp_account_guard.py --check >> "$LOG" 2>&1; [ $? -ge 3 ] && { echo "wrong account/bridge down -> skip" >> "$LOG"; exit 0; }
+$PY scripts/fp_account_guard.py --check --news-min 0 >> "$LOG" 2>&1; [ $? -ge 3 ] && { echo "wrong account/bridge down -> skip" >> "$LOG"; exit 0; }
 $PY scripts/v5_trade_events_notify.py --port 18812 --label "FundingPips 100K challenge 21636283 (local)" \
   --bots "360660=Book XAU+BTC,360661=NAS100 ORB,360662=ZigZag S (quarter weight),360690=probe" \
   --milestones "1000,2000,3000,4000,5000,6000,7000,8000" --no-sl-hint --no-prop "$@" >> "$LOG" 2>&1

@@ -45,7 +45,6 @@ ACCOUNTS = {
     18823: "Switch Scalp 40082929",
     18817: "Darwinex demo",
     18824: "Pepperstone Razor 61654487",
-    18816: "FundingPips trial 40000521513",
 }
 NAMES = {
     360595: "Book XAU+BTC", 360600: "Trail-runner", 360601: "ZigZag (no lock)",

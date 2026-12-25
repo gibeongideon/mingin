@@ -50,7 +50,7 @@ BP_ARMS = [
     ("ZigZag B (Switch4)", 18823, 360630),
     ("ZigZag (Darwinex)", 18817, 360606), ("ZigZag C (Darwinex)", 18817, 360610),
     # added 2026-12-18. ZigZag S = §3fp near-miss stack; still no established edge -> expect 0.
-    ("ZigZag S (Switch2)", 18821, 360636), ("ZigZag S (FundingPips)", 18816, 360647),
+    ("ZigZag S (Switch2)", 18821, 360636),
     ("ZigZag S quarter (Switch3 book)", 18822, 360649),   # added 2026-12-22, risk 0.30%
     # arms WITH a backtest edge in net bp: (name, port, magic, mean bp, sd bp, source)
     ("Rev15 A exit 16:50 (Switch4)", 18823, 360642, 0.15, 11.0, "REVERSAL15 2024+ +0.15bp raw, sd ~11"),

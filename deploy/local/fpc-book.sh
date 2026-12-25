@@ -13,7 +13,7 @@ mkdir -p data/v5_runs
 exec 9>/tmp/fpc-book.lock
 flock -n 9 || { echo "$(date -u +%FT%TZ) previous run still going, skipping" >> "$LOG"; exit 0; }
 echo "===== $(date -u +%FT%TZ) =====" >> "$LOG"
-fpc_preflight "$LOG"
+fpc_preflight "$LOG" "Book XAU+BTC"
 
 # ---------------------------------------------------------------- is the market even open?
 # Asked of the broker's own tick stream and FRAME-INDEPENDENT (does the tick ADVANCE?).
